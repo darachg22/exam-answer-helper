@@ -315,7 +315,11 @@
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex items-center gap-1.5 sm:border-l-2 sm:border-[#1a1a1a] sm:pl-3 shrink-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:border-l-2 sm:border-[#1a1a1a] sm:pl-3 shrink-0">
+            <a href="./bookshelf.html" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-book-open-reader"></i>
+              <span>Study Bookshelf</span>
+            </a>
             <button onclick="openPreviewModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap">
               <i class="fa-solid fa-file-lines"></i>
               <span>Full Essay</span>
@@ -2061,8 +2065,14 @@
     window.addEventListener("DOMContentLoaded", () => {
       renderHandwritingSelectors();
       renderPreviewToggleButtons();
-      renderPromptArea();
-      renderSections();
+      const params = new URLSearchParams(window.location.search);
+      const requestedGenre = params.get("genre");
+      if (requestedGenre && GENRE_DATA[requestedGenre]) {
+        selectGenre(requestedGenre);
+      } else {
+        renderPromptArea();
+        renderSections();
+      }
     });
   </script>
 </body>
