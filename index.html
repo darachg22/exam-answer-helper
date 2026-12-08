@@ -6,10 +6,10 @@
   <title>Junior Cycle English — Guided Writing Studio</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Merriweather for cozy literary feel -->
+  <!-- Google Fonts: Inter, Merriweather & Kalam (handwriting preview) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <!-- Font Awesome for crisp icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -20,6 +20,7 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             serif: ['Merriweather', 'serif'],
+            handwriting: ['Kalam', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', 'cursive'],
           },
           colors: {
             parchment: {
@@ -41,6 +42,11 @@
 
   <style>
     /* Custom subtle wood/parchment textures and smooth animations */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       background-color: #F4EFE6;
       background-image: radial-gradient(#DFD5C5 1px, transparent 1px);
@@ -64,6 +70,122 @@
       animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    /* Handwriting-Style Lined A4 Exam Answer Sheet */
+    .a4-booklet-stage {
+      background-color: #E7DDD0;
+      background-image: radial-gradient(rgba(74, 55, 40, 0.09) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .a4-sheet {
+      position: relative;
+      background-color: #FFFDF8;
+      border: 1px solid #D6CBB8;
+      border-radius: 0.5rem;
+      box-shadow: 0 8px 22px -6px rgba(36, 25, 17, 0.18), 0 2px 5px rgba(36, 25, 17, 0.08);
+      overflow: hidden;
+    }
+
+    .a4-sheet-header {
+      background: #F9F5EC;
+      border-bottom: 2px solid #93C5FD;
+    }
+
+    .a4-ruled-area {
+      position: relative;
+      --a4-line-h: 2rem;
+      --a4-margin-x: 2.5rem;
+      min-height: calc(var(--a4-line-h) * 8);
+      padding: 0 1rem var(--a4-line-h) calc(var(--a4-margin-x) + 0.85rem);
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--a4-line-h) - 1px),
+        #C7DCF5 calc(var(--a4-line-h) - 1px),
+        #C7DCF5 var(--a4-line-h)
+      );
+      background-position: 0 0;
+    }
+
+    @media (min-width: 640px) {
+      .a4-ruled-area {
+        --a4-margin-x: 3.35rem;
+        padding: 0 1.5rem var(--a4-line-h) calc(var(--a4-margin-x) + 1.1rem);
+      }
+    }
+
+    .a4-ruled-area::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--a4-margin-x);
+      width: 2px;
+      background-color: rgba(220, 82, 82, 0.55);
+      pointer-events: none;
+    }
+
+    .a4-ruled-area::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--a4-margin-x) + 4px);
+      width: 1px;
+      background-color: rgba(220, 82, 82, 0.22);
+      pointer-events: none;
+    }
+
+    .a4-handwriting {
+      font-family: 'Kalam', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
+      color: #1B3258;
+      line-height: var(--a4-line-h);
+      letter-spacing: 0.01em;
+      padding-top: 3px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .a4-handwriting p {
+      margin: 0 0 var(--a4-line-h) 0;
+    }
+
+    .a4-handwriting p:last-child {
+      margin-bottom: 0;
+    }
+
+    .a4-hw-small {
+      font-size: 0.96rem;
+    }
+
+    .a4-hw-medium {
+      font-size: 1.12rem;
+    }
+
+    .a4-hw-large {
+      font-size: 1.32rem;
+    }
+
+    .a4-page-break {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #6B5340;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0;
+    }
+
+    .a4-page-break::before,
+    .a4-page-break::after {
+      content: "";
+      flex: 1;
+      border-top: 2px dashed #BFA98E;
+    }
+
     /* Custom scrollbar for clean Teams embedding */
     ::-webkit-scrollbar {
       width: 8px;
@@ -81,50 +203,50 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- TOP GAMIFIED HEADER (Wood & Brass Bookshelf Vibe) -->
   <header class="wood-header text-parchment-50 sticky top-0 z-30 border-b-4 border-amber-600/80 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Brand & Title -->
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl shrink-0 shadow-inner">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg sm:text-xl shrink-0 shadow-inner">
             <i class="fa-solid fa-feather-pointed"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Junior Cycle English</span>
               <span class="hidden sm:inline text-xs text-parchment-300">• Interactive Exam Coach</span>
             </div>
-            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+            <h1 class="font-serif text-base sm:text-xl font-bold tracking-tight text-white mt-0.5 truncate">
               Guided Writing Studio
             </h1>
           </div>
         </div>
 
         <!-- Gamified XP & Rank Bar -->
-        <div class="flex items-center justify-between sm:justify-end gap-3 bg-black/30 px-3.5 py-2 rounded-2xl border border-white/10">
-          <div class="flex items-center gap-2.5">
-            <div id="rank-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-desk-900 flex items-center justify-center font-bold shadow">
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3 bg-black/30 px-3 sm:px-3.5 py-2 rounded-2xl border border-white/10 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="rank-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-desk-900 flex items-center justify-center font-bold shadow shrink-0">
               <i class="fa-solid fa-seedling"></i>
             </div>
-            <div>
-              <div class="flex items-center gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span id="rank-title" class="text-xs sm:text-sm font-bold text-amber-300">Drafting Apprentice</span>
-                <span id="xp-badge" class="text-xs font-extrabold bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-400/30">
+                <span id="xp-badge" class="text-xs font-extrabold bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-400/30 whitespace-nowrap">
                   0 / 400 XP
                 </span>
               </div>
-              <div class="w-36 sm:w-44 h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
+              <div class="w-full max-w-[11rem] min-w-[7.5rem] h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
                 <div id="xp-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 rounded-full transition-all duration-500" style="width: 4%"></div>
               </div>
             </div>
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex items-center gap-1.5 border-l border-white/10 pl-3">
-            <button onclick="openPreviewModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow">
+          <div class="flex items-center gap-1.5 sm:border-l sm:border-white/10 sm:pl-3 shrink-0">
+            <button onclick="openPreviewModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow whitespace-nowrap">
               <i class="fa-solid fa-file-lines"></i>
               <span>Full Essay</span>
             </button>
@@ -133,31 +255,31 @@
       </div>
 
       <!-- Shelf / Genre Selector Pills -->
-      <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+      <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-1.5 sm:gap-2">
         <span class="text-xs font-semibold text-parchment-300 mr-1"><i class="fa-solid fa-book-bookmark mr-1 text-amber-400"></i>Choose Shelf:</span>
-        <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow">
-          <i class="fa-solid fa-book-open"></i> Studied Text (Novel/Drama/Film)
+        <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow max-w-full text-left">
+          <i class="fa-solid fa-book-open shrink-0"></i> <span>Studied Text (Novel/Drama/Film)</span>
         </button>
-        <button onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20">
-          <i class="fa-solid fa-bullhorn"></i> Persuasive Speech / Article
+        <button onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left">
+          <i class="fa-solid fa-bullhorn shrink-0"></i> <span>Persuasive Speech / Article</span>
         </button>
-        <button onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Narrative / Descriptive
+        <button onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left">
+          <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i> <span>Narrative / Descriptive</span>
         </button>
-        <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20">
-          <i class="fa-solid fa-newspaper"></i> Unseen & Media Response
+        <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left">
+          <i class="fa-solid fa-newspaper shrink-0"></i> <span>Unseen & Media Response</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6 space-y-5 sm:space-y-6 min-w-0">
 
     <!-- ACTIVE EXAM QUESTION CARD -->
-    <section class="bg-parchment-50 rounded-2xl border-2 border-parchment-300 card-shadow p-5 sm:p-6 relative overflow-hidden">
+    <section class="bg-parchment-50 rounded-2xl border-2 border-parchment-300 card-shadow p-4 sm:p-6 relative overflow-hidden">
       <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
-        <div class="space-y-2 flex-1">
+        <div class="space-y-2 flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="genre-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-desk-800 text-amber-300">
               <i class="fa-solid fa-book-open"></i> Studied Text Question
@@ -169,15 +291,15 @@
 
           <!-- Display Prompt -->
           <div id="prompt-display-box" class="pt-1">
-            <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-slate-900 leading-relaxed font-normal"></p>
+            <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-slate-900 leading-relaxed font-normal break-words"></p>
           </div>
 
           <!-- Custom Prompt Input (Hidden by default) -->
           <div id="custom-prompt-box" class="hidden pt-1 space-y-2">
             <label for="custom-prompt-input" class="block text-xs font-bold uppercase tracking-wider text-desk-700">Paste or type your own exam question:</label>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="custom-prompt-input" type="text" placeholder="e.g., Describe a key moment from your studied film where tension is created..." class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-amber-400 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              <button onclick="applyCustomPrompt()" class="px-4 py-2.5 rounded-xl bg-desk-800 hover:bg-desk-700 text-white text-xs sm:text-sm font-semibold transition">
+              <input id="custom-prompt-input" type="text" placeholder="e.g., Describe a key moment from your studied film where tension is created..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border-2 border-amber-400 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button onclick="applyCustomPrompt()" class="px-4 py-2.5 rounded-xl bg-desk-800 hover:bg-desk-700 text-white text-xs sm:text-sm font-semibold transition shrink-0">
                 Use Question
               </button>
             </div>
@@ -185,12 +307,12 @@
         </div>
 
         <!-- Prompt Controls -->
-        <div class="flex flex-wrap sm:flex-nowrap lg:flex-col gap-2 shrink-0">
-          <button onclick="drawRandomQuestion()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-desk-900 font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+        <div class="flex flex-wrap lg:flex-col gap-2 shrink-0">
+          <button onclick="drawRandomQuestion()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-desk-900 font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 whitespace-nowrap">
             <i class="fa-solid fa-dice"></i>
             <span>Draw New Question</span>
           </button>
-          <button onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+          <button onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-pen"></i>
             <span>Custom Question</span>
           </button>
@@ -199,12 +321,58 @@
 
       <!-- Prompt Tip Strip -->
       <div class="mt-4 pt-3 border-t border-parchment-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
-        <div id="genre-strategy-tip" class="flex items-start sm:items-center gap-2">
-          <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 sm:mt-0"></i>
+        <div id="genre-strategy-tip" class="flex items-start sm:items-center gap-2 min-w-0">
+          <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 sm:mt-0 shrink-0"></i>
           <span><strong>Examiner Tip:</strong> Name your studied text & author/director in the introduction, and use <strong>PQE</strong> (Point, Quote/Example, Explain) in each body paragraph.</span>
         </div>
         <button onclick="resetAllSections()" class="text-slate-500 hover:text-rose-600 font-medium underline self-end sm:self-auto shrink-0">
           Clear All Boxes
+        </button>
+      </div>
+    </section>
+
+    <!-- LIVE A4 ANSWER BOOK ESTIMATOR STRIP -->
+    <section class="bg-parchment-50 rounded-2xl border-2 border-parchment-300 card-shadow px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Live Word Count + A4 Page / Lines Readout -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-sky-100 border border-sky-200 text-sky-800 flex items-center justify-center text-base shrink-0">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-slate-700">
+            <span class="font-bold text-desk-800">A4 Answer Book:</span>
+            <strong id="total-words-top" class="text-slate-900">0 words</strong>
+            <span class="text-slate-400">•</span>
+            <strong id="a4-estimate-top" class="text-sky-800">0.0 A4 pages (0 lines)</strong>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">
+            Based on <span id="a4-scale-caption" class="font-semibold text-desk-700">Medium handwriting (~225 words / 25-line A4 page)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Handwriting Size Selector + Quick Booklet Preview -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 bg-parchment-100 border border-parchment-300 rounded-xl px-2 py-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-desk-700 px-1">
+            <i class="fa-solid fa-pen-fancy mr-1 text-amber-600"></i>Handwriting:
+          </span>
+          <div class="inline-flex items-center gap-1" role="group" aria-label="Handwriting size">
+            <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small handwriting (~260 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+              Small
+            </button>
+            <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium handwriting (~225 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+              Medium
+            </button>
+            <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large handwriting (~185 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+              Large
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="openPreviewModal('booklet')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-300 text-sky-800 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+          <i class="fa-solid fa-file-pen"></i>
+          <span>A4 Booklet Preview</span>
         </button>
       </div>
     </section>
@@ -215,20 +383,33 @@
     </div>
 
     <!-- BOTTOM SUMMARY & EXPORT BAR -->
-    <section class="bg-desk-800 text-parchment-50 rounded-2xl p-5 shadow-lg border border-desk-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+    <section class="bg-desk-800 text-parchment-50 rounded-2xl p-4 sm:p-5 shadow-lg border border-desk-700 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl shrink-0">
           <i class="fa-solid fa-award"></i>
         </div>
-        <div>
+        <div class="min-w-0 space-y-1">
           <h2 class="font-bold text-base text-white">Ready to submit to Teams or OneNote?</h2>
-          <p class="text-xs sm:text-sm text-parchment-200">
-            Total Word Count: <strong id="total-words-footer" class="text-amber-300">0 words</strong> • Checkpoints Met: <strong id="total-checks-footer" class="text-emerald-300">0 / 12</strong>
+          <p class="text-xs sm:text-sm text-parchment-200 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Total Word Count: <strong id="total-words-footer" class="text-amber-300">0 words</strong></span>
+            <span class="text-parchment-300/60">•</span>
+            <span>A4 Estimate: <strong id="a4-estimate-footer" class="text-sky-300">0.0 A4 pages (0 lines)</strong></span>
+            <span class="text-parchment-300/60">•</span>
+            <span>Checkpoints Met: <strong id="total-checks-footer" class="text-emerald-300">0 / 12</strong></span>
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-2.5 w-full sm:w-auto">
-        <button onclick="openPreviewModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-desk-900 font-extrabold text-sm shadow transition flex items-center justify-center gap-2">
+
+      <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto lg:justify-end">
+        <!-- Synced compact handwriting selector -->
+        <div class="flex items-center gap-1 bg-black/30 border border-white/15 rounded-xl px-2 py-1">
+          <span class="text-[11px] font-semibold text-parchment-300 px-1">Size:</span>
+          <button type="button" data-hw-size="small" data-hw-theme="dark" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Small</button>
+          <button type="button" data-hw-size="medium" data-hw-theme="dark" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Medium</button>
+          <button type="button" data-hw-size="large" data-hw-theme="dark" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Large</button>
+        </div>
+
+        <button onclick="openPreviewModal()" class="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-desk-900 font-extrabold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2 whitespace-nowrap">
           <i class="fa-solid fa-eye"></i>
           <span>Preview & Copy Full Answer</span>
         </button>
@@ -238,62 +419,97 @@
   </main>
 
   <!-- FULL ESSAY PREVIEW & EXPORT MODAL -->
-  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-parchment-50 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border-2 border-parchment-300 shadow-2xl animate-pop overflow-hidden">
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-parchment-50 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col border-2 border-parchment-300 shadow-2xl animate-pop overflow-hidden">
       <!-- Modal Header -->
-      <div class="wood-header text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-scroll text-amber-400 text-lg"></i>
-          <div>
-            <h3 class="font-serif font-bold text-lg">Completed Response Preview</h3>
+      <div class="wood-header text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <i class="fa-solid fa-scroll text-amber-400 text-lg shrink-0"></i>
+          <div class="min-w-0">
+            <h3 class="font-serif font-bold text-base sm:text-lg truncate">Completed Response Preview</h3>
             <p class="text-xs text-parchment-200">Stitched cleanly from your 4 guided sections</p>
           </div>
         </div>
-        <button onclick="closePreviewModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+        <button onclick="closePreviewModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Modal Body -->
-      <div class="p-6 overflow-y-auto space-y-4 flex-1">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1 min-w-0">
         <!-- Stats Banner -->
-        <div class="grid grid-cols-3 gap-3 bg-parchment-100 p-3.5 rounded-xl border border-parchment-300 text-center">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 bg-parchment-100 p-3 sm:p-3.5 rounded-xl border border-parchment-300 text-center">
           <div>
             <span class="block text-[11px] uppercase font-bold text-slate-500">Total Words</span>
-            <span id="modal-word-count" class="text-lg font-extrabold text-desk-800">0</span>
+            <span id="modal-word-count" class="text-base sm:text-lg font-extrabold text-desk-800">0</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase font-bold text-slate-500">A4 Answer Book</span>
+            <span id="modal-a4-pages" class="block text-sm sm:text-base font-extrabold text-sky-800 leading-tight mt-0.5">0.0 A4 pages</span>
+            <span id="modal-a4-lines" class="block text-[11px] font-semibold text-slate-500">0 lines • Medium</span>
           </div>
           <div>
             <span class="block text-[11px] uppercase font-bold text-slate-500">Checkpoints</span>
-            <span id="modal-checkpoints" class="text-lg font-extrabold text-emerald-700">0 / 12</span>
+            <span id="modal-checkpoints" class="text-base sm:text-lg font-extrabold text-emerald-700">0 / 12</span>
           </div>
           <div>
             <span class="block text-[11px] uppercase font-bold text-slate-500">Studio Rank</span>
-            <span id="modal-rank" class="text-sm sm:text-base font-extrabold text-amber-700">Drafting Apprentice</span>
+            <span id="modal-rank" class="text-xs sm:text-sm font-extrabold text-amber-700">Drafting Apprentice</span>
           </div>
         </div>
 
         <!-- Question Reference -->
         <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
           <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block mb-1">Exam Question</span>
-          <p id="modal-question-text" class="text-sm font-serif text-slate-800"></p>
+          <p id="modal-question-text" class="text-sm font-serif text-slate-800 break-words"></p>
         </div>
 
-        <!-- Assembled Essay Box -->
-        <div class="bg-white border border-parchment-300 rounded-xl p-5 shadow-inner">
-          <div id="assembled-essay-output" class="font-serif text-sm sm:text-base text-slate-800 leading-relaxed space-y-4 whitespace-pre-line"></div>
+        <!-- View Mode Toggle + Handwriting Scale Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-parchment-100/90 border border-parchment-300 rounded-xl px-3 py-2">
+          <!-- Plain Draft vs Lined A4 Booklet Toggle -->
+          <div class="inline-flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-parchment-300" role="tablist" aria-label="Preview view mode">
+            <button type="button" id="preview-tab-plain" onclick="setPreviewMode('plain')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-align-left"></i>
+              <span>Plain Draft</span>
+            </button>
+            <button type="button" id="preview-tab-booklet" onclick="setPreviewMode('booklet')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pen"></i>
+              <span>Lined A4 Booklet</span>
+            </button>
+          </div>
+
+          <!-- Synced Handwriting Size Selector -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-desk-700">Handwriting:</span>
+            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-parchment-300">
+              <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-xs font-bold transition">Small</button>
+              <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-xs font-bold transition">Medium</button>
+              <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-xs font-bold transition">Large</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plain Draft View -->
+        <div id="preview-plain-container" class="bg-white border border-parchment-300 rounded-xl p-4 sm:p-5 shadow-inner">
+          <div id="assembled-essay-output" class="font-serif text-sm sm:text-base text-slate-800 leading-relaxed space-y-4 whitespace-pre-line break-words"></div>
+        </div>
+
+        <!-- Lined A4 Booklet (Handwriting View) -->
+        <div id="preview-booklet-container" class="hidden a4-booklet-stage border border-parchment-300 rounded-xl p-3 sm:p-5 space-y-4">
+          <div id="a4-booklet-pages" class="space-y-4"></div>
         </div>
       </div>
 
       <!-- Modal Footer -->
-      <div class="bg-parchment-100 px-6 py-4 border-t border-parchment-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="bg-parchment-100 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-parchment-300 flex flex-wrap items-center justify-between gap-2.5">
         <span id="copy-toast" class="text-xs font-bold text-emerald-700 hidden flex items-center gap-1.5">
           <i class="fa-solid fa-circle-check"></i> Copied to clipboard! Ready to paste into Teams.
         </span>
-        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end ml-auto">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end ml-auto">
           <button onclick="closePreviewModal()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs sm:text-sm transition">
             Keep Editing
           </button>
-          <button onclick="copyFullEssay()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+          <button onclick="copyFullEssay()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2 whitespace-nowrap">
             <i class="fa-solid fa-copy"></i>
             <span>Copy Full Answer</span>
           </button>
@@ -666,12 +882,46 @@
     };
 
     // =========================================================================
-    // 2. APPLICATION STATE
+    // 2. APPLICATION STATE & A4 ANSWER BOOK PROFILES
     // =========================================================================
+    const A4_LINES_PER_PAGE = 25;
+    const HANDWRITING_PROFILES = {
+      small: {
+        key: "small",
+        label: "Small",
+        wordsPerPage: 260,
+        fontSizeClass: "a4-hw-small"
+      },
+      medium: {
+        key: "medium",
+        label: "Medium",
+        wordsPerPage: 225,
+        fontSizeClass: "a4-hw-medium"
+      },
+      large: {
+        key: "large",
+        label: "Large",
+        wordsPerPage: 185,
+        fontSizeClass: "a4-hw-large"
+      }
+    };
+
+    let savedHandwritingSize = "medium";
+    try {
+      const stored = localStorage.getItem("gws_handwriting_size");
+      if (stored && HANDWRITING_PROFILES[stored]) {
+        savedHandwritingSize = stored;
+      }
+    } catch (e) {
+      // Ignore storage access errors in sandboxed iframes (e.g. Teams)
+    }
+
     let state = {
       genre: "studied",
       promptIndex: 0,
       customPrompt: null,
+      handwritingSize: savedHandwritingSize,
+      previewMode: "plain",
       drafts: {
         intro: "",
         para1: "",
@@ -693,6 +943,122 @@
     };
 
     const SECTION_KEYS = ["intro", "para1", "para2", "conc"];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function calculateA4Estimate(totalWords, sizeKey = state.handwritingSize) {
+      const profile = HANDWRITING_PROFILES[sizeKey] || HANDWRITING_PROFILES.medium;
+      if (!totalWords || totalWords <= 0) {
+        return {
+          profile,
+          pagesExact: 0,
+          pagesDisplay: "0.0",
+          pageCount: 1,
+          lines: 0,
+          shortText: "0.0 A4 pages (0 lines)",
+          pagesLabel: "0.0 A4 pages",
+          linesLabel: "0 lines"
+        };
+      }
+      const pagesExact = totalWords / profile.wordsPerPage;
+      const pagesRounded = Math.max(0.1, Math.round(pagesExact * 10) / 10);
+      const pagesDisplay = pagesRounded.toFixed(1);
+      const lines = Math.max(1, Math.round(pagesExact * A4_LINES_PER_PAGE));
+      const pageUnit = pagesRounded === 1 ? "A4 page" : "A4 pages";
+      const lineUnit = lines === 1 ? "line" : "lines";
+      return {
+        profile,
+        pagesExact,
+        pagesDisplay,
+        pageCount: Math.max(1, Math.ceil(pagesExact)),
+        lines,
+        shortText: `~${pagesDisplay} ${pageUnit} (~${lines} ${lineUnit})`,
+        pagesLabel: `~${pagesDisplay} ${pageUnit}`,
+        linesLabel: `~${lines} ${lineUnit}`
+      };
+    }
+
+    function paginateParagraphsForA4(paragraphs, sizeKey = state.handwritingSize) {
+      const profile = HANDWRITING_PROFILES[sizeKey] || HANDWRITING_PROFILES.medium;
+      const wordsPerPage = profile.wordsPerPage;
+
+      const flatParas = [];
+      paragraphs.forEach(p => {
+        p.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(part => flatParas.push(part));
+      });
+
+      if (flatParas.length === 0) {
+        return [];
+      }
+
+      const pages = [];
+      let currentPage = {
+        pageNumber: 1,
+        blocks: [],
+        wordCount: 0,
+        continuedFromPrev: false,
+        continuesToNext: false
+      };
+
+      flatParas.forEach(paraText => {
+        const words = paraText.split(/\s+/).filter(Boolean);
+        let offset = 0;
+
+        while (offset < words.length) {
+          const remaining = wordsPerPage - currentPage.wordCount;
+          if (remaining <= 0) {
+            currentPage.continuesToNext = true;
+            pages.push(currentPage);
+            currentPage = {
+              pageNumber: pages.length + 1,
+              blocks: [],
+              wordCount: 0,
+              continuedFromPrev: true,
+              continuesToNext: false
+            };
+            continue;
+          }
+
+          const take = Math.min(remaining, words.length - offset);
+          const chunkWords = words.slice(offset, offset + take);
+          const isContinuationOfSamePara = offset > 0;
+          const splitsToNextPage = (offset + take) < words.length;
+
+          currentPage.blocks.push({
+            text: chunkWords.join(" "),
+            isContinuation: isContinuationOfSamePara,
+            splitsAtEnd: splitsToNextPage
+          });
+          currentPage.wordCount += take;
+          offset += take;
+
+          if (splitsToNextPage) {
+            currentPage.continuesToNext = true;
+            pages.push(currentPage);
+            currentPage = {
+              pageNumber: pages.length + 1,
+              blocks: [],
+              wordCount: 0,
+              continuedFromPrev: true,
+              continuesToNext: false
+            };
+          }
+        }
+      });
+
+      if (currentPage.blocks.length > 0) {
+        pages.push(currentPage);
+      }
+
+      return pages;
+    }
 
     // =========================================================================
     // 3. HEURISTIC EXAM COACH ENGINE (Real-time Student Feedback)
@@ -1013,52 +1379,52 @@
         return `
           <article id="card-${key}" class="bg-parchment-50 rounded-2xl border-2 ${cardBorder} card-shadow transition-all overflow-hidden">
             <!-- Section Card Header -->
-            <div class="px-5 py-3.5 bg-parchment-100/80 border-b border-parchment-200 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors">
+            <div class="px-4 sm:px-5 py-3.5 bg-parchment-100/80 border-b border-parchment-200 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                <div class="w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors shrink-0">
                   ${analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1}
                 </div>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="font-bold text-base text-slate-900">${sec.title}</h3>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900 break-words">${sec.title}</h3>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}">
                       ${analysis.metCount}/3 Checks
                     </span>
                   </div>
-                  <p class="text-xs text-slate-500">${sec.subtitle}</p>
+                  <p class="text-xs text-slate-500 break-words">${sec.subtitle}</p>
                 </div>
               </div>
 
               <!-- Right Header Controls -->
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-parchment-300 text-slate-700">
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-parchment-300 text-slate-700 whitespace-nowrap">
                   <span id="wc-${key}" class="font-extrabold ${inSweetSpot ? 'text-emerald-700' : 'text-slate-900'}">${analysis.wordCount}</span> / ${sec.targetMin}–${sec.targetMax}w
                 </span>
-                <button onclick="toggleStarters('${key}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${startersVisible ? 'bg-amber-500 text-desk-900' : 'bg-white hover:bg-amber-50 text-desk-800 border border-parchment-300'}">
+                <button onclick="toggleStarters('${key}')" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${startersVisible ? 'bg-amber-500 text-desk-900' : 'bg-white hover:bg-amber-50 text-desk-800 border border-parchment-300'}">
                   <i class="fa-solid fa-sparkles text-amber-500 ${startersVisible ? 'text-desk-900' : ''}"></i>
                   <span class="hidden sm:inline">Sentence Starters</span>
                   <span class="sm:hidden">Starters</span>
                 </button>
-                <button onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="w-8 h-8 rounded-xl bg-white hover:bg-parchment-200 border border-parchment-300 text-slate-600 flex items-center justify-center transition">
+                <button onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="w-8 h-8 rounded-xl bg-white hover:bg-parchment-200 border border-parchment-300 text-slate-600 flex items-center justify-center transition shrink-0">
                   <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
                 </button>
               </div>
             </div>
 
             <!-- Collapsible Body -->
-            <div id="body-${key}" class="${isCollapsed ? 'hidden' : 'block'} p-5 space-y-4">
+            <div id="body-${key}" class="${isCollapsed ? 'hidden' : 'block'} p-4 sm:p-5 space-y-4">
 
               <!-- Sentence Starters Drawer -->
               <div id="starters-${key}" class="${startersVisible ? 'block' : 'hidden'} bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-2 animate-pop">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-amber-900">
                     <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Click a starter to insert it into your box:
                   </span>
-                  <button onclick="toggleStarters('${key}')" class="text-xs text-amber-800 hover:underline">Hide</button>
+                  <button onclick="toggleStarters('${key}')" class="text-xs text-amber-800 hover:underline shrink-0">Hide</button>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   ${sec.starters.map(st => `
-                    <button type="button" onclick="insertStarter('${key}', \`${st.replace(/`/g, "\\`")}\`)" class="text-left text-xs bg-white hover:bg-amber-100 active:scale-95 text-slate-800 border border-amber-300 px-3 py-2 rounded-xl shadow-sm transition">
+                    <button type="button" onclick="insertStarter('${key}', \`${st.replace(/`/g, "\\`")}\`)" class="text-left text-xs bg-white hover:bg-amber-100 active:scale-95 text-slate-800 border border-amber-300 px-3 py-2 rounded-xl shadow-sm transition max-w-full whitespace-normal break-words">
                       + "${st}"
                     </button>
                   `).join("")}
@@ -1068,7 +1434,7 @@
               <!-- Split Workspace: Writing Area (Left) + Live Coach & Checklist (Right) -->
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <!-- Writing Textarea -->
-                <div class="lg:col-span-7 flex flex-col">
+                <div class="lg:col-span-7 flex flex-col min-w-0">
                   <textarea
                     id="textarea-${key}"
                     rows="5"
@@ -1089,14 +1455,14 @@
                 </div>
 
                 <!-- Live Coach & Checklist Panel -->
-                <div id="coach-${key}" class="lg:col-span-5 bg-white rounded-xl border border-parchment-300 p-3.5 flex flex-col justify-between space-y-3">
+                <div id="coach-${key}" class="lg:col-span-5 min-w-0 bg-white rounded-xl border border-parchment-300 p-3.5 flex flex-col justify-between space-y-3">
                   <!-- Checklist -->
                   <div>
-                    <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center justify-between gap-2 mb-2">
                       <span class="text-[11px] font-extrabold uppercase tracking-wider text-desk-700">
                         What to Include
                       </span>
-                      <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1">
+                      <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1 shrink-0">
                         <i class="fa-solid fa-rotate"></i> Check Now
                       </button>
                     </div>
@@ -1182,11 +1548,11 @@
         if (badgeNum) {
           const idx = SECTION_KEYS.indexOf(key);
           badgeNum.innerHTML = analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1;
-          badgeNum.className = `w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors`;
+          badgeNum.className = `w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors shrink-0`;
         }
         if (checkPill) {
           checkPill.textContent = `${analysis.metCount}/3 Checks`;
-          checkPill.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}`;
+          checkPill.className = `text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}`;
         }
       }
 
@@ -1254,7 +1620,7 @@
         totalChecks += res.metCount;
       });
 
-      // XP calculation: 25 XP per checkpoint met + bonus 1 XP per 4 words (capped at 400 XP)
+      // XP calculation: 25 XP per checkpoint met + bonus 1 XP per 3 words (capped at 400 XP)
       const wordBonus = Math.min(100, Math.floor(totalWords / 3));
       const xp = Math.min(400, totalChecks * 25 + wordBonus);
       const pct = Math.max(4, Math.round((xp / 400) * 100));
@@ -1277,8 +1643,90 @@
       document.getElementById("rank-title").textContent = rankTitle;
       document.getElementById("rank-icon").innerHTML = `<i class="fa-solid ${rankIcon}"></i>`;
 
-      document.getElementById("total-words-footer").textContent = `${totalWords} ${totalWords === 1 ? 'word' : 'words'}`;
+      const wordLabel = `${totalWords} ${totalWords === 1 ? 'word' : 'words'}`;
+      const a4 = calculateA4Estimate(totalWords, state.handwritingSize);
+
+      const topWordsEl = document.getElementById("total-words-top");
+      const topA4El = document.getElementById("a4-estimate-top");
+      const scaleCaptionEl = document.getElementById("a4-scale-caption");
+      const footerA4El = document.getElementById("a4-estimate-footer");
+
+      if (topWordsEl) topWordsEl.textContent = wordLabel;
+      if (topA4El) topA4El.textContent = a4.shortText;
+      if (scaleCaptionEl) {
+        scaleCaptionEl.textContent = `${a4.profile.label} handwriting (~${a4.profile.wordsPerPage} words / ${A4_LINES_PER_PAGE}-line A4 page)`;
+      }
+
+      document.getElementById("total-words-footer").textContent = wordLabel;
+      if (footerA4El) footerA4El.textContent = a4.shortText;
       document.getElementById("total-checks-footer").textContent = `${totalChecks} / 12`;
+
+      // If preview modal is currently open, keep its A4 stats & booklet view live-synced
+      const modal = document.getElementById("preview-modal");
+      if (modal && !modal.classList.contains("hidden")) {
+        refreshPreviewModalContents();
+      }
+    }
+
+    function renderHandwritingSelectors() {
+      document.querySelectorAll(".hw-size-btn").forEach(btn => {
+        const isSelected = btn.getAttribute("data-hw-size") === state.handwritingSize;
+        const isDark = btn.getAttribute("data-hw-theme") === "dark";
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+        if (isDark) {
+          btn.className = isSelected
+            ? "hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition bg-amber-400 text-desk-900 shadow-sm"
+            : "hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition text-parchment-200 hover:bg-white/10";
+        } else {
+          btn.className = isSelected
+            ? "hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-desk-800 text-amber-300 shadow-sm"
+            : "hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-parchment-200";
+        }
+      });
+    }
+
+    function setHandwritingSize(sizeKey) {
+      if (!HANDWRITING_PROFILES[sizeKey]) return;
+      state.handwritingSize = sizeKey;
+      try {
+        localStorage.setItem("gws_handwriting_size", sizeKey);
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+      renderHandwritingSelectors();
+      updateGlobalStats();
+    }
+
+    function renderPreviewToggleButtons() {
+      const plainBtn = document.getElementById("preview-tab-plain");
+      const bookletBtn = document.getElementById("preview-tab-booklet");
+      const plainBox = document.getElementById("preview-plain-container");
+      const bookletBox = document.getElementById("preview-booklet-container");
+
+      const isBooklet = state.previewMode === "booklet";
+
+      if (plainBtn) {
+        plainBtn.setAttribute("aria-selected", !isBooklet ? "true" : "false");
+        plainBtn.className = !isBooklet
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-desk-800 text-amber-300 shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-parchment-100";
+      }
+      if (bookletBtn) {
+        bookletBtn.setAttribute("aria-selected", isBooklet ? "true" : "false");
+        bookletBtn.className = isBooklet
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-700 text-white shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-parchment-100";
+      }
+
+      if (plainBox) plainBox.classList.toggle("hidden", isBooklet);
+      if (bookletBox) bookletBox.classList.toggle("hidden", !isBooklet);
+    }
+
+    function setPreviewMode(mode) {
+      state.previewMode = mode === "booklet" ? "booklet" : "plain";
+      renderPreviewToggleButtons();
+      refreshPreviewModalContents();
     }
 
     // =========================================================================
@@ -1294,11 +1742,11 @@
 
       // Update pill styles
       document.querySelectorAll(".genre-pill").forEach(btn => {
-        btn.className = "genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20";
+        btn.className = "genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left";
       });
       const activeBtn = document.getElementById(`tab-${genreKey}`);
       if (activeBtn) {
-        activeBtn.className = "genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow";
+        activeBtn.className = "genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow max-w-full text-left";
       }
 
       renderPromptArea();
@@ -1372,7 +1820,95 @@
       renderSections();
     }
 
-    function openPreviewModal() {
+    function renderA4BookletView(paragraphs) {
+      const pagesContainer = document.getElementById("a4-booklet-pages");
+      if (!pagesContainer) return;
+
+      const profile = HANDWRITING_PROFILES[state.handwritingSize] || HANDWRITING_PROFILES.medium;
+
+      if (paragraphs.length === 0) {
+        pagesContainer.innerHTML = `
+          <div class="a4-sheet">
+            <div class="a4-sheet-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-desk-800 text-amber-300 font-extrabold uppercase tracking-wide text-[11px]">Page 1</span>
+                <span class="font-semibold text-slate-600">Examination Answer Book</span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500">${profile.label} handwriting (~${profile.wordsPerPage} words/page)</span>
+            </div>
+            <div class="a4-ruled-area">
+              <div class="a4-handwriting ${profile.fontSizeClass} opacity-60 italic">
+                <p>Your lined A4 answer sheet will fill in here as you type into the sections. Try writing in Introduction or Paragraph 1, then switch between Small, Medium, and Large handwriting to see how your answer fills Page 1 and spills onto Page 2!</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const pages = paginateParagraphsForA4(paragraphs, state.handwritingSize);
+      const totalPages = pages.length;
+
+      pagesContainer.innerHTML = pages.map((page, index) => {
+        const estPageLines = Math.min(
+          A4_LINES_PER_PAGE,
+          Math.max(1, Math.round((page.wordCount / profile.wordsPerPage) * A4_LINES_PER_PAGE))
+        );
+        const pageFillPct = Math.min(100, Math.round((page.wordCount / profile.wordsPerPage) * 100));
+
+        const blocksHtml = page.blocks.map(block => {
+          const safeText = escapeHtml(block.text);
+          const contPrefix = block.isContinuation
+            ? `<span class="inline-block text-[11px] font-sans font-bold uppercase tracking-wider text-sky-700 bg-sky-100/90 px-1.5 py-0.5 rounded mr-1.5 align-middle">cont.</span>`
+            : "";
+          return `<p>${contPrefix}${safeText}</p>`;
+        }).join("");
+
+        const pageBreakHtml = index > 0
+          ? `<div class="a4-page-break"><span><i class="fa-solid fa-scissors mr-1.5 text-amber-700"></i>Page Break — Spills onto A4 Page ${page.pageNumber}</span></div>`
+          : "";
+
+        const sheetFooterHtml = page.continuesToNext
+          ? `
+            <div class="px-4 py-1.5 bg-parchment-50/90 border-t border-parchment-200 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+              <span>End of Page ${page.pageNumber} (~${A4_LINES_PER_PAGE} ruled lines)</span>
+              <span class="font-bold text-sky-700">Continues on Page ${page.pageNumber + 1} <i class="fa-solid fa-arrow-down ml-1"></i></span>
+            </div>
+          `
+          : `
+            <div class="px-4 py-1.5 bg-parchment-50/90 border-t border-parchment-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-medium">
+              <span>Page ${page.pageNumber} of ${totalPages} • ~${pageFillPct}% of A4 page filled</span>
+              <span>${profile.label} handwriting (~${profile.wordsPerPage} words / page)</span>
+            </div>
+          `;
+
+        return `
+          ${pageBreakHtml}
+          <div class="a4-sheet">
+            <div class="a4-sheet-header px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-desk-800 text-amber-300 font-extrabold uppercase tracking-wide text-[11px]">
+                  Page ${page.pageNumber}${totalPages > 1 ? ` of ${totalPages}` : ""}
+                </span>
+                <span class="font-semibold text-slate-600">A4 Exam Answer Sheet</span>
+                ${page.continuedFromPrev ? `<span class="text-[11px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">Continued from Page ${page.pageNumber - 1}</span>` : ""}
+              </div>
+              <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">
+                ~${estPageLines} / ${A4_LINES_PER_PAGE} lines • ${page.wordCount} ${page.wordCount === 1 ? 'word' : 'words'}
+              </span>
+            </div>
+            <div class="a4-ruled-area">
+              <div class="a4-handwriting ${profile.fontSizeClass}">
+                ${blocksHtml}
+              </div>
+            </div>
+            ${sheetFooterHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function refreshPreviewModalContents() {
       let totalWords = 0;
       let totalChecks = 0;
       const paragraphs = [];
@@ -1387,7 +1923,11 @@
         }
       });
 
+      const a4 = calculateA4Estimate(totalWords, state.handwritingSize);
+
       document.getElementById("modal-word-count").textContent = totalWords;
+      document.getElementById("modal-a4-pages").textContent = a4.pagesLabel;
+      document.getElementById("modal-a4-lines").textContent = `${a4.linesLabel} • ${a4.profile.label}`;
       document.getElementById("modal-checkpoints").textContent = `${totalChecks} / 12`;
       document.getElementById("modal-rank").textContent = document.getElementById("rank-title").textContent;
       document.getElementById("modal-question-text").textContent = getActivePrompt();
@@ -1398,6 +1938,17 @@
       } else {
         outputEl.textContent = paragraphs.join("\n\n");
       }
+
+      renderA4BookletView(paragraphs);
+    }
+
+    function openPreviewModal(initialMode) {
+      if (initialMode === "booklet" || initialMode === "plain") {
+        state.previewMode = initialMode;
+      }
+      renderHandwritingSelectors();
+      renderPreviewToggleButtons();
+      refreshPreviewModalContents();
 
       document.getElementById("copy-toast").classList.add("hidden");
       document.getElementById("preview-modal").classList.remove("hidden");
@@ -1446,6 +1997,8 @@
 
     // Initialize on load
     window.addEventListener("DOMContentLoaded", () => {
+      renderHandwritingSelectors();
+      renderPreviewToggleButtons();
       renderPromptArea();
       renderSections();
     });
