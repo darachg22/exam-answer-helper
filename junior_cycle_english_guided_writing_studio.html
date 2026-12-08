@@ -6,10 +6,10 @@
   <title>Junior Cycle English — Guided Writing Studio</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter, Merriweather & Kalam (handwriting preview) -->
+  <!-- Google Fonts: Patrick Hand (sketch display), Inter, Merriweather & Kalam (handwriting preview) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
   <!-- Font Awesome for crisp icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -20,20 +20,13 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             serif: ['Merriweather', 'serif'],
+            sketch: ['Patrick Hand', 'Architects Daughter', 'Comic Neue', 'Segoe Print', 'cursive', 'sans-serif'],
             handwriting: ['Kalam', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', 'cursive'],
           },
           colors: {
-            parchment: {
-              50: '#FDFBF7',
-              100: '#F7F2E7',
-              200: '#EDE3D0',
-              300: '#DFCDAE',
-            },
-            desk: {
-              700: '#4A3728',
-              800: '#36271C',
-              900: '#241911',
-            }
+            ink: '#1a1a1a',
+            paper: '#fcfcfa',
+            highlighter: '#fde047',
           }
         }
       }
@@ -41,54 +34,130 @@
   </script>
 
   <style>
-    /* Custom subtle wood/parchment textures and smooth animations */
+    /* Crisp Black-and-White Hand-Drawn School-Doodle Notebook Theme */
     html, body {
       overflow-x: hidden;
       max-width: 100%;
     }
 
     body {
-      background-color: #F4EFE6;
-      background-image: radial-gradient(#DFD5C5 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-color: #fcfcfa;
+      color: #1a1a1a;
+      /* Seamless monochrome Junior Cycle English line-art doodle tile (opacity 0.08 on #fcfcfa) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.08'%3E%3Cg transform='translate(28 32) rotate(-7)'%3E%3Cpath d='M4 12 C18 6, 30 8, 36 16 L36 56 C28 49, 16 48, 4 53 Z'/%3E%3Cpath d='M68 12 C54 6, 42 8, 36 16 L36 56 C44 49, 56 48, 68 53 Z'/%3E%3Cpath d='M11 22 C19 19, 25 20, 30 23 M11 31 C19 28, 25 29, 30 32 M11 40 C19 37, 25 38, 30 41'/%3E%3Cpath d='M42 23 C47 20, 53 19, 61 22 M42 32 C47 29, 53 28, 61 31 M42 41 C47 38, 53 37, 61 40'/%3E%3C/g%3E%3Cg transform='translate(190 22) rotate(34)'%3E%3Cpath d='M16 4 L28 4 L30 46 L22 64 L14 46 Z'/%3E%3Cpath d='M15 44 L29 44 M22 44 L22 57'/%3E%3Ccircle cx='22' cy='51' r='1.8' fill='%231a1a1a'/%3E%3Cpath d='M16 14 L28 14 M28 10 L33 12 L33 30'/%3E%3Cpath d='M22 68 C20 71, 24 73, 22 76'/%3E%3C/g%3E%3Cg transform='translate(332 24) rotate(8)'%3E%3Cpath d='M26 12 C14 12, 8 21, 10 32 C12 39, 17 42, 18 48 L34 48 C35 42, 40 39, 42 32 C44 21, 38 12, 26 12 Z'/%3E%3Cpath d='M20 53 L32 53 M21 58 L31 58 M23 63 L29 63'/%3E%3Cpath d='M21 36 C22 30, 30 30, 31 36 M26 48 L26 35'/%3E%3Cpath d='M26 2 L26 7 M6 14 L10 17 M46 14 L42 17 M2 31 L6 31 M50 31 L46 31'/%3E%3C/g%3E%3Cg transform='translate(94 150)'%3E%3Cpath d='M16 24 C10 24, 6 20, 6 14 C6 8, 12 4, 18 6 C23 8, 25 14, 24 22 C23 30, 17 36, 10 38'/%3E%3Cpath d='M36 24 C30 24, 26 20, 26 14 C26 8, 32 4, 38 6 C43 8, 45 14, 44 22 C43 30, 37 36, 30 38'/%3E%3Ccircle cx='14' cy='15' r='3'/%3E%3Ccircle cx='34' cy='15' r='3'/%3E%3C/g%3E%3Cg transform='translate(242 134)'%3E%3Cpath d='M6 12 C14 6, 30 6, 38 12 L36 36 C34 46, 26 52, 22 52 C18 52, 10 46, 8 36 Z'/%3E%3Cpath d='M14 23 C16 20, 19 20, 20 23 M25 23 C27 20, 30 20, 31 23 M15 34 C19 40, 26 40, 30 34 Z'/%3E%3Cpath d='M39 18 C47 13, 62 14, 70 20 L66 44 C64 53, 56 59, 51 58 C46 57, 40 52, 38 43'/%3E%3Cpath d='M45 29 L51 31 M57 31 L63 29 M46 44 C50 39, 56 39, 60 44'/%3E%3C/g%3E%3Cg transform='translate(382 152)'%3E%3Cpath d='M16 2 L19 11 L28 14 L19 17 L16 26 L13 17 L4 14 L13 11 Z'/%3E%3Ccircle cx='32' cy='30' r='2.5'/%3E%3C/g%3E%3Cg transform='translate(26 248) rotate(-6)'%3E%3Crect x='6' y='22' width='58' height='38' rx='3'/%3E%3Cpath d='M6 22 L62 10 L65 19 L9 31 Z'/%3E%3Cpath d='M17 19 L22 28 M31 16 L36 25 M45 13 L50 22'/%3E%3Cpath d='M6 34 L64 34 M14 44 L40 44 M14 52 L52 52'/%3E%3C/g%3E%3Cg transform='translate(172 248) rotate(-14)'%3E%3Ccircle cx='24' cy='24' r='18'/%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Cpath d='M16 17 C18 14, 22 13, 25 14'/%3E%3Cpath d='M37 37 L56 56 C58 58, 54 62, 52 60 L33 41'/%3E%3C/g%3E%3Cg transform='translate(320 246) rotate(6)'%3E%3Cpath d='M14 14 C14 8, 56 8, 56 14 C56 20, 14 20, 14 14 Z'/%3E%3Cpath d='M14 14 L10 58 C10 64, 52 64, 52 58 L56 14'/%3E%3Cpath d='M10 58 C10 52, 52 52, 52 58'/%3E%3Cpath d='M21 28 L46 28 M20 36 L45 36 M19 44 L39 44'/%3E%3C/g%3E%3Cg transform='translate(96 356)'%3E%3Cpath d='M8 10 C8 5, 58 5, 58 10 L58 34 C58 39, 53 41, 46 41 L26 41 L14 50 L16 41 L12 41 C9 41, 8 38, 8 34 Z'/%3E%3Cpath d='M18 19 L46 19 M18 28 L38 28'/%3E%3C/g%3E%3Cg transform='translate(248 368) rotate(-4)'%3E%3Ccircle cx='16' cy='18' r='11'/%3E%3Ccircle cx='46' cy='18' r='11'/%3E%3Cpath d='M27 17 C30 14, 32 14, 35 17 M5 16 L1 14 M57 16 L61 14'/%3E%3C/g%3E%3Cg transform='translate(378 366)'%3E%3Cpath d='M14 2 L16 10 L24 12 L16 14 L14 22 L12 14 L4 12 L12 10 Z'/%3E%3C/g%3E%3Cg transform='translate(28 378)'%3E%3Cpath d='M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 440px 440px;
     }
 
-    .card-shadow {
-      box-shadow: 0 4px 20px -2px rgba(54, 39, 28, 0.08), 0 1px 3px 0 rgba(54, 39, 28, 0.05);
+    /* Sketchbook Ink & Index Card Surfaces */
+    .sketch-card {
+      background-color: #ffffff;
+      border: 2px solid #1a1a1a;
+      box-shadow: 4px 4px 0 #1a1a1a;
     }
 
-    .wood-header {
-      background: linear-gradient(135deg, #3B2A1E 0%, #261A12 100%);
+    .sketch-card-sm {
+      background-color: #ffffff;
+      border: 2px solid #1a1a1a;
+      box-shadow: 3px 3px 0 #1a1a1a;
+    }
+
+    .sketch-modal {
+      background-color: #ffffff;
+      border: 2px solid #1a1a1a;
+      box-shadow: 6px 6px 0 #1a1a1a;
+    }
+
+    .sketch-btn {
+      border: 2px solid #1a1a1a;
+      box-shadow: 3px 3px 0 #1a1a1a;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .sketch-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1a1a1a;
+    }
+
+    .sketch-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1a1a1a;
+    }
+
+    .sketch-btn-sm {
+      border: 2px solid #1a1a1a;
+      box-shadow: 2px 2px 0 #1a1a1a;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .sketch-btn-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #1a1a1a;
+    }
+
+    .sketch-btn-sm:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0 0 0 #1a1a1a;
+    }
+
+    .sketch-input {
+      background-color: #ffffff;
+      border: 2px solid #1a1a1a;
+      box-shadow: 3px 3px 0 #1a1a1a;
+    }
+
+    .sketch-input:focus {
+      outline: none;
+      box-shadow: 4px 4px 0 #1a1a1a, 0 0 0 3px #fde047;
+    }
+
+    /* Subtle highlighter hatched XP fill */
+    .xp-hatch {
+      background-color: #fde047;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(26, 26, 26, 0.14) 5px,
+        rgba(26, 26, 26, 0.14) 7px
+      );
+    }
+
+    /* Index-card sticky note style for coach checklist */
+    .coach-note {
+      background-color: #fcfcfa;
+      border: 2px solid #1a1a1a;
+      box-shadow: 3px 3px 0 #1a1a1a;
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.95); opacity: 0; }
+      0% { transform: scale(0.96); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     .animate-pop {
-      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Handwriting-Style Lined A4 Exam Answer Sheet */
     .a4-booklet-stage {
-      background-color: #E7DDD0;
-      background-image: radial-gradient(rgba(74, 55, 40, 0.09) 1px, transparent 1px);
+      background-color: #f3f3ef;
+      background-image: radial-gradient(rgba(26, 26, 26, 0.12) 1px, transparent 1px);
       background-size: 16px 16px;
     }
 
     .a4-sheet {
       position: relative;
-      background-color: #FFFDF8;
-      border: 1px solid #D6CBB8;
+      background-color: #ffffff;
+      border: 2px solid #1a1a1a;
       border-radius: 0.5rem;
-      box-shadow: 0 8px 22px -6px rgba(36, 25, 17, 0.18), 0 2px 5px rgba(36, 25, 17, 0.08);
+      box-shadow: 4px 4px 0 #1a1a1a;
       overflow: hidden;
     }
 
     .a4-sheet-header {
-      background: #F9F5EC;
-      border-bottom: 2px solid #93C5FD;
+      background: #fcfcfa;
+      border-bottom: 2px solid #1a1a1a;
     }
 
     .a4-ruled-area {
@@ -97,13 +166,13 @@
       --a4-margin-x: 2.5rem;
       min-height: calc(var(--a4-line-h) * 8);
       padding: 0 1rem var(--a4-line-h) calc(var(--a4-margin-x) + 0.85rem);
-      background-color: #FFFDF8;
+      background-color: #ffffff;
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0,
         transparent calc(var(--a4-line-h) - 1px),
-        #C7DCF5 calc(var(--a4-line-h) - 1px),
-        #C7DCF5 var(--a4-line-h)
+        #cbd5e1 calc(var(--a4-line-h) - 1px),
+        #cbd5e1 var(--a4-line-h)
       );
       background-position: 0 0;
     }
@@ -139,7 +208,7 @@
 
     .a4-handwriting {
       font-family: 'Kalam', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
-      color: #1B3258;
+      color: #1a1a1a;
       line-height: var(--a4-line-h);
       letter-spacing: 0.01em;
       padding-top: 3px;
@@ -171,8 +240,8 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      color: #6B5340;
-      font-size: 0.7rem;
+      color: #1a1a1a;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -183,70 +252,71 @@
     .a4-page-break::after {
       content: "";
       flex: 1;
-      border-top: 2px dashed #BFA98E;
+      border-top: 2px dashed #1a1a1a;
     }
 
-    /* Custom scrollbar for clean Teams embedding */
+    /* Custom crisp monochrome scrollbar for clean Teams embedding */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #EDE3D0;
+      background: #f3f3ef;
+      border-left: 1px solid #d4d4d0;
     }
     ::-webkit-scrollbar-thumb {
-      background: #B8A389;
+      background: #1a1a1a;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #8C755A;
+      background: #404040;
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
+<body class="text-[#1a1a1a] antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- TOP GAMIFIED HEADER (Wood & Brass Bookshelf Vibe) -->
-  <header class="wood-header text-parchment-50 sticky top-0 z-30 border-b-4 border-amber-600/80 shadow-lg">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
+  <!-- TOP SKETCHBOOK NOTEBOOK HEADER -->
+  <header class="bg-white/95 backdrop-blur-sm text-[#1a1a1a] sticky top-0 z-30 border-b-2 border-[#1a1a1a] shadow-[0_3px_0_#1a1a1a]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Brand & Title -->
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg sm:text-xl shrink-0 shadow-inner">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-[#1a1a1a] text-lg sm:text-xl shrink-0">
             <i class="fa-solid fa-feather-pointed"></i>
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Junior Cycle English</span>
-              <span class="hidden sm:inline text-xs text-parchment-300">• Interactive Exam Coach</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#1a1a1a] text-white">Junior Cycle English</span>
+              <span class="hidden sm:inline text-xs font-semibold text-neutral-600">• Interactive Exam Coach</span>
             </div>
-            <h1 class="font-serif text-base sm:text-xl font-bold tracking-tight text-white mt-0.5 truncate">
+            <h1 class="font-sketch text-xl sm:text-2xl font-bold tracking-wide text-[#1a1a1a] leading-tight mt-0.5 truncate">
               Guided Writing Studio
             </h1>
           </div>
         </div>
 
         <!-- Gamified XP & Rank Bar -->
-        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3 bg-black/30 px-3 sm:px-3.5 py-2 rounded-2xl border border-white/10 min-w-0">
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3 bg-white px-3 sm:px-3.5 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] min-w-0">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div id="rank-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-desk-900 flex items-center justify-center font-bold shadow shrink-0">
+            <div id="rank-icon" class="w-9 h-9 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] text-[#1a1a1a] flex items-center justify-center font-bold shrink-0">
               <i class="fa-solid fa-seedling"></i>
             </div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span id="rank-title" class="text-xs sm:text-sm font-bold text-amber-300">Drafting Apprentice</span>
-                <span id="xp-badge" class="text-xs font-extrabold bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-400/30 whitespace-nowrap">
+                <span id="rank-title" class="font-sketch text-sm sm:text-base font-bold text-[#1a1a1a] leading-none">Drafting Apprentice</span>
+                <span id="xp-badge" class="text-[11px] font-extrabold bg-[#fcfcfa] text-[#1a1a1a] px-2 py-0.5 rounded-md border-2 border-[#1a1a1a] whitespace-nowrap">
                   0 / 400 XP
                 </span>
               </div>
-              <div class="w-full max-w-[11rem] min-w-[7.5rem] h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
-                <div id="xp-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 rounded-full transition-all duration-500" style="width: 4%"></div>
+              <div class="w-full max-w-[11rem] min-w-[7.5rem] h-2.5 bg-white border-2 border-[#1a1a1a] rounded-full overflow-hidden mt-1.5">
+                <div id="xp-bar" class="h-full xp-hatch border-r border-[#1a1a1a] transition-all duration-500" style="width: 4%"></div>
               </div>
             </div>
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex items-center gap-1.5 sm:border-l sm:border-white/10 sm:pl-3 shrink-0">
-            <button onclick="openPreviewModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow whitespace-nowrap">
+          <div class="flex items-center gap-1.5 sm:border-l-2 sm:border-[#1a1a1a] sm:pl-3 shrink-0">
+            <button onclick="openPreviewModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap">
               <i class="fa-solid fa-file-lines"></i>
               <span>Full Essay</span>
             </button>
@@ -254,19 +324,19 @@
         </div>
       </div>
 
-      <!-- Shelf / Genre Selector Pills -->
-      <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <span class="text-xs font-semibold text-parchment-300 mr-1"><i class="fa-solid fa-book-bookmark mr-1 text-amber-400"></i>Choose Shelf:</span>
-        <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow max-w-full text-left">
+      <!-- Shelf / Genre Selector Index Tabs -->
+      <div class="mt-3 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span class="font-sketch text-sm font-bold text-[#1a1a1a] mr-1"><i class="fa-solid fa-book-bookmark mr-1"></i>Choose Shelf:</span>
+        <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left">
           <i class="fa-solid fa-book-open shrink-0"></i> <span>Studied Text (Novel/Drama/Film)</span>
         </button>
-        <button onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left">
+        <button onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
           <i class="fa-solid fa-bullhorn shrink-0"></i> <span>Persuasive Speech / Article</span>
         </button>
-        <button onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left">
+        <button onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
           <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i> <span>Narrative / Descriptive</span>
         </button>
-        <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left">
+        <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
           <i class="fa-solid fa-newspaper shrink-0"></i> <span>Unseen & Media Response</span>
         </button>
       </div>
@@ -276,30 +346,30 @@
   <!-- MAIN WORKSPACE -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6 space-y-5 sm:space-y-6 min-w-0">
 
-    <!-- ACTIVE EXAM QUESTION CARD -->
-    <section class="bg-parchment-50 rounded-2xl border-2 border-parchment-300 card-shadow p-4 sm:p-6 relative overflow-hidden">
+    <!-- ACTIVE EXAM QUESTION INDEX CARD -->
+    <section class="sketch-card rounded-xl p-4 sm:p-6 relative overflow-hidden">
       <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
-        <div class="space-y-2 flex-1 min-w-0">
+        <div class="space-y-2.5 flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="genre-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-desk-800 text-amber-300">
+            <span id="genre-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-[#1a1a1a] text-white border-2 border-[#1a1a1a]">
               <i class="fa-solid fa-book-open"></i> Studied Text Question
             </span>
-            <span class="text-xs font-medium text-slate-500">
-              <i class="fa-solid fa-highlighter text-amber-600 mr-1"></i>Highlighted words = exam command verbs to echo in your answer
+            <span class="text-xs font-semibold text-neutral-600">
+              <i class="fa-solid fa-highlighter text-[#1a1a1a] bg-[#fde047] px-1 py-0.5 rounded border border-[#1a1a1a] mr-1"></i>Highlighted words = exam command verbs to echo in your answer
             </span>
           </div>
 
           <!-- Display Prompt -->
           <div id="prompt-display-box" class="pt-1">
-            <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-slate-900 leading-relaxed font-normal break-words"></p>
+            <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-[#1a1a1a] leading-relaxed font-normal break-words"></p>
           </div>
 
           <!-- Custom Prompt Input (Hidden by default) -->
           <div id="custom-prompt-box" class="hidden pt-1 space-y-2">
-            <label for="custom-prompt-input" class="block text-xs font-bold uppercase tracking-wider text-desk-700">Paste or type your own exam question:</label>
+            <label for="custom-prompt-input" class="block font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">Paste or type your own exam question:</label>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="custom-prompt-input" type="text" placeholder="e.g., Describe a key moment from your studied film where tension is created..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border-2 border-amber-400 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              <button onclick="applyCustomPrompt()" class="px-4 py-2.5 rounded-xl bg-desk-800 hover:bg-desk-700 text-white text-xs sm:text-sm font-semibold transition shrink-0">
+              <input id="custom-prompt-input" type="text" placeholder="e.g., Describe a key moment from your studied film where tension is created..." class="sketch-input flex-1 min-w-0 px-3.5 py-2.5 rounded-lg text-sm text-[#1a1a1a]" />
+              <button onclick="applyCustomPrompt()" class="sketch-btn px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold shrink-0">
                 Use Question
               </button>
             </div>
@@ -307,12 +377,12 @@
         </div>
 
         <!-- Prompt Controls -->
-        <div class="flex flex-wrap lg:flex-col gap-2 shrink-0">
-          <button onclick="drawRandomQuestion()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-desk-900 font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+          <button onclick="drawRandomQuestion()" class="sketch-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap">
             <i class="fa-solid fa-dice"></i>
             <span>Draw New Question</span>
           </button>
-          <button onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <button onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="sketch-btn-sm flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-pen"></i>
             <span>Custom Question</span>
           </button>
@@ -320,57 +390,57 @@
       </div>
 
       <!-- Prompt Tip Strip -->
-      <div class="mt-4 pt-3 border-t border-parchment-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+      <div class="mt-4 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-neutral-700">
         <div id="genre-strategy-tip" class="flex items-start sm:items-center gap-2 min-w-0">
-          <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 sm:mt-0 shrink-0"></i>
+          <i class="fa-solid fa-lightbulb text-[#1a1a1a] bg-[#fde047] px-1.5 py-1 rounded border border-[#1a1a1a] mt-0.5 sm:mt-0 shrink-0"></i>
           <span><strong>Examiner Tip:</strong> Name your studied text & author/director in the introduction, and use <strong>PQE</strong> (Point, Quote/Example, Explain) in each body paragraph.</span>
         </div>
-        <button onclick="resetAllSections()" class="text-slate-500 hover:text-rose-600 font-medium underline self-end sm:self-auto shrink-0">
+        <button onclick="resetAllSections()" class="text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded font-bold underline decoration-2 underline-offset-2 self-end sm:self-auto shrink-0 transition">
           Clear All Boxes
         </button>
       </div>
     </section>
 
     <!-- LIVE A4 ANSWER BOOK ESTIMATOR STRIP -->
-    <section class="bg-parchment-50 rounded-2xl border-2 border-parchment-300 card-shadow px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <section class="sketch-card rounded-xl px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <!-- Live Word Count + A4 Page / Lines Readout -->
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-sky-100 border border-sky-200 text-sky-800 flex items-center justify-center text-base shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-[#fcfcfa] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-base shrink-0">
           <i class="fa-solid fa-book-open-reader"></i>
         </div>
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-slate-700">
-            <span class="font-bold text-desk-800">A4 Answer Book:</span>
-            <strong id="total-words-top" class="text-slate-900">0 words</strong>
-            <span class="text-slate-400">•</span>
-            <strong id="a4-estimate-top" class="text-sky-800">0.0 A4 pages (0 lines)</strong>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-[#1a1a1a]">
+            <span class="font-sketch text-base font-bold leading-none">A4 Answer Book:</span>
+            <strong id="total-words-top" class="font-extrabold">0 words</strong>
+            <span class="text-neutral-400">•</span>
+            <strong id="a4-estimate-top" class="bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] font-extrabold text-xs sm:text-sm">0.0 A4 pages (0 lines)</strong>
           </div>
-          <p class="text-[11px] text-slate-500 mt-0.5">
-            Based on <span id="a4-scale-caption" class="font-semibold text-desk-700">Medium handwriting (~225 words / 25-line A4 page)</span>
+          <p class="text-[11px] text-neutral-600 mt-1">
+            Based on <span id="a4-scale-caption" class="font-bold text-[#1a1a1a]">Medium handwriting (~225 words / 25-line A4 page)</span>
           </p>
         </div>
       </div>
 
       <!-- Compact Handwriting Size Selector + Quick Booklet Preview -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
-        <div class="flex flex-wrap items-center gap-1.5 bg-parchment-100 border border-parchment-300 rounded-xl px-2 py-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-desk-700 px-1">
-            <i class="fa-solid fa-pen-fancy mr-1 text-amber-600"></i>Handwriting:
+        <div class="flex flex-wrap items-center gap-1.5 bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-lg px-2 py-1">
+          <span class="font-sketch text-xs font-bold uppercase tracking-wider text-[#1a1a1a] px-1">
+            <i class="fa-solid fa-pen-fancy mr-1"></i>Handwriting:
           </span>
           <div class="inline-flex items-center gap-1" role="group" aria-label="Handwriting size">
-            <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small handwriting (~260 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+            <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small handwriting (~260 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition">
               Small
             </button>
-            <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium handwriting (~225 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+            <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium handwriting (~225 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition">
               Medium
             </button>
-            <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large handwriting (~185 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
+            <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large handwriting (~185 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition">
               Large
             </button>
           </div>
         </div>
 
-        <button type="button" onclick="openPreviewModal('booklet')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-300 text-sky-800 text-xs font-bold transition flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+        <button type="button" onclick="openPreviewModal('booklet')" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
           <i class="fa-solid fa-file-pen"></i>
           <span>A4 Booklet Preview</span>
         </button>
@@ -383,33 +453,33 @@
     </div>
 
     <!-- BOTTOM SUMMARY & EXPORT BAR -->
-    <section class="bg-desk-800 text-parchment-50 rounded-2xl p-4 sm:p-5 shadow-lg border border-desk-700 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <section class="sketch-card rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-xl shrink-0">
           <i class="fa-solid fa-award"></i>
         </div>
         <div class="min-w-0 space-y-1">
-          <h2 class="font-bold text-base text-white">Ready to submit to Teams or OneNote?</h2>
-          <p class="text-xs sm:text-sm text-parchment-200 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Total Word Count: <strong id="total-words-footer" class="text-amber-300">0 words</strong></span>
-            <span class="text-parchment-300/60">•</span>
-            <span>A4 Estimate: <strong id="a4-estimate-footer" class="text-sky-300">0.0 A4 pages (0 lines)</strong></span>
-            <span class="text-parchment-300/60">•</span>
-            <span>Checkpoints Met: <strong id="total-checks-footer" class="text-emerald-300">0 / 12</strong></span>
+          <h2 class="font-sketch text-lg sm:text-xl font-bold text-[#1a1a1a] leading-tight">Ready to submit to Teams or OneNote?</h2>
+          <p class="text-xs sm:text-sm text-neutral-700 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Total Word Count: <strong id="total-words-footer" class="text-[#1a1a1a] font-extrabold">0 words</strong></span>
+            <span class="text-neutral-400">•</span>
+            <span>A4 Estimate: <strong id="a4-estimate-footer" class="bg-[#fde047] text-[#1a1a1a] px-1.5 py-0.5 rounded border border-[#1a1a1a] font-extrabold text-xs">0.0 A4 pages (0 lines)</strong></span>
+            <span class="text-neutral-400">•</span>
+            <span>Checkpoints Met: <strong id="total-checks-footer" class="text-[#1a1a1a] font-extrabold">0 / 12</strong></span>
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto lg:justify-end">
         <!-- Synced compact handwriting selector -->
-        <div class="flex items-center gap-1 bg-black/30 border border-white/15 rounded-xl px-2 py-1">
-          <span class="text-[11px] font-semibold text-parchment-300 px-1">Size:</span>
-          <button type="button" data-hw-size="small" data-hw-theme="dark" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Small</button>
-          <button type="button" data-hw-size="medium" data-hw-theme="dark" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Medium</button>
-          <button type="button" data-hw-size="large" data-hw-theme="dark" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Large</button>
+        <div class="flex items-center gap-1 bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-lg px-2 py-1">
+          <span class="font-sketch text-xs font-bold text-[#1a1a1a] px-1">Size:</span>
+          <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Small</button>
+          <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Medium</button>
+          <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Large</button>
         </div>
 
-        <button onclick="openPreviewModal()" class="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-desk-900 font-extrabold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2 whitespace-nowrap">
+        <button onclick="openPreviewModal()" class="sketch-btn flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap">
           <i class="fa-solid fa-eye"></i>
           <span>Preview & Copy Full Answer</span>
         </button>
@@ -419,60 +489,62 @@
   </main>
 
   <!-- FULL ESSAY PREVIEW & EXPORT MODAL -->
-  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-    <div class="bg-parchment-50 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col border-2 border-parchment-300 shadow-2xl animate-pop overflow-hidden">
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
+    <div class="sketch-modal rounded-xl max-w-3xl w-full max-h-[92vh] flex flex-col animate-pop overflow-hidden">
       <!-- Modal Header -->
-      <div class="wood-header text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+      <div class="bg-white text-[#1a1a1a] border-b-2 border-[#1a1a1a] px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <i class="fa-solid fa-scroll text-amber-400 text-lg shrink-0"></i>
+          <div class="w-9 h-9 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] flex items-center justify-center text-[#1a1a1a] shrink-0">
+            <i class="fa-solid fa-scroll text-base"></i>
+          </div>
           <div class="min-w-0">
-            <h3 class="font-serif font-bold text-base sm:text-lg truncate">Completed Response Preview</h3>
-            <p class="text-xs text-parchment-200">Stitched cleanly from your 4 guided sections</p>
+            <h3 class="font-sketch font-bold text-xl sm:text-2xl leading-tight truncate">Completed Response Preview</h3>
+            <p class="text-xs text-neutral-600">Stitched cleanly from your 4 guided sections</p>
           </div>
         </div>
-        <button onclick="closePreviewModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
+        <button onclick="closePreviewModal()" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fde047] flex items-center justify-center text-[#1a1a1a] shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Modal Body -->
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1 min-w-0">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1 min-w-0 bg-[#fcfcfa]">
         <!-- Stats Banner -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 bg-parchment-100 p-3 sm:p-3.5 rounded-xl border border-parchment-300 text-center">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 bg-white p-3 sm:p-3.5 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] text-center">
           <div>
-            <span class="block text-[11px] uppercase font-bold text-slate-500">Total Words</span>
-            <span id="modal-word-count" class="text-base sm:text-lg font-extrabold text-desk-800">0</span>
+            <span class="block text-[11px] uppercase font-bold text-neutral-500">Total Words</span>
+            <span id="modal-word-count" class="text-base sm:text-lg font-extrabold text-[#1a1a1a]">0</span>
           </div>
           <div>
-            <span class="block text-[11px] uppercase font-bold text-slate-500">A4 Answer Book</span>
-            <span id="modal-a4-pages" class="block text-sm sm:text-base font-extrabold text-sky-800 leading-tight mt-0.5">0.0 A4 pages</span>
-            <span id="modal-a4-lines" class="block text-[11px] font-semibold text-slate-500">0 lines • Medium</span>
+            <span class="block text-[11px] uppercase font-bold text-neutral-500">A4 Answer Book</span>
+            <span id="modal-a4-pages" class="block text-sm sm:text-base font-extrabold text-[#1a1a1a] leading-tight mt-0.5">0.0 A4 pages</span>
+            <span id="modal-a4-lines" class="block text-[11px] font-semibold text-neutral-600">0 lines • Medium</span>
           </div>
           <div>
-            <span class="block text-[11px] uppercase font-bold text-slate-500">Checkpoints</span>
-            <span id="modal-checkpoints" class="text-base sm:text-lg font-extrabold text-emerald-700">0 / 12</span>
+            <span class="block text-[11px] uppercase font-bold text-neutral-500">Checkpoints</span>
+            <span id="modal-checkpoints" class="text-base sm:text-lg font-extrabold text-[#1a1a1a]">0 / 12</span>
           </div>
           <div>
-            <span class="block text-[11px] uppercase font-bold text-slate-500">Studio Rank</span>
-            <span id="modal-rank" class="text-xs sm:text-sm font-extrabold text-amber-700">Drafting Apprentice</span>
+            <span class="block text-[11px] uppercase font-bold text-neutral-500">Studio Rank</span>
+            <span id="modal-rank" class="font-sketch text-sm sm:text-base font-bold text-[#1a1a1a] bg-[#fde047] px-2 py-0.5 rounded border border-[#1a1a1a] inline-block mt-0.5">Drafting Apprentice</span>
           </div>
         </div>
 
         <!-- Question Reference -->
-        <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block mb-1">Exam Question</span>
-          <p id="modal-question-text" class="text-sm font-serif text-slate-800 break-words"></p>
+        <div class="bg-white border-2 border-[#1a1a1a] border-l-[6px] p-3.5 rounded-lg shadow-[3px_3px_0_#1a1a1a]">
+          <span class="font-sketch text-xs font-bold uppercase tracking-wider text-[#1a1a1a] bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] inline-block mb-1.5">Exam Question</span>
+          <p id="modal-question-text" class="text-sm font-serif text-[#1a1a1a] break-words"></p>
         </div>
 
         <!-- View Mode Toggle + Handwriting Scale Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-parchment-100/90 border border-parchment-300 rounded-xl px-3 py-2">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white border-2 border-[#1a1a1a] rounded-xl px-3 py-2 shadow-[3px_3px_0_#1a1a1a]">
           <!-- Plain Draft vs Lined A4 Booklet Toggle -->
-          <div class="inline-flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-parchment-300" role="tablist" aria-label="Preview view mode">
-            <button type="button" id="preview-tab-plain" onclick="setPreviewMode('plain')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+          <div class="inline-flex flex-wrap items-center gap-1 bg-[#fcfcfa] p-1 rounded-lg border-2 border-[#1a1a1a]" role="tablist" aria-label="Preview view mode">
+            <button type="button" id="preview-tab-plain" onclick="setPreviewMode('plain')" class="px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5">
               <i class="fa-solid fa-align-left"></i>
               <span>Plain Draft</span>
             </button>
-            <button type="button" id="preview-tab-booklet" onclick="setPreviewMode('booklet')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <button type="button" id="preview-tab-booklet" onclick="setPreviewMode('booklet')" class="px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5">
               <i class="fa-solid fa-file-pen"></i>
               <span>Lined A4 Booklet</span>
             </button>
@@ -480,36 +552,36 @@
 
           <!-- Synced Handwriting Size Selector -->
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-desk-700">Handwriting:</span>
-            <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-parchment-300">
-              <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-xs font-bold transition">Small</button>
-              <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-xs font-bold transition">Medium</button>
-              <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-lg text-xs font-bold transition">Large</button>
+            <span class="font-sketch text-xs font-bold uppercase tracking-wider text-[#1a1a1a]">Handwriting:</span>
+            <div class="inline-flex items-center gap-1 bg-[#fcfcfa] p-1 rounded-lg border-2 border-[#1a1a1a]">
+              <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition">Small</button>
+              <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition">Medium</button>
+              <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition">Large</button>
             </div>
           </div>
         </div>
 
         <!-- Plain Draft View -->
-        <div id="preview-plain-container" class="bg-white border border-parchment-300 rounded-xl p-4 sm:p-5 shadow-inner">
-          <div id="assembled-essay-output" class="font-serif text-sm sm:text-base text-slate-800 leading-relaxed space-y-4 whitespace-pre-line break-words"></div>
+        <div id="preview-plain-container" class="bg-white border-2 border-[#1a1a1a] rounded-xl p-4 sm:p-5 shadow-[3px_3px_0_#1a1a1a]">
+          <div id="assembled-essay-output" class="font-serif text-sm sm:text-base text-[#1a1a1a] leading-relaxed space-y-4 whitespace-pre-line break-words"></div>
         </div>
 
         <!-- Lined A4 Booklet (Handwriting View) -->
-        <div id="preview-booklet-container" class="hidden a4-booklet-stage border border-parchment-300 rounded-xl p-3 sm:p-5 space-y-4">
+        <div id="preview-booklet-container" class="hidden a4-booklet-stage border-2 border-[#1a1a1a] rounded-xl p-3 sm:p-5 space-y-4">
           <div id="a4-booklet-pages" class="space-y-4"></div>
         </div>
       </div>
 
       <!-- Modal Footer -->
-      <div class="bg-parchment-100 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-parchment-300 flex flex-wrap items-center justify-between gap-2.5">
-        <span id="copy-toast" class="text-xs font-bold text-emerald-700 hidden flex items-center gap-1.5">
+      <div class="bg-white px-4 sm:px-6 py-3.5 sm:py-4 border-t-2 border-[#1a1a1a] flex flex-wrap items-center justify-between gap-2.5">
+        <span id="copy-toast" class="text-xs font-extrabold text-[#1a1a1a] bg-[#fde047] border-2 border-[#1a1a1a] px-2.5 py-1 rounded-lg hidden flex items-center gap-1.5">
           <i class="fa-solid fa-circle-check"></i> Copied to clipboard! Ready to paste into Teams.
         </span>
-        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end ml-auto">
-          <button onclick="closePreviewModal()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs sm:text-sm transition">
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end ml-auto">
+          <button onclick="closePreviewModal()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs sm:text-sm">
             Keep Editing
           </button>
-          <button onclick="copyFullEssay()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2 whitespace-nowrap">
+          <button onclick="copyFullEssay()" class="sketch-btn px-4 sm:px-5 py-2 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap">
             <i class="fa-solid fa-copy"></i>
             <span>Copy Full Answer</span>
           </button>
@@ -519,22 +591,22 @@
   </div>
 
   <!-- CONFIRMATION MODAL (Replaces confirm() cleanly) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-parchment-50 rounded-2xl max-w-md w-full p-6 border-2 border-parchment-300 shadow-2xl animate-pop space-y-4">
-      <div class="flex items-center gap-3 text-rose-600">
-        <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-lg">
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="sketch-modal rounded-xl max-w-md w-full p-6 animate-pop space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-lg text-[#1a1a1a]">
           <i class="fa-solid fa-eraser"></i>
         </div>
-        <h3 class="font-bold text-lg text-slate-900">Clear all your writing?</h3>
+        <h3 class="font-sketch font-bold text-xl text-[#1a1a1a]">Clear all your writing?</h3>
       </div>
-      <p class="text-sm text-slate-600">
+      <p class="text-sm text-neutral-700">
         This will empty all four writing boxes so you can start a fresh draft. Your current XP will reset for the new answer.
       </p>
       <div class="flex justify-end gap-2.5 pt-2">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-sm">
+        <button onclick="closeConfirmModal()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-sm">
           Cancel
         </button>
-        <button onclick="executeResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">
+        <button onclick="executeResetAll()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 text-white font-bold text-sm">
           Yes, Clear Boxes
         </button>
       </div>
@@ -1336,7 +1408,7 @@
     function highlightPromptVerbs(text) {
       const commandVerbs = /\b(Choose|Describe|Explain|Discuss|Identify|Select|Create|Compose|Evaluate|Compare|Imagine|Write|persuading|arguing)\b/gi;
       return text.replace(commandVerbs, match =>
-        `<span class="bg-amber-200/90 text-desk-900 font-bold px-1.5 py-0.5 rounded-md border-b-2 border-amber-500">${match}</span>`
+        `<span class="bg-[#fde047] text-[#1a1a1a] font-bold px-1.5 py-0.5 rounded border-b-2 border-[#1a1a1a]">${match}</span>`
       );
     }
 
@@ -1344,7 +1416,7 @@
       const genreObj = GENRE_DATA[state.genre];
       document.getElementById("genre-badge").innerHTML = `<i class="fa-solid ${genreObj.badgeIcon}"></i> ${genreObj.label}`;
       document.getElementById("genre-strategy-tip").innerHTML = `
-        <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 sm:mt-0"></i>
+        <i class="fa-solid fa-lightbulb text-[#1a1a1a] bg-[#fde047] px-1.5 py-1 rounded border border-[#1a1a1a] mt-0.5 sm:mt-0 shrink-0"></i>
         <span><strong>Examiner Tip:</strong> ${genreObj.strategyTip}</span>
       `;
       document.getElementById("active-prompt-text").innerHTML = highlightPromptVerbs(getActivePrompt());
@@ -1364,67 +1436,62 @@
         const pct = Math.min(100, Math.round((analysis.wordCount / sec.targetMax) * 100));
         const inSweetSpot = analysis.wordCount >= sec.targetMin && analysis.wordCount <= sec.targetMax + 25;
         const barColor = analysis.wordCount === 0
-          ? "bg-slate-300"
+          ? "bg-neutral-200"
           : inSweetSpot
-            ? "bg-emerald-500"
+            ? "bg-[#1a1a1a]"
             : analysis.wordCount < sec.targetMin
-              ? "bg-amber-400"
-              : "bg-sky-500";
-
-        // Card border state
-        const cardBorder = analysis.metCount === 3
-          ? "border-emerald-400 ring-2 ring-emerald-500/15"
-          : "border-parchment-300";
+              ? "bg-[#fde047]"
+              : "bg-neutral-700";
 
         return `
-          <article id="card-${key}" class="bg-parchment-50 rounded-2xl border-2 ${cardBorder} card-shadow transition-all overflow-hidden">
+          <article id="card-${key}" class="sketch-card rounded-xl transition-all overflow-hidden">
             <!-- Section Card Header -->
-            <div class="px-4 sm:px-5 py-3.5 bg-parchment-100/80 border-b border-parchment-200 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="px-4 sm:px-5 py-3.5 ${analysis.metCount === 3 ? 'bg-[#fef9c3]/70' : 'bg-[#fcfcfa]'} border-b-2 border-[#1a1a1a] flex flex-wrap items-center justify-between gap-2.5">
               <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                <div class="w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors shrink-0">
+                <div class="w-8 h-8 rounded-lg border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-[#1a1a1a] text-white'} font-extrabold text-sm flex items-center justify-center transition-colors shrink-0">
                   ${analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1}
                 </div>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <h3 class="font-bold text-sm sm:text-base text-slate-900 break-words">${sec.title}</h3>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}">
+                    <h3 class="font-sketch font-bold text-lg sm:text-xl text-[#1a1a1a] leading-tight break-words">${sec.title}</h3>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border-2 border-[#1a1a1a] whitespace-nowrap ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-[#1a1a1a]'}">
                       ${analysis.metCount}/3 Checks
                     </span>
                   </div>
-                  <p class="text-xs text-slate-500 break-words">${sec.subtitle}</p>
+                  <p class="text-xs text-neutral-600 break-words">${sec.subtitle}</p>
                 </div>
               </div>
 
               <!-- Right Header Controls -->
               <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-parchment-300 text-slate-700 whitespace-nowrap">
-                  <span id="wc-${key}" class="font-extrabold ${inSweetSpot ? 'text-emerald-700' : 'text-slate-900'}">${analysis.wordCount}</span> / ${sec.targetMin}–${sec.targetMax}w
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border-2 border-[#1a1a1a] text-[#1a1a1a] whitespace-nowrap">
+                  <span id="wc-${key}" class="font-extrabold ${inSweetSpot ? 'bg-[#fde047] px-1 rounded' : 'text-[#1a1a1a]'}">${analysis.wordCount}</span> / ${sec.targetMin}–${sec.targetMax}w
                 </span>
-                <button onclick="toggleStarters('${key}')" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${startersVisible ? 'bg-amber-500 text-desk-900' : 'bg-white hover:bg-amber-50 text-desk-800 border border-parchment-300'}">
-                  <i class="fa-solid fa-sparkles text-amber-500 ${startersVisible ? 'text-desk-900' : ''}"></i>
+                <button id="starters-btn-${key}" onclick="toggleStarters('${key}')" class="sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap ${startersVisible ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white hover:bg-[#fef9c3] text-[#1a1a1a]'}">
+                  <i class="fa-solid fa-sparkles"></i>
                   <span class="hidden sm:inline">Sentence Starters</span>
                   <span class="sm:hidden">Starters</span>
                 </button>
-                <button onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="w-8 h-8 rounded-xl bg-white hover:bg-parchment-200 border border-parchment-300 text-slate-600 flex items-center justify-center transition shrink-0">
+                <button onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] flex items-center justify-center shrink-0">
                   <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
                 </button>
               </div>
             </div>
 
             <!-- Collapsible Body -->
-            <div id="body-${key}" class="${isCollapsed ? 'hidden' : 'block'} p-4 sm:p-5 space-y-4">
+            <div id="body-${key}" class="${isCollapsed ? 'hidden' : 'block'} p-4 sm:p-5 space-y-4 bg-white">
 
               <!-- Sentence Starters Drawer -->
-              <div id="starters-${key}" class="${startersVisible ? 'block' : 'hidden'} bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-2 animate-pop">
+              <div id="starters-${key}" class="${startersVisible ? 'block' : 'hidden'} bg-[#fefce8] border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] rounded-xl p-3.5 space-y-2 animate-pop">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-900">
+                  <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">
                     <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Click a starter to insert it into your box:
                   </span>
-                  <button onclick="toggleStarters('${key}')" class="text-xs text-amber-800 hover:underline shrink-0">Hide</button>
+                  <button onclick="toggleStarters('${key}')" class="text-xs font-bold text-[#1a1a1a] underline decoration-2 shrink-0">Hide</button>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   ${sec.starters.map(st => `
-                    <button type="button" onclick="insertStarter('${key}', \`${st.replace(/`/g, "\\`")}\`)" class="text-left text-xs bg-white hover:bg-amber-100 active:scale-95 text-slate-800 border border-amber-300 px-3 py-2 rounded-xl shadow-sm transition max-w-full whitespace-normal break-words">
+                    <button type="button" onclick="insertStarter('${key}', \`${st.replace(/`/g, "\\`")}\`)" class="sketch-btn-sm text-left text-xs bg-white hover:bg-[#fde047] text-[#1a1a1a] font-medium px-3 py-2 rounded-lg max-w-full whitespace-normal break-words">
                       + "${st}"
                     </button>
                   `).join("")}
@@ -1440,29 +1507,29 @@
                     rows="5"
                     oninput="handleTyping('${key}', this.value)"
                     placeholder="${sec.placeholder}"
-                    class="w-full flex-1 rounded-xl border-2 border-parchment-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 bg-white p-3.5 font-serif text-sm sm:text-base text-slate-800 leading-relaxed focus:outline-none transition resize-y"
+                    class="sketch-input w-full flex-1 rounded-xl p-3.5 font-serif text-sm sm:text-base text-[#1a1a1a] placeholder:text-neutral-400 leading-relaxed transition resize-y"
                   >${state.drafts[key]}</textarea>
 
                   <!-- Word Target Progress Bar -->
-                  <div class="mt-2 flex items-center gap-3">
-                    <div class="flex-1 h-2 bg-parchment-200 rounded-full overflow-hidden">
+                  <div class="mt-2.5 flex items-center gap-3">
+                    <div class="flex-1 h-2.5 bg-white border-2 border-[#1a1a1a] rounded-full overflow-hidden">
                       <div id="bar-${key}" class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
                     </div>
-                    <span id="sc-${key}" class="text-[11px] font-medium text-slate-500 shrink-0">
+                    <span id="sc-${key}" class="text-[11px] font-bold text-neutral-600 shrink-0">
                       ${analysis.sentenceCount} ${analysis.sentenceCount === 1 ? 'sentence' : 'sentences'}
                     </span>
                   </div>
                 </div>
 
                 <!-- Live Coach & Checklist Panel -->
-                <div id="coach-${key}" class="lg:col-span-5 min-w-0 bg-white rounded-xl border border-parchment-300 p-3.5 flex flex-col justify-between space-y-3">
+                <div id="coach-${key}" class="lg:col-span-5 min-w-0 coach-note rounded-xl p-3.5 flex flex-col justify-between space-y-3">
                   <!-- Checklist -->
                   <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-desk-700">
+                    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-dashed border-[#1a1a1a]/20">
+                      <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">
                         What to Include
                       </span>
-                      <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-extrabold text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] flex items-center gap-1 shrink-0 transition">
                         <i class="fa-solid fa-rotate"></i> Check Now
                       </button>
                     </div>
@@ -1470,9 +1537,9 @@
                       ${sec.checklist.map((item, cIdx) => {
                         const passed = analysis.checks[cIdx];
                         return `
-                          <li class="flex items-start gap-2 text-xs ${passed ? 'text-emerald-800 font-semibold' : 'text-slate-600'}">
-                            <span class="mt-0.5 shrink-0 ${passed ? 'text-emerald-600' : 'text-slate-300'}">
-                              <i class="fa-solid ${passed ? 'fa-circle-check' : 'fa-circle'}"></i>
+                          <li class="flex items-start gap-2 text-xs ${passed ? 'text-[#1a1a1a] font-bold' : 'text-neutral-600'}">
+                            <span class="mt-0.5 shrink-0 inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#1a1a1a] ${passed ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-transparent'}">
+                              <i class="fa-solid fa-check text-[9px]"></i>
                             </span>
                             <span>${item.label}</span>
                           </li>
@@ -1482,16 +1549,16 @@
                   </div>
 
                   <!-- Immediate Feedback ("2 Stars & a Next Step") -->
-                  <div class="pt-2.5 border-t border-parchment-200 space-y-1.5">
+                  <div class="pt-2.5 border-t-2 border-dashed border-[#1a1a1a]/20 space-y-1.5">
                     ${analysis.stars.map(star => `
-                      <div class="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50/80 px-2.5 py-1.5 rounded-lg border border-emerald-200/70">
-                        <i class="fa-solid fa-star text-amber-500 mt-0.5 shrink-0"></i>
+                      <div class="flex items-start gap-2 text-xs text-[#1a1a1a] bg-[#fefce8] px-2.5 py-1.5 rounded-lg border-2 border-[#1a1a1a]">
+                        <i class="fa-solid fa-star text-[#1a1a1a] mt-0.5 shrink-0"></i>
                         <span>${star}</span>
                       </div>
                     `).join("")}
 
-                    <div class="flex items-start gap-2 text-xs ${analysis.metCount === 3 && !analysis.hasRunOn ? 'text-emerald-900 bg-emerald-100/70 border-emerald-300' : 'text-desk-800 bg-parchment-100 border-parchment-300'} px-2.5 py-2 rounded-lg border">
-                      <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy text-amber-600' : 'fa-compass text-amber-600'} mt-0.5 shrink-0"></i>
+                    <div class="flex items-start gap-2 text-xs text-[#1a1a1a] ${analysis.metCount === 3 && !analysis.hasRunOn ? 'bg-[#fde047]' : 'bg-white'} px-2.5 py-2 rounded-lg border-2 border-[#1a1a1a]">
+                      <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy' : 'fa-compass'} text-[#1a1a1a] mt-0.5 shrink-0"></i>
                       <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
                     </div>
                   </div>
@@ -1521,7 +1588,7 @@
       const inSweetSpot = analysis.wordCount >= sec.targetMin && analysis.wordCount <= sec.targetMax + 25;
       if (wcEl) {
         wcEl.textContent = analysis.wordCount;
-        wcEl.className = `font-extrabold ${inSweetSpot ? 'text-emerald-700' : 'text-slate-900'}`;
+        wcEl.className = `font-extrabold ${inSweetSpot ? 'bg-[#fde047] px-1 rounded' : 'text-[#1a1a1a]'}`;
       }
       if (scEl) {
         scEl.textContent = `${analysis.sentenceCount} ${analysis.sentenceCount === 1 ? 'sentence' : 'sentences'}`;
@@ -1530,29 +1597,26 @@
         const pct = Math.min(100, Math.round((analysis.wordCount / sec.targetMax) * 100));
         barEl.style.width = `${pct}%`;
         barEl.className = `h-full rounded-full transition-all duration-300 ${
-          analysis.wordCount === 0 ? "bg-slate-300" : inSweetSpot ? "bg-emerald-500" : analysis.wordCount < sec.targetMin ? "bg-amber-400" : "bg-sky-500"
+          analysis.wordCount === 0 ? "bg-neutral-200" : inSweetSpot ? "bg-[#1a1a1a]" : analysis.wordCount < sec.targetMin ? "bg-[#fde047]" : "bg-neutral-700"
         }`;
       }
 
-      // Update card header badge & border
+      // Update card header badge & header tint
       if (cardEl) {
-        if (analysis.metCount === 3) {
-          cardEl.classList.remove("border-parchment-300");
-          cardEl.classList.add("border-emerald-400", "ring-2", "ring-emerald-500/15");
-        } else {
-          cardEl.classList.add("border-parchment-300");
-          cardEl.classList.remove("border-emerald-400", "ring-2", "ring-emerald-500/15");
+        const headerBar = cardEl.firstElementChild;
+        if (headerBar) {
+          headerBar.className = `px-4 sm:px-5 py-3.5 ${analysis.metCount === 3 ? 'bg-[#fef9c3]/70' : 'bg-[#fcfcfa]'} border-b-2 border-[#1a1a1a] flex flex-wrap items-center justify-between gap-2.5`;
         }
         const badgeNum = cardEl.querySelector(".w-8.h-8");
         const checkPill = cardEl.querySelector(".rounded-full");
         if (badgeNum) {
           const idx = SECTION_KEYS.indexOf(key);
           badgeNum.innerHTML = analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1;
-          badgeNum.className = `w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors shrink-0`;
+          badgeNum.className = `w-8 h-8 rounded-lg border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-[#1a1a1a] text-white'} font-extrabold text-sm flex items-center justify-center transition-colors shrink-0`;
         }
         if (checkPill) {
           checkPill.textContent = `${analysis.metCount}/3 Checks`;
-          checkPill.className = `text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}`;
+          checkPill.className = `text-[11px] font-extrabold px-2 py-0.5 rounded-full border-2 border-[#1a1a1a] whitespace-nowrap ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-[#1a1a1a]'}`;
         }
       }
 
@@ -1561,9 +1625,9 @@
       if (coachEl) {
         coachEl.innerHTML = `
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-desk-700">What to Include</span>
-              <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-dashed border-[#1a1a1a]/20">
+              <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">What to Include</span>
+              <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-extrabold text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] flex items-center gap-1 shrink-0 transition">
                 <i class="fa-solid fa-rotate"></i> Check Now
               </button>
             </div>
@@ -1571,9 +1635,9 @@
               ${sec.checklist.map((item, cIdx) => {
                 const passed = analysis.checks[cIdx];
                 return `
-                  <li class="flex items-start gap-2 text-xs ${passed ? 'text-emerald-800 font-semibold' : 'text-slate-600'}">
-                    <span class="mt-0.5 shrink-0 ${passed ? 'text-emerald-600' : 'text-slate-300'}">
-                      <i class="fa-solid ${passed ? 'fa-circle-check' : 'fa-circle'}"></i>
+                  <li class="flex items-start gap-2 text-xs ${passed ? 'text-[#1a1a1a] font-bold' : 'text-neutral-600'}">
+                    <span class="mt-0.5 shrink-0 inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#1a1a1a] ${passed ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-transparent'}">
+                      <i class="fa-solid fa-check text-[9px]"></i>
                     </span>
                     <span>${item.label}</span>
                   </li>
@@ -1582,16 +1646,16 @@
             </ul>
           </div>
 
-          <div class="pt-2.5 border-t border-parchment-200 space-y-1.5">
+          <div class="pt-2.5 border-t-2 border-dashed border-[#1a1a1a]/20 space-y-1.5">
             ${analysis.stars.map(star => `
-              <div class="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50/80 px-2.5 py-1.5 rounded-lg border border-emerald-200/70">
-                <i class="fa-solid fa-star text-amber-500 mt-0.5 shrink-0"></i>
+              <div class="flex items-start gap-2 text-xs text-[#1a1a1a] bg-[#fefce8] px-2.5 py-1.5 rounded-lg border-2 border-[#1a1a1a]">
+                <i class="fa-solid fa-star text-[#1a1a1a] mt-0.5 shrink-0"></i>
                 <span>${star}</span>
               </div>
             `).join("")}
 
-            <div class="flex items-start gap-2 text-xs ${analysis.metCount === 3 && !analysis.hasRunOn ? 'text-emerald-900 bg-emerald-100/70 border-emerald-300' : 'text-desk-800 bg-parchment-100 border-parchment-300'} px-2.5 py-2 rounded-lg border">
-              <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy text-amber-600' : 'fa-compass text-amber-600'} mt-0.5 shrink-0"></i>
+            <div class="flex items-start gap-2 text-xs text-[#1a1a1a] ${analysis.metCount === 3 && !analysis.hasRunOn ? 'bg-[#fde047]' : 'bg-white'} px-2.5 py-2 rounded-lg border-2 border-[#1a1a1a]">
+              <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy' : 'fa-compass'} text-[#1a1a1a] mt-0.5 shrink-0"></i>
               <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
             </div>
           </div>
@@ -1671,18 +1735,10 @@
     function renderHandwritingSelectors() {
       document.querySelectorAll(".hw-size-btn").forEach(btn => {
         const isSelected = btn.getAttribute("data-hw-size") === state.handwritingSize;
-        const isDark = btn.getAttribute("data-hw-theme") === "dark";
         btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
-
-        if (isDark) {
-          btn.className = isSelected
-            ? "hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition bg-amber-400 text-desk-900 shadow-sm"
-            : "hw-size-btn px-2 py-1 rounded-lg text-[11px] font-bold transition text-parchment-200 hover:bg-white/10";
-        } else {
-          btn.className = isSelected
-            ? "hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-desk-800 text-amber-300 shadow-sm"
-            : "hw-size-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-parchment-200";
-        }
+        btn.className = isSelected
+          ? "hw-size-btn px-2.5 py-1 rounded-md text-xs font-extrabold transition bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a]"
+          : "hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-[#1a1a1a] border-2 border-transparent hover:border-[#1a1a1a] hover:bg-[#fef9c3]";
       });
     }
 
@@ -1709,14 +1765,14 @@
       if (plainBtn) {
         plainBtn.setAttribute("aria-selected", !isBooklet ? "true" : "false");
         plainBtn.className = !isBooklet
-          ? "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-desk-800 text-amber-300 shadow-sm"
-          : "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-parchment-100";
+          ? "px-3 py-1.5 rounded-md text-xs font-extrabold transition flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a]"
+          : "px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-white text-[#1a1a1a] border-2 border-transparent hover:bg-[#fef9c3]";
       }
       if (bookletBtn) {
         bookletBtn.setAttribute("aria-selected", isBooklet ? "true" : "false");
         bookletBtn.className = isBooklet
-          ? "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-700 text-white shadow-sm"
-          : "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-parchment-100";
+          ? "px-3 py-1.5 rounded-md text-xs font-extrabold transition flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a]"
+          : "px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-white text-[#1a1a1a] border-2 border-transparent hover:bg-[#fef9c3]";
       }
 
       if (plainBox) plainBox.classList.toggle("hidden", isBooklet);
@@ -1742,11 +1798,11 @@
 
       // Update pill styles
       document.querySelectorAll(".genre-pill").forEach(btn => {
-        btn.className = "genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20 max-w-full text-left";
+        btn.className = "genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left";
       });
       const activeBtn = document.getElementById(`tab-${genreKey}`);
       if (activeBtn) {
-        activeBtn.className = "genre-pill px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow max-w-full text-left";
+        activeBtn.className = "genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left";
       }
 
       renderPromptArea();
@@ -1800,8 +1856,14 @@
     function toggleStarters(key) {
       state.startersOpen[key] = !state.startersOpen[key];
       const drawer = document.getElementById(`starters-${key}`);
+      const btn = document.getElementById(`starters-btn-${key}`);
       if (drawer) {
         drawer.classList.toggle("hidden", !state.startersOpen[key]);
+      }
+      if (btn) {
+        btn.className = `sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap ${
+          state.startersOpen[key] ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white hover:bg-[#fef9c3] text-[#1a1a1a]'
+        }`;
       }
     }
 
@@ -1831,10 +1893,10 @@
           <div class="a4-sheet">
             <div class="a4-sheet-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-desk-800 text-amber-300 font-extrabold uppercase tracking-wide text-[11px]">Page 1</span>
-                <span class="font-semibold text-slate-600">Examination Answer Book</span>
+                <span class="px-2 py-0.5 rounded bg-[#fde047] border border-[#1a1a1a] text-[#1a1a1a] font-extrabold uppercase tracking-wide text-[11px]">Page 1</span>
+                <span class="font-sketch text-sm font-bold text-[#1a1a1a]">Examination Answer Book</span>
               </div>
-              <span class="text-[11px] font-semibold text-slate-500">${profile.label} handwriting (~${profile.wordsPerPage} words/page)</span>
+              <span class="text-[11px] font-bold text-neutral-600">${profile.label} handwriting (~${profile.wordsPerPage} words/page)</span>
             </div>
             <div class="a4-ruled-area">
               <div class="a4-handwriting ${profile.fontSizeClass} opacity-60 italic">
@@ -1859,24 +1921,24 @@
         const blocksHtml = page.blocks.map(block => {
           const safeText = escapeHtml(block.text);
           const contPrefix = block.isContinuation
-            ? `<span class="inline-block text-[11px] font-sans font-bold uppercase tracking-wider text-sky-700 bg-sky-100/90 px-1.5 py-0.5 rounded mr-1.5 align-middle">cont.</span>`
+            ? `<span class="inline-block text-[10px] font-sans font-extrabold uppercase tracking-wider text-[#1a1a1a] bg-[#fde047] border border-[#1a1a1a] px-1.5 py-0.5 rounded mr-1.5 align-middle">cont.</span>`
             : "";
           return `<p>${contPrefix}${safeText}</p>`;
         }).join("");
 
         const pageBreakHtml = index > 0
-          ? `<div class="a4-page-break"><span><i class="fa-solid fa-scissors mr-1.5 text-amber-700"></i>Page Break — Spills onto A4 Page ${page.pageNumber}</span></div>`
+          ? `<div class="a4-page-break"><span><i class="fa-solid fa-scissors mr-1.5"></i>Page Break — Spills onto A4 Page ${page.pageNumber}</span></div>`
           : "";
 
         const sheetFooterHtml = page.continuesToNext
           ? `
-            <div class="px-4 py-1.5 bg-parchment-50/90 border-t border-parchment-200 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+            <div class="px-4 py-1.5 bg-[#fcfcfa] border-t-2 border-[#1a1a1a] flex items-center justify-between text-[11px] text-neutral-700 font-semibold">
               <span>End of Page ${page.pageNumber} (~${A4_LINES_PER_PAGE} ruled lines)</span>
-              <span class="font-bold text-sky-700">Continues on Page ${page.pageNumber + 1} <i class="fa-solid fa-arrow-down ml-1"></i></span>
+              <span class="font-extrabold text-[#1a1a1a] bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a]">Continues on Page ${page.pageNumber + 1} <i class="fa-solid fa-arrow-down ml-1"></i></span>
             </div>
           `
           : `
-            <div class="px-4 py-1.5 bg-parchment-50/90 border-t border-parchment-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-medium">
+            <div class="px-4 py-1.5 bg-[#fcfcfa] border-t-2 border-[#1a1a1a] flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-700 font-semibold">
               <span>Page ${page.pageNumber} of ${totalPages} • ~${pageFillPct}% of A4 page filled</span>
               <span>${profile.label} handwriting (~${profile.wordsPerPage} words / page)</span>
             </div>
@@ -1887,13 +1949,13 @@
           <div class="a4-sheet">
             <div class="a4-sheet-header px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-desk-800 text-amber-300 font-extrabold uppercase tracking-wide text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-[#fde047] border border-[#1a1a1a] text-[#1a1a1a] font-extrabold uppercase tracking-wide text-[11px]">
                   Page ${page.pageNumber}${totalPages > 1 ? ` of ${totalPages}` : ""}
                 </span>
-                <span class="font-semibold text-slate-600">A4 Exam Answer Sheet</span>
-                ${page.continuedFromPrev ? `<span class="text-[11px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">Continued from Page ${page.pageNumber - 1}</span>` : ""}
+                <span class="font-sketch text-sm font-bold text-[#1a1a1a]">A4 Exam Answer Sheet</span>
+                ${page.continuedFromPrev ? `<span class="text-[11px] font-bold text-[#1a1a1a] bg-white border border-[#1a1a1a] px-2 py-0.5 rounded-full">Continued from Page ${page.pageNumber - 1}</span>` : ""}
               </div>
-              <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">
+              <span class="text-[11px] font-extrabold text-[#1a1a1a] whitespace-nowrap">
                 ~${estPageLines} / ${A4_LINES_PER_PAGE} lines • ${page.wordCount} ${page.wordCount === 1 ? 'word' : 'words'}
               </span>
             </div>
@@ -1934,7 +1996,7 @@
 
       const outputEl = document.getElementById("assembled-essay-output");
       if (paragraphs.length === 0) {
-        outputEl.innerHTML = `<span class="italic text-slate-400">Your essay is currently empty. Close this window and start typing into the Introduction or Paragraph 1 boxes!</span>`;
+        outputEl.innerHTML = `<span class="italic text-neutral-500">Your essay is currently empty. Close this window and start typing into the Introduction or Paragraph 1 boxes!</span>`;
       } else {
         outputEl.textContent = paragraphs.join("\n\n");
       }
