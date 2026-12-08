@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Cycle English — Guided Writing Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for cozy literary feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#FDFBF7',
+              100: '#F7F2E7',
+              200: '#EDE3D0',
+              300: '#DFCDAE',
+            },
+            desk: {
+              700: '#4A3728',
+              800: '#36271C',
+              900: '#241911',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle wood/parchment textures and smooth animations */
+    body {
+      background-color: #F4EFE6;
+      background-image: radial-gradient(#DFD5C5 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(54, 39, 28, 0.08), 0 1px 3px 0 rgba(54, 39, 28, 0.05);
+    }
+
+    .wood-header {
+      background: linear-gradient(135deg, #3B2A1E 0%, #261A12 100%);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom scrollbar for clean Teams embedding */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDE3D0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8A389;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C755A;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- TOP GAMIFIED HEADER (Wood & Brass Bookshelf Vibe) -->
+  <header class="wood-header text-parchment-50 sticky top-0 z-30 border-b-4 border-amber-600/80 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl shrink-0 shadow-inner">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Junior Cycle English</span>
+              <span class="hidden sm:inline text-xs text-parchment-300">• Interactive Exam Coach</span>
+            </div>
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+              Guided Writing Studio
+            </h1>
+          </div>
+        </div>
+
+        <!-- Gamified XP & Rank Bar -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-black/30 px-3.5 py-2 rounded-2xl border border-white/10">
+          <div class="flex items-center gap-2.5">
+            <div id="rank-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-desk-900 flex items-center justify-center font-bold shadow">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="rank-title" class="text-xs sm:text-sm font-bold text-amber-300">Drafting Apprentice</span>
+                <span id="xp-badge" class="text-xs font-extrabold bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-400/30">
+                  0 / 400 XP
+                </span>
+              </div>
+              <div class="w-36 sm:w-44 h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
+                <div id="xp-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 rounded-full transition-all duration-500" style="width: 4%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-1.5 border-l border-white/10 pl-3">
+            <button onclick="openPreviewModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Full Essay</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shelf / Genre Selector Pills -->
+      <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-parchment-300 mr-1"><i class="fa-solid fa-book-bookmark mr-1 text-amber-400"></i>Choose Shelf:</span>
+        <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow">
+          <i class="fa-solid fa-book-open"></i> Studied Text (Novel/Drama/Film)
+        </button>
+        <button onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20">
+          <i class="fa-solid fa-bullhorn"></i> Persuasive Speech / Article
+        </button>
+        <button onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Narrative / Descriptive
+        </button>
+        <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20">
+          <i class="fa-solid fa-newspaper"></i> Unseen & Media Response
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- ACTIVE EXAM QUESTION CARD -->
+    <section class="bg-parchment-50 rounded-2xl border-2 border-parchment-300 card-shadow p-5 sm:p-6 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="genre-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-desk-800 text-amber-300">
+              <i class="fa-solid fa-book-open"></i> Studied Text Question
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              <i class="fa-solid fa-highlighter text-amber-600 mr-1"></i>Highlighted words = exam command verbs to echo in your answer
+            </span>
+          </div>
+
+          <!-- Display Prompt -->
+          <div id="prompt-display-box" class="pt-1">
+            <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-slate-900 leading-relaxed font-normal"></p>
+          </div>
+
+          <!-- Custom Prompt Input (Hidden by default) -->
+          <div id="custom-prompt-box" class="hidden pt-1 space-y-2">
+            <label for="custom-prompt-input" class="block text-xs font-bold uppercase tracking-wider text-desk-700">Paste or type your own exam question:</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="custom-prompt-input" type="text" placeholder="e.g., Describe a key moment from your studied film where tension is created..." class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-amber-400 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button onclick="applyCustomPrompt()" class="px-4 py-2.5 rounded-xl bg-desk-800 hover:bg-desk-700 text-white text-xs sm:text-sm font-semibold transition">
+                Use Question
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Controls -->
+        <div class="flex flex-wrap sm:flex-nowrap lg:flex-col gap-2 shrink-0">
+          <button onclick="drawRandomQuestion()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-desk-900 font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-dice"></i>
+            <span>Draw New Question</span>
+          </button>
+          <button onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-pen"></i>
+            <span>Custom Question</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prompt Tip Strip -->
+      <div class="mt-4 pt-3 border-t border-parchment-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+        <div id="genre-strategy-tip" class="flex items-start sm:items-center gap-2">
+          <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 sm:mt-0"></i>
+          <span><strong>Examiner Tip:</strong> Name your studied text & author/director in the introduction, and use <strong>PQE</strong> (Point, Quote/Example, Explain) in each body paragraph.</span>
+        </div>
+        <button onclick="resetAllSections()" class="text-slate-500 hover:text-rose-600 font-medium underline self-end sm:self-auto shrink-0">
+          Clear All Boxes
+        </button>
+      </div>
+    </section>
+
+    <!-- GUIDED SECTION CARDS CONTAINER -->
+    <div id="sections-container" class="space-y-5">
+      <!-- Dynamically rendered section cards (Introduction, Paragraph 1, Paragraph 2, Conclusion) -->
+    </div>
+
+    <!-- BOTTOM SUMMARY & EXPORT BAR -->
+    <section class="bg-desk-800 text-parchment-50 rounded-2xl p-5 shadow-lg border border-desk-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-base text-white">Ready to submit to Teams or OneNote?</h2>
+          <p class="text-xs sm:text-sm text-parchment-200">
+            Total Word Count: <strong id="total-words-footer" class="text-amber-300">0 words</strong> • Checkpoints Met: <strong id="total-checks-footer" class="text-emerald-300">0 / 12</strong>
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 w-full sm:w-auto">
+        <button onclick="openPreviewModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-desk-900 font-extrabold text-sm shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-eye"></i>
+          <span>Preview & Copy Full Answer</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FULL ESSAY PREVIEW & EXPORT MODAL -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment-50 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border-2 border-parchment-300 shadow-2xl animate-pop overflow-hidden">
+      <!-- Modal Header -->
+      <div class="wood-header text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-scroll text-amber-400 text-lg"></i>
+          <div>
+            <h3 class="font-serif font-bold text-lg">Completed Response Preview</h3>
+            <p class="text-xs text-parchment-200">Stitched cleanly from your 4 guided sections</p>
+          </div>
+        </div>
+        <button onclick="closePreviewModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-4 flex-1">
+        <!-- Stats Banner -->
+        <div class="grid grid-cols-3 gap-3 bg-parchment-100 p-3.5 rounded-xl border border-parchment-300 text-center">
+          <div>
+            <span class="block text-[11px] uppercase font-bold text-slate-500">Total Words</span>
+            <span id="modal-word-count" class="text-lg font-extrabold text-desk-800">0</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase font-bold text-slate-500">Checkpoints</span>
+            <span id="modal-checkpoints" class="text-lg font-extrabold text-emerald-700">0 / 12</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase font-bold text-slate-500">Studio Rank</span>
+            <span id="modal-rank" class="text-sm sm:text-base font-extrabold text-amber-700">Drafting Apprentice</span>
+          </div>
+        </div>
+
+        <!-- Question Reference -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block mb-1">Exam Question</span>
+          <p id="modal-question-text" class="text-sm font-serif text-slate-800"></p>
+        </div>
+
+        <!-- Assembled Essay Box -->
+        <div class="bg-white border border-parchment-300 rounded-xl p-5 shadow-inner">
+          <div id="assembled-essay-output" class="font-serif text-sm sm:text-base text-slate-800 leading-relaxed space-y-4 whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-parchment-100 px-6 py-4 border-t border-parchment-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span id="copy-toast" class="text-xs font-bold text-emerald-700 hidden flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-check"></i> Copied to clipboard! Ready to paste into Teams.
+        </span>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end ml-auto">
+          <button onclick="closePreviewModal()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-xs sm:text-sm transition">
+            Keep Editing
+          </button>
+          <button onclick="copyFullEssay()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-copy"></i>
+            <span>Copy Full Answer</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (Replaces confirm() cleanly) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment-50 rounded-2xl max-w-md w-full p-6 border-2 border-parchment-300 shadow-2xl animate-pop space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-eraser"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900">Clear all your writing?</h3>
+      </div>
+      <p class="text-sm text-slate-600">
+        This will empty all four writing boxes so you can start a fresh draft. Your current XP will reset for the new answer.
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-desk-800 font-semibold text-sm">
+          Cancel
+        </button>
+        <button onclick="executeResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">
+          Yes, Clear Boxes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. JUNIOR CYCLE CURRICULUM DATA (Questions, Tips, Checklists, Starters)
+    // =========================================================================
+    const GENRE_DATA = {
+      studied: {
+        label: "Studied Text (Novel / Drama / Film)",
+        badgeIcon: "fa-book-open",
+        strategyTip: "Name your studied text & author/director in the introduction, and use PQE (Point, Quote/Example, Explain) in each body paragraph.",
+        questions: [
+          "Choose a character from a novel or play you have studied who faces a difficult decision. Explain the choice they make and discuss how it affects them.",
+          "Describe a key moment of tension or conflict in your studied film or drama. Explain how the director or playwright creates this tension.",
+          "Select a relationship between two characters in a studied text. Discuss how this relationship changes over the course of the story.",
+          "Identify an important theme in a novel, play, or film you have studied. Explain how two key moments help the audience understand this theme.",
+          "Discuss how the setting (time and place) of your studied text shapes the characters' lives or creates atmosphere."
+        ],
+        sections: {
+          intro: {
+            title: "Introduction",
+            subtitle: "Set the scene & directly answer the prompt",
+            targetMin: 35,
+            targetMax: 75,
+            placeholder: "In the novel/play/film '...', written/directed by ..., the theme/character of ... is explored...",
+            checklist: [
+              { id: "s_intro_len", label: "Good opening length (30+ words)" },
+              { id: "s_intro_text", label: "Names the text title, genre, or author/director" },
+              { id: "s_intro_echo", label: "Echoes key words from the exam question" }
+            ],
+            starters: [
+              "In the studied novel/film '[Title]' by [Author/Director], ...",
+              "One of the most compelling aspects of '[Title]' is how...",
+              "Throughout '[Title]', the audience witnesses how..."
+            ]
+          },
+          para1: {
+            title: "Paragraph 1 — First Key Point (PQE)",
+            subtitle: "Point → Quote or Specific Moment → Explain effect",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "Firstly, we see this clearly when... For example, '...' This reveals that...",
+            checklist: [
+              { id: "s_p1_len", label: "Developed paragraph (70+ words)" },
+              { id: "s_p1_ev", label: "Includes a quote (\"...\") or specific scene detail" },
+              { id: "s_p1_an", label: "Uses analytical verbs (reveals, highlights, shows...)" }
+            ],
+            starters: [
+              "Firstly, this is clearly demonstrated in the opening chapters/scenes when...",
+              "A pivotal moment that illustrates this occurs when...",
+              "This is highlighted through the line/scene where, \"...\"",
+              "The author/director uses this moment to reveal that..."
+            ]
+          },
+          para2: {
+            title: "Paragraph 2 — Second Key Point (PQE)",
+            subtitle: "Develop your argument with a second piece of evidence",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "Furthermore, as the story develops... This is evident when... Consequently, the audience feels...",
+            checklist: [
+              { id: "s_p2_len", label: "Developed paragraph (70+ words)" },
+              { id: "s_p2_ev", label: "Includes a second quote or specific example" },
+              { id: "s_p2_an", label: "Explains impact on character, theme, or audience" }
+            ],
+            starters: [
+              "Furthermore, this becomes even more apparent later in the text when...",
+              "In contrast, another crucial turning point takes place when...",
+              "We can see the consequences of this when the character says/does...",
+              "Ultimately, this deepens our understanding of..."
+            ]
+          },
+          conc: {
+            title: "Conclusion",
+            subtitle: "Sum up your main points & leave a strong final thought",
+            targetMin: 35,
+            targetMax: 65,
+            placeholder: "In conclusion, '[Title]' powerfully demonstrates how... Overall, the reader/viewer is left with...",
+            checklist: [
+              { id: "s_conc_len", label: "Concise wrap-up (30+ words)" },
+              { id: "s_conc_sign", label: "Uses a concluding phrase (In conclusion, Overall...)" },
+              { id: "s_conc_echo", label: "Links firmly back to the exam question" }
+            ],
+            starters: [
+              "In conclusion, '[Title]' vividly illustrates how...",
+              "Overall, through key moments and character choices, the text shows...",
+              "Ultimately, this makes '[Title]' a memorable and thought-provoking study of..."
+            ]
+          }
+        }
+      },
+
+      persuasive: {
+        label: "Persuasive Speech / Article",
+        badgeIcon: "fa-bullhorn",
+        strategyTip: "Hook your audience immediately! Use direct address ('you', 'we'), rhetorical questions (?), and emotive language to win them over.",
+        questions: [
+          "Write the text of a persuasive speech for your school assembly arguing that smartphones should be banned during the entire school day.",
+          "Write an opinion article for a youth magazine persuading teenagers that reading fiction is more valuable than scrolling on social media.",
+          "Compose a persuasive speech to your classmates arguing that every student should take part in a sport, club, or creative activity.",
+          "Write an open letter to your local council persuading them to create more safe, free hangout spaces and facilities for young people.",
+          "Write a speech persuading your peers that small everyday actions by young people can make a real difference to climate change."
+        ],
+        sections: {
+          intro: {
+            title: "Introduction — Hook & Position",
+            subtitle: "Grab attention, address the audience & state your stance",
+            targetMin: 35,
+            targetMax: 75,
+            placeholder: "Imagine walking into a room where nobody looks up from a screen... Fellow students, today I stand before you to argue...",
+            checklist: [
+              { id: "p_intro_len", label: "Engaging opening (30+ words)" },
+              { id: "p_intro_addr", label: "Addresses audience directly (you, we, fellow...)" },
+              { id: "p_intro_hook", label: "Includes a hook (question ?, imagine, or bold claim)" }
+            ],
+            starters: [
+              "Imagine a world where... Fellow students, let me ask you this:",
+              "Have you ever stopped to wonder why we accept...?",
+              "Good morning everyone. Today, I want to challenge you to rethink..."
+            ]
+          },
+          para1: {
+            title: "Paragraph 1 — Strongest Argument & Evidence",
+            subtitle: "Present your primary reason with facts, examples & rhetoric",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "First and foremost, we cannot ignore the impact on... Ask yourself: is it really worth...? Research and everyday experience prove...",
+            checklist: [
+              { id: "p_p1_len", label: "Substantial argument (70+ words)" },
+              { id: "p_p1_rhet", label: "Uses a rhetorical question (?) or rule of three" },
+              { id: "p_p1_pron", label: "Uses inclusive language ('we', 'us', 'our')" }
+            ],
+            starters: [
+              "First and foremost, let us look at the reality facing us today:",
+              "Think about it for a moment: how can we expect to... if...?",
+              "The evidence is undeniable. Every single day, we see..."
+            ]
+          },
+          para2: {
+            title: "Paragraph 2 — Counter-Argument & Emotional Appeal",
+            subtitle: "Dismiss the opposing view & appeal to shared values",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "Some people might claim that... However, that argument ignores... We owe it to ourselves to...",
+            checklist: [
+              { id: "p_p2_len", label: "Substantial argument (70+ words)" },
+              { id: "p_p2_rebut", label: "Addresses & counters an opposing view (However...)" },
+              { id: "p_p2_emo", label: "Uses strong persuasive or emotive phrasing" }
+            ],
+            starters: [
+              "Of course, some critics might argue that... Yet they fail to see...",
+              "Even more importantly, this is not just about rules—it is about...",
+              "Can we really afford to stand by and do nothing while...?"
+            ]
+          },
+          conc: {
+            title: "Conclusion — Call to Action",
+            subtitle: "End with urgency and a memorable takeaway",
+            targetMin: 35,
+            targetMax: 65,
+            placeholder: "The choice is in our hands. Let us step up, speak out, and make that change starting today. Thank you.",
+            checklist: [
+              { id: "p_conc_len", label: "Punchy closing (30+ words)" },
+              { id: "p_conc_cta", label: "Includes a clear call to action (Let us, Join, Act)" },
+              { id: "p_conc_echo", label: "Reinforces your core message from the prompt" }
+            ],
+            starters: [
+              "The choice belongs to us. Let us take action today and...",
+              "So I leave you with one final thought: if not us, who? If not now, when?",
+              "Together, we have the power to change this. Thank you."
+            ]
+          }
+        }
+      },
+
+      narrative: {
+        label: "Narrative / Descriptive Story",
+        badgeIcon: "fa-wand-magic-sparkles",
+        strategyTip: "'Show, don't tell!' Focus on one tight moment in time, use sensory details (sight, sound, touch), and vary your sentence lengths.",
+        questions: [
+          "Write a descriptive story inspired by the moment just before a major event, match, or performance begins.",
+          "Describe a busy train station, harbour, or city street at dusk, capturing the sights, sounds, and atmosphere of the place.",
+          "Write a short story in which a character discovers an unexpected message or object hidden in an old coat pocket or attic.",
+          "Create a tense narrative scene set during a sudden power cut on a stormy winter evening.",
+          "Write a personal or fictional narrative about a journey that did not go according to plan."
+        ],
+        sections: {
+          intro: {
+            title: "Opening — Setting & Atmosphere",
+            subtitle: "Drop the reader straight into the scene with sensory detail",
+            targetMin: 35,
+            targetMax: 75,
+            placeholder: "Rain hammered against the rattled glass like gravel, and the streetlamp outside flickered into a pale amber glow...",
+            checklist: [
+              { id: "n_intro_len", label: "Atmospheric opening (30+ words)" },
+              { id: "n_intro_sense", label: "Uses sensory imagery (light, sound, cold, shadow...)" },
+              { id: "n_intro_hook", label: "Establishes a clear setting or mood immediately" }
+            ],
+            starters: [
+              "A thin layer of frost clung to the windowpane as...",
+              "The air smelled of damp concrete and distant woodsmoke when...",
+              "Seconds ticked by like hours in the cramped, silent hallway..."
+            ]
+          },
+          para1: {
+            title: "Paragraph 1 — Rising Action & Detail",
+            subtitle: "Introduce movement, character reaction, or a small discovery",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "Slowly, I reached toward the brass handle. My fingers trembled slightly as the hinges let out a sharp groan...",
+            checklist: [
+              { id: "n_p1_len", label: "Vivid scene development (70+ words)" },
+              { id: "n_p1_craft", label: "Uses imagery/comparison (like, as, vivid verbs)" },
+              { id: "n_p1_pace", label: "Varies sentence length (mix of short & longer)" }
+            ],
+            starters: [
+              "With a deep breath, I stepped forward and noticed...",
+              "Every shadow seemed to stretch across the floorboards as...",
+              "\"Did you hear that?\" whispered..., glancing over their shoulder."
+            ]
+          },
+          para2: {
+            title: "Paragraph 2 — The Turning Point / Climax",
+            subtitle: "Build tension or emotion at the heart of the moment",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "Suddenly, the entire room plunged into darkness. My heart hammered against my ribs as footsteps echoed...",
+            checklist: [
+              { id: "n_p2_len", label: "Detailed climax/turning point (70+ words)" },
+              { id: "n_p2_show", label: "Shows emotion through action (heart raced, hands shook)" },
+              { id: "n_p2_echo", label: "Connects clearly to the scenario in the prompt" }
+            ],
+            starters: [
+              "In that split second, everything changed...",
+              "Before I could react, a sudden crash echoed from...",
+              "My breath caught in my throat as I unfolded the..."
+            ]
+          },
+          conc: {
+            title: "Ending — Resolution or Lingering Image",
+            subtitle: "Close on a memorable image, realization, or twist",
+            targetMin: 35,
+            targetMax: 65,
+            placeholder: "As the first pale streak of dawn broke over the rooftops, I knew nothing would ever look quite the same again.",
+            checklist: [
+              { id: "n_conc_len", label: "Effective closing (30+ words)" },
+              { id: "n_conc_img", label: "Ends with a strong final image or reflection" },
+              { id: "n_conc_tone", label: "Matches the tone of the story smoothly" }
+            ],
+            starters: [
+              "As the noise finally faded into silence, I realized...",
+              "Stepping back out into the cool night air, I carried...",
+              "Long after the crowd had gone, that single moment remained."
+            ]
+          }
+        }
+      },
+
+      unseen: {
+        label: "Unseen & Media Response",
+        badgeIcon: "fa-newspaper",
+        strategyTip: "Treat visuals, posters, or unseen extracts like clues: identify the target audience, layout/tone, and back up every point with specific detail.",
+        questions: [
+          "Imagine you are reviewing a newly released film, game, or book for a student website. Evaluate what makes it engaging for a teenage audience.",
+          "Explain how an effective advertisement or public awareness poster uses colour, imagery, and slogans to persuade young people.",
+          "Discuss how a journalist or podcast host can make a serious news topic interesting and accessible for Junior Cycle students.",
+          "Compare how reading a story in a book differs from watching the same story adapted on screen. Explain which medium you prefer and why.",
+          "Evaluate how book covers or film posters use visual clues to signal the genre and mood of a story before you even begin."
+        ],
+        sections: {
+          intro: {
+            title: "Introduction — Context & Overview",
+            subtitle: "Identify the text/medium, target audience & main purpose",
+            targetMin: 35,
+            targetMax: 75,
+            placeholder: "When targeting a teenage audience, effective media and reviews rely on a blend of visual appeal, clear tone, and relatable themes...",
+            checklist: [
+              { id: "u_intro_len", label: "Clear opening (30+ words)" },
+              { id: "u_intro_aud", label: "Identifies target audience or purpose" },
+              { id: "u_intro_echo", label: "Addresses the exact focus of the prompt" }
+            ],
+            starters: [
+              "In today's media-saturated world, capturing a teenage audience requires...",
+              "At first glance, an effective poster/review immediately signals...",
+              "Whether on screen or on the page, engaging an audience depends on..."
+            ]
+          },
+          para1: {
+            title: "Paragraph 1 — Technique & Audience Impact",
+            subtitle: "Analyze a specific feature (visuals, tone, or structure)",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "Firstly, visual and structural choices play a vital role. For instance, bold typography and contrasting colours draw the viewer's eye...",
+            checklist: [
+              { id: "u_p1_len", label: "Detailed analysis (70+ words)" },
+              { id: "u_p1_ev", label: "Gives a concrete example ('for instance', 'such as')" },
+              { id: "u_p1_an", label: "Explains how the technique affects the audience" }
+            ],
+            starters: [
+              "Firstly, the use of visual design and layout immediately...",
+              "For example, when a creator uses bold contrast or a catchy slogan, it...",
+              "This technique is particularly effective for young people because..."
+            ]
+          },
+          para2: {
+            title: "Paragraph 2 — Language, Tone & Engagement",
+            subtitle: "Discuss a second feature or point of comparison",
+            targetMin: 75,
+            targetMax: 135,
+            placeholder: "In addition, tone and register determine whether an audience stays interested. A conversational yet informative voice...",
+            checklist: [
+              { id: "u_p2_len", label: "Detailed analysis (70+ words)" },
+              { id: "u_p2_term", label: "Uses media/literary terms (tone, audience, imagery, layout)" },
+              { id: "u_p2_an", label: "Evaluates why this works well (or falls short)" }
+            ],
+            starters: [
+              "In addition to visual elements, the tone and language must...",
+              "On the other hand, while film offers immediate soundtrack and visuals, books...",
+              "By combining clear facts with relatable examples, the creator..."
+            ]
+          },
+          conc: {
+            title: "Conclusion — Overall Verdict",
+            subtitle: "Summarize your evaluation clearly",
+            targetMin: 35,
+            targetMax: 65,
+            placeholder: "Overall, when tone, visuals, and clear purpose work together, the message becomes impossible for the audience to ignore.",
+            checklist: [
+              { id: "u_conc_len", label: "Clear summary verdict (30+ words)" },
+              { id: "u_conc_sign", label: "Uses a concluding marker (Overall, In summary...)" },
+              { id: "u_conc_echo", label: "Answers the prompt directly" }
+            ],
+            starters: [
+              "Overall, it is the combination of smart design and engaging tone that...",
+              "In summary, understanding the target audience is the key to...",
+              "Ultimately, this proves why thoughtful craft makes all the difference."
+            ]
+          }
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      genre: "studied",
+      promptIndex: 0,
+      customPrompt: null,
+      drafts: {
+        intro: "",
+        para1: "",
+        para2: "",
+        conc: ""
+      },
+      collapsed: {
+        intro: false,
+        para1: false,
+        para2: false,
+        conc: false
+      },
+      startersOpen: {
+        intro: false,
+        para1: false,
+        para2: false,
+        conc: false
+      }
+    };
+
+    const SECTION_KEYS = ["intro", "para1", "para2", "conc"];
+
+    // =========================================================================
+    // 3. HEURISTIC EXAM COACH ENGINE (Real-time Student Feedback)
+    // =========================================================================
+    function getActivePrompt() {
+      if (state.customPrompt && state.customPrompt.trim().length > 0) {
+        return state.customPrompt.trim();
+      }
+      const list = GENRE_DATA[state.genre].questions;
+      return list[state.promptIndex % list.length];
+    }
+
+    function extractPromptKeywords(promptText) {
+      const stopWords = new Set([
+        "write", "choose", "describe", "explain", "discuss", "identify", "select",
+        "create", "compose", "evaluate", "compare", "imagine", "about", "which",
+        "their", "there", "these", "those", "where", "would", "could", "should",
+        "from", "with", "that", "this", "into", "over", "under", "your", "have",
+        "more", "most", "some", "such", "than", "then", "when", "what", "how",
+        "they", "them", "been", "being", "make", "makes", "made", "take", "part"
+      ]);
+      const words = promptText
+        .toLowerCase()
+        .replace(/[^a-z\s]/g, "")
+        .split(/\s+/)
+        .filter(w => w.length >= 4 && !stopWords.has(w));
+      return [...new Set(words)];
+    }
+
+    function analyzeSection(sectionKey, text) {
+      const clean = text.trim();
+      const words = clean ? clean.split(/\s+/).filter(Boolean) : [];
+      const wordCount = words.length;
+      const sentences = clean
+        ? clean.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 0)
+        : [];
+      const sentenceCount = sentences.length;
+      const lower = clean.toLowerCase();
+
+      const promptKeywords = extractPromptKeywords(getActivePrompt());
+      const echoedKeywords = promptKeywords.filter(kw => lower.includes(kw));
+
+      // Pattern detectors
+      const hasQuotes = /["“”'‘’].{3,}["“”'‘’]/.test(clean);
+      const hasEvidencePhrase = /\b(for example|for instance|this is shown|this is evident|demonstrated when|occurs when|in the scene|in chapter|such as|proof of this)\b/i.test(clean);
+      const hasAnalyticalVerb = /\b(reveals|highlights|suggests|creates|demonstrates|conveys|symbolises|symbolizes|emphasises|emphasizes|illustrates|portrays|reflects|proves|reinforces|exposes|underlines)\b/i.test(clean);
+      const hasConcludingMarker = /\b(in conclusion|overall|to conclude|ultimately|in summary|all in all|finally)\b/i.test(clean);
+      const hasDirectAddress = /\b(you|your|yours|we|us|our|ours|fellow|everyone|together)\b/i.test(clean);
+      const hasRhetoricalOrRule3 = clean.includes("?") || /,\s*[^,]+,\s*and\s+/i.test(clean);
+      const hasRebuttal = /\b(however|although|some might argue|critics|on the other hand|yet|despite this|while some)\b/i.test(clean);
+      const hasCallToAction = /\b(let us|let's|join|stand up|act now|take action|make a change|start today|step up|demand|choose)\b/i.test(clean);
+      const hasSensoryWords = /\b(shadow|shadows|glow|flicker|whisper|whispered|echo|echoed|cold|damp|frost|amber|darkness|silence|silent|bright|shimmer|hammered|trembled|scent|smelled|roar|groan|pale|crimson|golden|chill)\b/i.test(clean);
+      const hasSimileOrImagery = /\b(like a|like the|as if|as though|seemed to)\b/i.test(clean) || hasSensoryWords;
+      const hasShowEmotion = /\b(heart|breath|fingers|hands|throat|pulse|shiver|stomach|eyes|gaze|voice|trembl|rac(ed|ing)|pound(ed|ing))\b/i.test(clean);
+      const hasMediaTerms = /\b(audience|tone|register|layout|imagery|colour|color|slogan|typography|font|contrast|headline|soundtrack|camera|visual|viewer|reader|medium)\b/i.test(clean);
+      const hasTextMention = /["“”'‘’].{2,}["“”'‘’]/.test(clean) || /\b(novel|play|drama|film|movie|author|director|playwright|poem|poet|protagonist|character)\b/i.test(clean);
+
+      // Sentence length variety / run-on check
+      const longSentences = sentences.filter(s => s.split(/\s+/).length > 38);
+      const sentenceLengths = sentences.map(s => s.split(/\s+/).length);
+      const hasVariedLengths = sentenceLengths.length >= 3 && (Math.max(...sentenceLengths) - Math.min(...sentenceLengths) >= 6);
+
+      // Evaluate 3 criteria per genre + section
+      const genreCfg = GENRE_DATA[state.genre].sections[sectionKey];
+      let checks = [false, false, false];
+      let stars = [];
+      let nextStep = "";
+
+      if (state.genre === "studied") {
+        if (sectionKey === "intro") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasTextMention;
+          checks[2] = echoedKeywords.length >= 1 && wordCount >= 15;
+
+          if (checks[1]) stars.push("You clearly referenced your studied text or literary form.");
+          if (checks[2]) stars.push(`Good focus on the prompt (echoed: "${echoedKeywords.slice(0, 2).join('", "')}").`);
+          if (checks[0]) stars.push("Solid introduction length to set up your response.");
+
+          if (!checks[1]) nextStep = "Name your studied novel, play, or film (in quotes) and its author or director.";
+          else if (!checks[2]) nextStep = `Echo a key word from the question (such as "${promptKeywords[0] || 'character'}") so the examiner sees you are answering directly.`;
+          else if (!checks[0]) nextStep = "Expand slightly (aim for 40–70 words) to outline the two main points you will discuss.";
+        } else if (sectionKey === "para1" || sectionKey === "para2") {
+          checks[0] = wordCount >= 70;
+          checks[1] = hasQuotes || hasEvidencePhrase;
+          checks[2] = hasAnalyticalVerb;
+
+          if (checks[1]) stars.push(hasQuotes ? "Great job embedding a direct quote to back up your point!" : "Nice use of specific textual evidence.");
+          if (checks[2]) stars.push("Strong analytical vocabulary—you are explaining *why* it matters, not just retelling the plot.");
+          if (checks[0]) stars.push("Well-developed paragraph length for a full PQE point.");
+
+          if (!checks[1]) nextStep = "Add a short quote in quotation marks (\"...\") or introduce a specific moment with 'For example...' or 'This is shown when...'.";
+          else if (!checks[2]) nextStep = "Add an explanation sentence using an analytical verb like 'reveals', 'highlights', 'suggests', or 'creates'.";
+          else if (!checks[0]) nextStep = "Develop your explanation a little further (aim for 80–130 words) linking back to the question.";
+        } else if (sectionKey === "conc") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasConcludingMarker;
+          checks[2] = echoedKeywords.length >= 1 && wordCount >= 15;
+
+          if (checks[1]) stars.push("Clear concluding signal to wrap up your answer.");
+          if (checks[2]) stars.push("You tied your final thoughts directly back to the exam question.");
+          if (checks[0]) stars.push("Balanced conclusion length.");
+
+          if (!checks[1]) nextStep = "Begin with a clear concluding phrase such as 'In conclusion,' or 'Overall,'.";
+          else if (!checks[2]) nextStep = `Restate your final answer using key words from the prompt (${promptKeywords.slice(0, 2).join(", ")}).`;
+          else if (!checks[0]) nextStep = "Add one final sentence on what the audience learns from this text (aim for 40–60 words).";
+        }
+      } else if (state.genre === "persuasive") {
+        if (sectionKey === "intro") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasDirectAddress;
+          checks[2] = clean.includes("?") || /\b(imagine|picture this|stop and think|truth is|fact is|today)\b/i.test(clean);
+
+          if (checks[1]) stars.push("Great direct address ('you'/'we') to connect with your audience immediately.");
+          if (checks[2]) stars.push("Strong opening hook to grab attention.");
+          if (checks[0]) stars.push("Effective opening length.");
+
+          if (!checks[1]) nextStep = "Speak directly to your listeners/readers using 'you', 'we', or 'fellow students'.";
+          else if (!checks[2]) nextStep = "Add an engaging hook—try opening with 'Imagine...' or a thought-provoking question (?).";
+          else if (!checks[0]) nextStep = "Add one more sentence clearly stating your main argument (aim for 40–70 words).";
+        } else if (sectionKey === "para1") {
+          checks[0] = wordCount >= 70;
+          checks[1] = hasRhetoricalOrRule3;
+          checks[2] = /\b(we|us|our)\b/i.test(clean);
+
+          if (checks[1]) stars.push("Effective rhetorical device (rhetorical question or rule of three) detected!");
+          if (checks[2]) stars.push("Inclusive pronouns ('we'/'us'/'our') build unity with your audience.");
+          if (checks[0]) stars.push("Substantial, well-paced persuasive paragraph.");
+
+          if (!checks[1]) nextStep = "Include a rhetorical question (?) or a 'rule of three' list to make your point punchier.";
+          else if (!checks[2]) nextStep = "Use inclusive pronouns like 'we', 'us', and 'our' so the audience feels part of the solution.";
+          else if (!checks[0]) nextStep = "Back up your point with a concrete everyday example (aim for 80–130 words).";
+        } else if (sectionKey === "para2") {
+          checks[0] = wordCount >= 70;
+          checks[1] = hasRebuttal;
+          checks[2] = hasDirectAddress || hasRhetoricalOrRule3;
+
+          if (checks[1]) stars.push("Smart counter-argument! Addressing and knocking down the other side sounds very convincing.");
+          if (checks[2]) stars.push("Strong persuasive voice maintained throughout the paragraph.");
+          if (checks[0]) stars.push("Well-developed second argument.");
+
+          if (!checks[1]) nextStep = "Acknowledge and dismiss the opposing side using 'Some might argue that... However,...'.";
+          else if (!checks[2]) nextStep = "Add a rhetorical question (?) or direct 'you/we' appeal to heighten the emotion.";
+          else if (!checks[0]) nextStep = "Expand on why your view outweighs the counter-argument (aim for 80–130 words).";
+        } else if (sectionKey === "conc") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasCallToAction;
+          checks[2] = echoedKeywords.length >= 1 || hasDirectAddress;
+
+          if (checks[1]) stars.push("Powerful call to action to leave a lasting impression!");
+          if (checks[2]) stars.push("Strong link back to your central message.");
+          if (checks[0]) stars.push("Punchy, memorable closing length.");
+
+          if (!checks[1]) nextStep = "End with a clear call to action—tell your audience what to do next (e.g., 'Let us...', 'Start today...').";
+          else if (!checks[2]) nextStep = "Echo the core topic of the prompt one final time before signing off.";
+          else if (!checks[0]) nextStep = "Add one memorable closing line (aim for 35–65 words).";
+        }
+      } else if (state.genre === "narrative") {
+        if (sectionKey === "intro") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasSensoryWords;
+          checks[2] = sentenceCount >= 2;
+
+          if (checks[1]) stars.push("Lovely sensory imagery—you are painting a clear picture for the reader.");
+          if (checks[2]) stars.push("Good narrative pacing across multiple sentences.");
+          if (checks[0]) stars.push("Atmospheric opening length.");
+
+          if (!checks[1]) nextStep = "Add sensory details (light, shadow, sound, temperature) so the reader can picture the setting.";
+          else if (!checks[2]) nextStep = "Break your opening into 2–3 well-crafted sentences to build atmosphere.";
+          else if (!checks[0]) nextStep = "Develop the setting slightly more before the action begins (aim for 40–70 words).";
+        } else if (sectionKey === "para1") {
+          checks[0] = wordCount >= 70;
+          checks[1] = hasSimileOrImagery;
+          checks[2] = hasVariedLengths;
+
+          if (checks[1]) stars.push("Strong descriptive craft and imagery.");
+          if (checks[2]) stars.push("Great sentence variety—mixing short and longer sentences improves flow.");
+          if (checks[0]) stars.push("Rich scene development.");
+
+          if (!checks[1]) nextStep = "Try adding a simile ('like a...', 'as if...') or vivid sensory adjectives.";
+          else if (!checks[2]) nextStep = "Vary your rhythm: follow a detailed descriptive sentence with a short, punchy one.";
+          else if (!checks[0]) nextStep = "Slow down the moment and describe small actions or dialogue (aim for 80–130 words).";
+        } else if (sectionKey === "para2") {
+          checks[0] = wordCount >= 70;
+          checks[1] = hasShowEmotion || hasSensoryWords;
+          checks[2] = echoedKeywords.length >= 1 || sentenceCount >= 4;
+
+          if (checks[1]) stars.push("Great 'show, don't tell'—conveying tension through physical reactions and senses.");
+          if (checks[2]) stars.push("Strong momentum at the turning point of your story.");
+          if (checks[0]) stars.push("Well-developed climax/turning point.");
+
+          if (!checks[1]) nextStep = "Show how the character feels through physical clues (e.g., racing heart, trembling hands, held breath).";
+          else if (!checks[2]) nextStep = "Ensure this turning point clearly connects to the scenario in the prompt.";
+          else if (!checks[0]) nextStep = "Build up the tension a little further before resolving the moment (aim for 80–130 words).";
+        } else if (sectionKey === "conc") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasSensoryWords || /\b(realized|realised|knew|remember|remained|quiet|silence|dawn|night|never)\b/i.test(clean);
+          checks[2] = sentenceCount >= 2;
+
+          if (checks[1]) stars.push("Memorable closing image or reflection.");
+          if (checks[2]) stars.push("Smooth, controlled narrative ending.");
+          if (checks[0]) stars.push("Well-proportioned resolution.");
+
+          if (!checks[1]) nextStep = "Close on a lingering visual image or a quiet realization from your narrator.";
+          else if (!checks[2]) nextStep = "Use at least two sentences so the ending lands smoothly rather than stopping abruptly.";
+          else if (!checks[0]) nextStep = "Add one more reflective line to give the story a satisfying finish (aim for 35–65 words).";
+        }
+      } else if (state.genre === "unseen") {
+        if (sectionKey === "intro") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasMediaTerms || /\b(teenag|young|reader|viewer|student|listener)\b/i.test(clean);
+          checks[2] = echoedKeywords.length >= 1 && wordCount >= 15;
+
+          if (checks[1]) stars.push("Good awareness of target audience and media format.");
+          if (checks[2]) stars.push("Directly addresses the focus of the exam prompt.");
+          if (checks[0]) stars.push("Clear, focused introduction.");
+
+          if (!checks[1]) nextStep = "Mention who the target audience is (e.g., teenagers, students) and the purpose of the text/media.";
+          else if (!checks[2]) nextStep = `Include key terms from the prompt (${promptKeywords.slice(0, 2).join(", ")}) in your opening.`;
+          else if (!checks[0]) nextStep = "Expand slightly to introduce the two main techniques you will examine (aim for 40–70 words).";
+        } else if (sectionKey === "para1" || sectionKey === "para2") {
+          checks[0] = wordCount >= 70;
+          checks[1] = hasEvidencePhrase || hasQuotes;
+          checks[2] = hasMediaTerms && hasAnalyticalVerb;
+
+          if (checks[1]) stars.push("Concrete examples make your media analysis much more persuasive.");
+          if (checks[2]) stars.push("Excellent use of media terminology paired with analytical explanation.");
+          if (checks[0]) stars.push("Well-developed analytical paragraph.");
+
+          if (!checks[1]) nextStep = "Give a specific example using 'For example,' or 'Such as...' to illustrate your point.";
+          else if (!checks[2]) nextStep = "Use media terms (tone, layout, colour, slogan, imagery) + an analytical verb (highlights, attracts, suggests).";
+          else if (!checks[0]) nextStep = "Explain in more detail *why* this appeals to the target audience (aim for 80–130 words).";
+        } else if (sectionKey === "conc") {
+          checks[0] = wordCount >= 30;
+          checks[1] = hasConcludingMarker;
+          checks[2] = echoedKeywords.length >= 1 || hasMediaTerms;
+
+          if (checks[1]) stars.push("Clear concluding signal.");
+          if (checks[2]) stars.push("Strong overall verdict tied back to the question.");
+          if (checks[0]) stars.push("Concise, effective conclusion.");
+
+          if (!checks[1]) nextStep = "Start with 'Overall,' or 'In summary,' to signal your final evaluation.";
+          else if (!checks[2]) nextStep = "Restate your overall verdict using key words from the prompt.";
+          else if (!checks[0]) nextStep = "Add one final sentence summarizing why these choices succeed (aim for 35–65 words).";
+        }
+      }
+
+      // Bonus check: warn about run-on sentences if everything else is met
+      if (longSentences.length > 0 && !nextStep) {
+        nextStep = `Watch out for a very long sentence (${longSentences[0].split(/\s+/).length} words)—splitting it in two will sharpen your punctuation mark!`;
+      } else if (!nextStep) {
+        nextStep = "All checkpoints hit! Read it aloud once to check flow and punctuation, then move on.";
+      }
+
+      // If empty, provide friendly starter guidance
+      if (wordCount === 0) {
+        stars = [];
+        nextStep = `Start typing above (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words) or open 'Sentence Starters' if you need a nudge.`;
+      }
+
+      const metCount = checks.filter(Boolean).length;
+      return {
+        wordCount,
+        sentenceCount,
+        checks,
+        metCount,
+        stars: stars.slice(0, 2),
+        nextStep,
+        hasRunOn: longSentences.length > 0
+      };
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING & INTERACTIONS
+    // =========================================================================
+    function highlightPromptVerbs(text) {
+      const commandVerbs = /\b(Choose|Describe|Explain|Discuss|Identify|Select|Create|Compose|Evaluate|Compare|Imagine|Write|persuading|arguing)\b/gi;
+      return text.replace(commandVerbs, match =>
+        `<span class="bg-amber-200/90 text-desk-900 font-bold px-1.5 py-0.5 rounded-md border-b-2 border-amber-500">${match}</span>`
+      );
+    }
+
+    function renderPromptArea() {
+      const genreObj = GENRE_DATA[state.genre];
+      document.getElementById("genre-badge").innerHTML = `<i class="fa-solid ${genreObj.badgeIcon}"></i> ${genreObj.label}`;
+      document.getElementById("genre-strategy-tip").innerHTML = `
+        <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 sm:mt-0"></i>
+        <span><strong>Examiner Tip:</strong> ${genreObj.strategyTip}</span>
+      `;
+      document.getElementById("active-prompt-text").innerHTML = highlightPromptVerbs(getActivePrompt());
+    }
+
+    function renderSections() {
+      const container = document.getElementById("sections-container");
+      const genreSections = GENRE_DATA[state.genre].sections;
+
+      container.innerHTML = SECTION_KEYS.map((key, idx) => {
+        const sec = genreSections[key];
+        const analysis = analyzeSection(key, state.drafts[key]);
+        const isCollapsed = state.collapsed[key];
+        const startersVisible = state.startersOpen[key];
+
+        // Progress bar percentage toward targetMax
+        const pct = Math.min(100, Math.round((analysis.wordCount / sec.targetMax) * 100));
+        const inSweetSpot = analysis.wordCount >= sec.targetMin && analysis.wordCount <= sec.targetMax + 25;
+        const barColor = analysis.wordCount === 0
+          ? "bg-slate-300"
+          : inSweetSpot
+            ? "bg-emerald-500"
+            : analysis.wordCount < sec.targetMin
+              ? "bg-amber-400"
+              : "bg-sky-500";
+
+        // Card border state
+        const cardBorder = analysis.metCount === 3
+          ? "border-emerald-400 ring-2 ring-emerald-500/15"
+          : "border-parchment-300";
+
+        return `
+          <article id="card-${key}" class="bg-parchment-50 rounded-2xl border-2 ${cardBorder} card-shadow transition-all overflow-hidden">
+            <!-- Section Card Header -->
+            <div class="px-5 py-3.5 bg-parchment-100/80 border-b border-parchment-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors">
+                  ${analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-base text-slate-900">${sec.title}</h3>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}">
+                      ${analysis.metCount}/3 Checks
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500">${sec.subtitle}</p>
+                </div>
+              </div>
+
+              <!-- Right Header Controls -->
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-parchment-300 text-slate-700">
+                  <span id="wc-${key}" class="font-extrabold ${inSweetSpot ? 'text-emerald-700' : 'text-slate-900'}">${analysis.wordCount}</span> / ${sec.targetMin}–${sec.targetMax}w
+                </span>
+                <button onclick="toggleStarters('${key}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${startersVisible ? 'bg-amber-500 text-desk-900' : 'bg-white hover:bg-amber-50 text-desk-800 border border-parchment-300'}">
+                  <i class="fa-solid fa-sparkles text-amber-500 ${startersVisible ? 'text-desk-900' : ''}"></i>
+                  <span class="hidden sm:inline">Sentence Starters</span>
+                  <span class="sm:hidden">Starters</span>
+                </button>
+                <button onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="w-8 h-8 rounded-xl bg-white hover:bg-parchment-200 border border-parchment-300 text-slate-600 flex items-center justify-center transition">
+                  <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Body -->
+            <div id="body-${key}" class="${isCollapsed ? 'hidden' : 'block'} p-5 space-y-4">
+
+              <!-- Sentence Starters Drawer -->
+              <div id="starters-${key}" class="${startersVisible ? 'block' : 'hidden'} bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-2 animate-pop">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-900">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Click a starter to insert it into your box:
+                  </span>
+                  <button onclick="toggleStarters('${key}')" class="text-xs text-amber-800 hover:underline">Hide</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${sec.starters.map(st => `
+                    <button type="button" onclick="insertStarter('${key}', \`${st.replace(/`/g, "\\`")}\`)" class="text-left text-xs bg-white hover:bg-amber-100 active:scale-95 text-slate-800 border border-amber-300 px-3 py-2 rounded-xl shadow-sm transition">
+                      + "${st}"
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Split Workspace: Writing Area (Left) + Live Coach & Checklist (Right) -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Writing Textarea -->
+                <div class="lg:col-span-7 flex flex-col">
+                  <textarea
+                    id="textarea-${key}"
+                    rows="5"
+                    oninput="handleTyping('${key}', this.value)"
+                    placeholder="${sec.placeholder}"
+                    class="w-full flex-1 rounded-xl border-2 border-parchment-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 bg-white p-3.5 font-serif text-sm sm:text-base text-slate-800 leading-relaxed focus:outline-none transition resize-y"
+                  >${state.drafts[key]}</textarea>
+
+                  <!-- Word Target Progress Bar -->
+                  <div class="mt-2 flex items-center gap-3">
+                    <div class="flex-1 h-2 bg-parchment-200 rounded-full overflow-hidden">
+                      <div id="bar-${key}" class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                    </div>
+                    <span id="sc-${key}" class="text-[11px] font-medium text-slate-500 shrink-0">
+                      ${analysis.sentenceCount} ${analysis.sentenceCount === 1 ? 'sentence' : 'sentences'}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Live Coach & Checklist Panel -->
+                <div id="coach-${key}" class="lg:col-span-5 bg-white rounded-xl border border-parchment-300 p-3.5 flex flex-col justify-between space-y-3">
+                  <!-- Checklist -->
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-desk-700">
+                        What to Include
+                      </span>
+                      <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1">
+                        <i class="fa-solid fa-rotate"></i> Check Now
+                      </button>
+                    </div>
+                    <ul class="space-y-1.5">
+                      ${sec.checklist.map((item, cIdx) => {
+                        const passed = analysis.checks[cIdx];
+                        return `
+                          <li class="flex items-start gap-2 text-xs ${passed ? 'text-emerald-800 font-semibold' : 'text-slate-600'}">
+                            <span class="mt-0.5 shrink-0 ${passed ? 'text-emerald-600' : 'text-slate-300'}">
+                              <i class="fa-solid ${passed ? 'fa-circle-check' : 'fa-circle'}"></i>
+                            </span>
+                            <span>${item.label}</span>
+                          </li>
+                        `;
+                      }).join("")}
+                    </ul>
+                  </div>
+
+                  <!-- Immediate Feedback ("2 Stars & a Next Step") -->
+                  <div class="pt-2.5 border-t border-parchment-200 space-y-1.5">
+                    ${analysis.stars.map(star => `
+                      <div class="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50/80 px-2.5 py-1.5 rounded-lg border border-emerald-200/70">
+                        <i class="fa-solid fa-star text-amber-500 mt-0.5 shrink-0"></i>
+                        <span>${star}</span>
+                      </div>
+                    `).join("")}
+
+                    <div class="flex items-start gap-2 text-xs ${analysis.metCount === 3 && !analysis.hasRunOn ? 'text-emerald-900 bg-emerald-100/70 border-emerald-300' : 'text-desk-800 bg-parchment-100 border-parchment-300'} px-2.5 py-2 rounded-lg border">
+                      <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy text-amber-600' : 'fa-compass text-amber-600'} mt-0.5 shrink-0"></i>
+                      <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateGlobalStats();
+    }
+
+    // Lightweight in-place update while typing so textarea never loses focus or cursor position
+    function handleTyping(key, value) {
+      state.drafts[key] = value;
+      const sec = GENRE_DATA[state.genre].sections[key];
+      const analysis = analyzeSection(key, value);
+
+      // Update word count & progress bar
+      const wcEl = document.getElementById(`wc-${key}`);
+      const scEl = document.getElementById(`sc-${key}`);
+      const barEl = document.getElementById(`bar-${key}`);
+      const cardEl = document.getElementById(`card-${key}`);
+
+      const inSweetSpot = analysis.wordCount >= sec.targetMin && analysis.wordCount <= sec.targetMax + 25;
+      if (wcEl) {
+        wcEl.textContent = analysis.wordCount;
+        wcEl.className = `font-extrabold ${inSweetSpot ? 'text-emerald-700' : 'text-slate-900'}`;
+      }
+      if (scEl) {
+        scEl.textContent = `${analysis.sentenceCount} ${analysis.sentenceCount === 1 ? 'sentence' : 'sentences'}`;
+      }
+      if (barEl) {
+        const pct = Math.min(100, Math.round((analysis.wordCount / sec.targetMax) * 100));
+        barEl.style.width = `${pct}%`;
+        barEl.className = `h-full rounded-full transition-all duration-300 ${
+          analysis.wordCount === 0 ? "bg-slate-300" : inSweetSpot ? "bg-emerald-500" : analysis.wordCount < sec.targetMin ? "bg-amber-400" : "bg-sky-500"
+        }`;
+      }
+
+      // Update card header badge & border
+      if (cardEl) {
+        if (analysis.metCount === 3) {
+          cardEl.classList.remove("border-parchment-300");
+          cardEl.classList.add("border-emerald-400", "ring-2", "ring-emerald-500/15");
+        } else {
+          cardEl.classList.add("border-parchment-300");
+          cardEl.classList.remove("border-emerald-400", "ring-2", "ring-emerald-500/15");
+        }
+        const badgeNum = cardEl.querySelector(".w-8.h-8");
+        const checkPill = cardEl.querySelector(".rounded-full");
+        if (badgeNum) {
+          const idx = SECTION_KEYS.indexOf(key);
+          badgeNum.innerHTML = analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1;
+          badgeNum.className = `w-8 h-8 rounded-xl ${analysis.metCount === 3 ? 'bg-emerald-600 text-white' : 'bg-desk-800 text-amber-300'} font-extrabold text-sm flex items-center justify-center shadow-sm transition-colors`;
+        }
+        if (checkPill) {
+          checkPill.textContent = `${analysis.metCount}/3 Checks`;
+          checkPill.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${analysis.metCount === 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-parchment-200 text-desk-700'}`;
+        }
+      }
+
+      // Update coach panel HTML
+      const coachEl = document.getElementById(`coach-${key}`);
+      if (coachEl) {
+        coachEl.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-desk-700">What to Include</span>
+              <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1">
+                <i class="fa-solid fa-rotate"></i> Check Now
+              </button>
+            </div>
+            <ul class="space-y-1.5">
+              ${sec.checklist.map((item, cIdx) => {
+                const passed = analysis.checks[cIdx];
+                return `
+                  <li class="flex items-start gap-2 text-xs ${passed ? 'text-emerald-800 font-semibold' : 'text-slate-600'}">
+                    <span class="mt-0.5 shrink-0 ${passed ? 'text-emerald-600' : 'text-slate-300'}">
+                      <i class="fa-solid ${passed ? 'fa-circle-check' : 'fa-circle'}"></i>
+                    </span>
+                    <span>${item.label}</span>
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </div>
+
+          <div class="pt-2.5 border-t border-parchment-200 space-y-1.5">
+            ${analysis.stars.map(star => `
+              <div class="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50/80 px-2.5 py-1.5 rounded-lg border border-emerald-200/70">
+                <i class="fa-solid fa-star text-amber-500 mt-0.5 shrink-0"></i>
+                <span>${star}</span>
+              </div>
+            `).join("")}
+
+            <div class="flex items-start gap-2 text-xs ${analysis.metCount === 3 && !analysis.hasRunOn ? 'text-emerald-900 bg-emerald-100/70 border-emerald-300' : 'text-desk-800 bg-parchment-100 border-parchment-300'} px-2.5 py-2 rounded-lg border">
+              <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy text-amber-600' : 'fa-compass text-amber-600'} mt-0.5 shrink-0"></i>
+              <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      updateGlobalStats();
+    }
+
+    function pulseFeedback(key) {
+      const coachEl = document.getElementById(`coach-${key}`);
+      if (coachEl) {
+        coachEl.classList.remove("animate-pop");
+        void coachEl.offsetWidth;
+        coachEl.classList.add("animate-pop");
+      }
+    }
+
+    function updateGlobalStats() {
+      let totalWords = 0;
+      let totalChecks = 0;
+
+      SECTION_KEYS.forEach(key => {
+        const res = analyzeSection(key, state.drafts[key]);
+        totalWords += res.wordCount;
+        totalChecks += res.metCount;
+      });
+
+      // XP calculation: 25 XP per checkpoint met + bonus 1 XP per 4 words (capped at 400 XP)
+      const wordBonus = Math.min(100, Math.floor(totalWords / 3));
+      const xp = Math.min(400, totalChecks * 25 + wordBonus);
+      const pct = Math.max(4, Math.round((xp / 400) * 100));
+
+      let rankTitle = "Drafting Apprentice";
+      let rankIcon = "fa-seedling";
+      if (xp >= 340) {
+        rankTitle = "Exam Ready Scholar";
+        rankIcon = "fa-crown";
+      } else if (xp >= 220) {
+        rankTitle = "PQE & Craft Pro";
+        rankIcon = "fa-award";
+      } else if (xp >= 100) {
+        rankTitle = "Structured Writer";
+        rankIcon = "fa-pen-nib";
+      }
+
+      document.getElementById("xp-badge").textContent = `${xp} / 400 XP`;
+      document.getElementById("xp-bar").style.width = `${pct}%`;
+      document.getElementById("rank-title").textContent = rankTitle;
+      document.getElementById("rank-icon").innerHTML = `<i class="fa-solid ${rankIcon}"></i>`;
+
+      document.getElementById("total-words-footer").textContent = `${totalWords} ${totalWords === 1 ? 'word' : 'words'}`;
+      document.getElementById("total-checks-footer").textContent = `${totalChecks} / 12`;
+    }
+
+    // =========================================================================
+    // 5. CONTROLS: GENRE SWITCHING, STARTERS, MODALS, CLIPBOARD
+    // =========================================================================
+    function selectGenre(genreKey) {
+      state.genre = genreKey;
+      state.promptIndex = 0;
+      state.customPrompt = null;
+
+      document.getElementById("custom-prompt-box").classList.add("hidden");
+      document.getElementById("prompt-display-box").classList.remove("hidden");
+
+      // Update pill styles
+      document.querySelectorAll(".genre-pill").forEach(btn => {
+        btn.className = "genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white/10 text-parchment-100 hover:bg-white/20";
+      });
+      const activeBtn = document.getElementById(`tab-${genreKey}`);
+      if (activeBtn) {
+        activeBtn.className = "genre-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-desk-900 shadow";
+      }
+
+      renderPromptArea();
+      renderSections();
+    }
+
+    function drawRandomQuestion() {
+      state.customPrompt = null;
+      document.getElementById("custom-prompt-box").classList.add("hidden");
+      document.getElementById("prompt-display-box").classList.remove("hidden");
+
+      const list = GENRE_DATA[state.genre].questions;
+      if (list.length > 1) {
+        let nextIdx = state.promptIndex;
+        while (nextIdx === state.promptIndex) {
+          nextIdx = Math.floor(Math.random() * list.length);
+        }
+        state.promptIndex = nextIdx;
+      }
+      renderPromptArea();
+      renderSections();
+    }
+
+    function toggleCustomPrompt() {
+      const box = document.getElementById("custom-prompt-box");
+      const display = document.getElementById("prompt-display-box");
+      const isHidden = box.classList.contains("hidden");
+      if (isHidden) {
+        box.classList.remove("hidden");
+        display.classList.add("hidden");
+        const input = document.getElementById("custom-prompt-input");
+        input.value = state.customPrompt || getActivePrompt();
+        input.focus();
+      } else {
+        box.classList.add("hidden");
+        display.classList.remove("hidden");
+      }
+    }
+
+    function applyCustomPrompt() {
+      const val = document.getElementById("custom-prompt-input").value.trim();
+      if (val) {
+        state.customPrompt = val;
+      }
+      document.getElementById("custom-prompt-box").classList.add("hidden");
+      document.getElementById("prompt-display-box").classList.remove("hidden");
+      renderPromptArea();
+      renderSections();
+    }
+
+    function toggleStarters(key) {
+      state.startersOpen[key] = !state.startersOpen[key];
+      const drawer = document.getElementById(`starters-${key}`);
+      if (drawer) {
+        drawer.classList.toggle("hidden", !state.startersOpen[key]);
+      }
+    }
+
+    function insertStarter(key, starterText) {
+      const ta = document.getElementById(`textarea-${key}`);
+      if (!ta) return;
+      const current = ta.value.trim();
+      const updated = current ? `${current} ${starterText}` : starterText;
+      ta.value = updated;
+      handleTyping(key, updated);
+      ta.focus();
+    }
+
+    function toggleCollapse(key) {
+      state.collapsed[key] = !state.collapsed[key];
+      renderSections();
+    }
+
+    function openPreviewModal() {
+      let totalWords = 0;
+      let totalChecks = 0;
+      const paragraphs = [];
+
+      SECTION_KEYS.forEach(key => {
+        const text = state.drafts[key].trim();
+        const res = analyzeSection(key, text);
+        totalWords += res.wordCount;
+        totalChecks += res.metCount;
+        if (text) {
+          paragraphs.push(text);
+        }
+      });
+
+      document.getElementById("modal-word-count").textContent = totalWords;
+      document.getElementById("modal-checkpoints").textContent = `${totalChecks} / 12`;
+      document.getElementById("modal-rank").textContent = document.getElementById("rank-title").textContent;
+      document.getElementById("modal-question-text").textContent = getActivePrompt();
+
+      const outputEl = document.getElementById("assembled-essay-output");
+      if (paragraphs.length === 0) {
+        outputEl.innerHTML = `<span class="italic text-slate-400">Your essay is currently empty. Close this window and start typing into the Introduction or Paragraph 1 boxes!</span>`;
+      } else {
+        outputEl.textContent = paragraphs.join("\n\n");
+      }
+
+      document.getElementById("copy-toast").classList.add("hidden");
+      document.getElementById("preview-modal").classList.remove("hidden");
+    }
+
+    function closePreviewModal() {
+      document.getElementById("preview-modal").classList.add("hidden");
+    }
+
+    function copyFullEssay() {
+      const paragraphs = SECTION_KEYS
+        .map(k => state.drafts[k].trim())
+        .filter(Boolean);
+
+      const fullText = `Question: ${getActivePrompt()}\n\n${paragraphs.join("\n\n")}`;
+
+      // Reliable iFrame/Teams-safe copy via temporary textarea + execCommand
+      const tempArea = document.createElement("textarea");
+      tempArea.value = fullText;
+      tempArea.style.position = "fixed";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        document.getElementById("copy-toast").classList.remove("hidden");
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function resetAllSections() {
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function executeResetAll() {
+      state.drafts = { intro: "", para1: "", para2: "", conc: "" };
+      closeConfirmModal();
+      renderSections();
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPromptArea();
+      renderSections();
+    });
+  </script>
+</body>
+</html>
