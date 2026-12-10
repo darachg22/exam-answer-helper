@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Junior Cycle English (Higher Level) — Interactive SEC Examination Booklet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk-bg: #e5e7eb;
+      --sheet-bg: #ffffff;
+      --ink-black: #111827;
+      --pen-blue: #0f172a;
+      --rule-line: #94a3b8;
+      --sec-teal: #0f766e;
+      --sec-amber: #fef08a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--desk-bg);
+      color: var(--ink-black);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-exam {
+      font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-chalk {
+      font-family: 'Caveat', cursive, sans-serif;
+    }
+
+    /* Stacked A4 SEC Examination Booklet Sheet */
+    .sec-sheet {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 28px auto;
+      background-color: var(--sheet-bg);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+      padding: 28px 20px 22px 20px;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .sec-sheet {
+        padding: 40px 48px 26px 48px;
+      }
+    }
+
+    /* Official SEC Page Running Footer */
+    .sec-footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* SEC Ruled Answer Lines (Exact 28px line height matching blue/black fountain/biro pen) */
+    .sec-ruled-textarea {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #94a3b8;
+      background-color: #ffffff;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 27px,
+        #94a3b8 27px,
+        #94a3b8 28px
+      );
+      line-height: 28px;
+      padding: 0 6px;
+      font-size: 15px;
+      color: var(--pen-blue);
+      resize: vertical;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .sec-ruled-textarea:focus {
+      outline: none;
+      background-color: #fefce8;
+      box-shadow: inset 3px 0 0 #0f766e;
+    }
+
+    /* Rough Work Ruled Box */
+    .sec-rough-textarea {
+      width: 100%;
+      border: 1px solid #94a3b8;
+      background-color: #fafafa;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 23px,
+        #cbd5e1 23px,
+        #cbd5e1 24px
+      );
+      line-height: 24px;
+      padding: 0 8px;
+      font-size: 13px;
+      color: #334155;
+      resize: vertical;
+    }
+
+    .sec-rough-textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    /* Inline Form Fill Line (e.g., Title of film:, Author:, Chosen Poster:) */
+    .sec-inline-input {
+      border: none;
+      border-bottom: 1.5px dotted #475569;
+      background: transparent;
+      padding: 2px 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pen-blue);
+    }
+
+    .sec-inline-input:focus {
+      outline: none;
+      border-bottom: 2px solid #0f766e;
+      background-color: #fefce8;
+    }
+
+    /* Official SEC Square Checkbox */
+    .sec-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 1.75px solid #111827;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* Exam Candidate Digit Box */
+    .digit-box {
+      width: 28px;
+      height: 32px;
+      border: 1.5px solid #111827;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--pen-blue);
+      background: #ffffff;
+    }
+
+    .digit-box:focus {
+      outline: none;
+      background-color: #fef08a;
+    }
+
+    /* Smooth Anchor Scroll Offset */
+    .anchor-offset {
+      scroll-margin-top: 76px;
+    }
+
+    /* Hide Coach Strip when pure exam mode is active */
+    body.pure-exam-mode .coach-strip-wrapper {
+      display: none !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print, .coach-strip-wrapper {
+        display: none !important;
+      }
+      .sec-sheet {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- =========================================================================
+       COMPACT STICKY TOP BAR (NAVIGATION, PROGRESS, COACH & WAIVER CONTROLS)
+       ========================================================================= -->
+  <header class="no-print sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-700 shadow-md px-3 sm:px-5 py-2">
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+      <!-- Quick Jump Links -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">SEC 2026:</span>
+        <a href="#page-cover" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold shrink-0">Cover</a>
+        <a href="#sec-a" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-teal-700 text-xs font-semibold shrink-0">Sec A (Q1–2)</a>
+        <a href="#sec-b" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-teal-700 text-xs font-semibold shrink-0">Sec B (Q3–4)</a>
+        <a href="#sec-c" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-teal-700 text-xs font-semibold shrink-0">Sec C (Q5–6)</a>
+        <a href="#sec-d" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-teal-700 text-xs font-semibold shrink-0">Sec D (Q7–9)</a>
+      </div>
+
+      <!-- Live Telemetry & Mode Toggles -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 text-xs">
+        <div class="flex items-center gap-2 bg-slate-800 px-2.5 py-1 rounded border border-slate-700 font-semibold">
+          <span id="top-answered-stat" class="text-amber-300">Answered 0/9</span>
+          <span class="text-slate-500">·</span>
+          <span id="top-words-stat">0 words</span>
+          <span class="text-slate-500">·</span>
+          <span id="top-score-stat" class="text-emerald-300">Est. 0 / 180</span>
+        </div>
+
+        <button
+          type="button"
+          id="coach-mode-btn"
+          onclick="toggleCoachMode()"
+          class="px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-500 text-white font-bold transition"
+          title="Toggle Live Marking-Scheme Guidance Strips"
+        >
+          Coach Mode: Live
+        </button>
+
+        <button
+          type="button"
+          id="waiver-mode-btn"
+          onclick="toggleWaiverMode()"
+          class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold transition"
+          title="Appendix 1: Modified Marking Scheme (Spelling & Written Punctuation Waiver)"
+        >
+          ♿ Waiver (App. 1): Off
+        </button>
+
+        <button
+          type="button"
+          onclick="exportPaperTxt()"
+          class="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition"
+        >
+          Export (.txt)
+        </button>
+
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-900 border border-slate-600 text-slate-200 font-semibold transition"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       STACKED A4 SEC EXAMINATION BOOKLET PAGES
+       ========================================================================= -->
+  <main class="pt-6 px-2 sm:px-4">
+
+    <!-- =======================================================================
+         PAGE 1: OFFICIAL SEC COVER SHEET (2026.S11 / 2026J002A1EL)
+         ======================================================================= -->
+    <section id="page-cover" class="sec-sheet anchor-offset">
+      <div class="flex items-start justify-between text-xs font-bold tracking-wide text-slate-800 mb-6">
+        <span>2026.S11</span>
+        <span>2026J002A1EL</span>
+      </div>
+
+      <!-- SEC Crest & Bilingual Header -->
+      <div class="text-center space-y-2 border-b-2 border-slate-900 pb-6">
+        <div class="mx-auto w-14 h-14 rounded-full border-2 border-slate-900 flex items-center justify-center">
+          <!-- Harp / State Emblem Line Icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3v18" />
+            <path d="M6 4c6 0 11 2 12 6-3 1-5 5-5 11H6" />
+            <line x1="9" y1="5" x2="9" y2="21" />
+            <line x1="12" y1="6" x2="12" y2="21" />
+            <line x1="15" y1="8" x2="15" y2="14" />
+          </svg>
+        </div>
+        <div class="text-sm font-bold tracking-wide">Coimisiún na Scrúduithe Stáit</div>
+        <div class="text-sm font-bold tracking-wide">State Examinations Commission</div>
+        <h1 class="font-serif-exam text-2xl sm:text-3xl font-bold pt-3">
+          Junior Cycle Final Examination 2026
+        </h1>
+        <div class="text-xl sm:text-2xl font-bold pt-1">English</div>
+        <div class="text-base sm:text-lg font-semibold">Higher Level</div>
+        <div class="text-sm font-medium text-slate-700 pt-2">
+          Wednesday 3 June &nbsp;&nbsp; Morning 9:30 – 11:30
+        </div>
+        <div class="inline-block mt-2 px-4 py-1 border border-slate-900 text-sm font-bold">
+          180 marks
+        </div>
+      </div>
+
+      <!-- Candidate Boxes (Examination Number, Date of Birth, Centre Stamp) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mt-8 items-start">
+        <div class="md:col-span-7 space-y-5">
+          <!-- Examination Number -->
+          <div class="border border-slate-900 p-3.5">
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2">Examination Number</label>
+            <div class="flex flex-wrap gap-1" id="exam-num-boxes"></div>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="border border-slate-900 p-3.5">
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2">Date of Birth (DD / MM / YY)</label>
+            <div class="flex items-center gap-1.5" id="dob-boxes"></div>
+            <p class="text-[11px] text-slate-600 mt-2">
+              For example, 3rd February 2005 is entered as <strong>03 02 05</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Centre Stamp Box -->
+        <div class="md:col-span-5">
+          <div class="border border-slate-900 h-44 p-3 flex flex-col justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Centre Stamp</span>
+            <div class="text-center text-[11px] text-slate-400 italic">
+              Interactive Digital Practice Booklet<br />Auto-saved locally on your device
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Page 1</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 2: OFFICIAL INSTRUCTIONS & SECTION BREAKDOWN
+         ======================================================================= -->
+    <section id="page-instructions" class="sec-sheet">
+      <h2 class="font-serif-exam text-xl font-bold border-b border-slate-900 pb-2 mb-4">
+        Instructions
+      </h2>
+
+      <div class="border-2 border-slate-900 bg-slate-50 p-4 text-center mb-5">
+        <div class="text-xs uppercase tracking-widest font-semibold text-slate-600">
+          The theme of this examination paper is
+        </div>
+        <div class="font-serif-exam text-xl sm:text-2xl font-bold mt-1">
+          Critical Reflection
+        </div>
+      </div>
+
+      <p class="text-sm font-semibold mb-3">There are four sections in this examination paper.</p>
+
+      <table class="w-full border-collapse border border-slate-900 text-xs sm:text-sm mb-5">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="border border-slate-900 px-3 py-2 text-left font-bold">Section</th>
+            <th class="border border-slate-900 px-3 py-2 text-left font-bold">Title</th>
+            <th class="border border-slate-900 px-3 py-2 text-center font-bold">Marks</th>
+            <th class="border border-slate-900 px-3 py-2 text-center font-bold">Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-900 px-3 py-2 font-bold">Section A</td>
+            <td class="border border-slate-900 px-3 py-2">Writing to Evaluate</td>
+            <td class="border border-slate-900 px-3 py-2 text-center font-semibold">35 marks</td>
+            <td class="border border-slate-900 px-3 py-2 text-center">2 questions</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-900 px-3 py-2 font-bold">Section B</td>
+            <td class="border border-slate-900 px-3 py-2">Appreciating Character, Setting and Story</td>
+            <td class="border border-slate-900 px-3 py-2 text-center font-semibold">40 marks</td>
+            <td class="border border-slate-900 px-3 py-2 text-center">2 questions</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-900 px-3 py-2 font-bold">Section C</td>
+            <td class="border border-slate-900 px-3 py-2">Responding to Shakespearean Drama</td>
+            <td class="border border-slate-900 px-3 py-2 text-center font-semibold">50 marks</td>
+            <td class="border border-slate-900 px-3 py-2 text-center">2 questions</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-900 px-3 py-2 font-bold">Section D</td>
+            <td class="border border-slate-900 px-3 py-2">Writing to Analyse and Imagine</td>
+            <td class="border border-slate-900 px-3 py-2 text-center font-semibold">55 marks</td>
+            <td class="border border-slate-900 px-3 py-2 text-center">3 questions</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm leading-relaxed text-slate-800">
+        <li><strong>Answer all 9 questions.</strong></li>
+        <li>The questions do not all carry equal marks. The number of marks for each question is stated at the top of the question.</li>
+        <li>You should spend about <strong>20 minutes on Section A</strong>, <strong>30 minutes on Section B</strong>, <strong>30 minutes on Section C</strong> and <strong>35 minutes on Section D</strong>.</li>
+        <li>When answering on studied material, you must use texts in line with what is prescribed for this year's examination.</li>
+        <li>Write your answers in the spaces provided in this booklet. You should read each question in full before beginning your response.</li>
+      </ul>
+
+      <div id="waiver-status-callout" class="mt-5 p-3 border border-slate-400 bg-slate-50 text-xs text-slate-700">
+        <strong>Standard SEC Scheme Active:</strong> Spelling and written punctuation are assessed up to a maximum 10% cap on questions of 10 marks or more. Toggle <strong>♿ Waiver (App. 1)</strong> in the top bar if you use the Modified Marking Scheme.
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Page 2</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 3–4: SECTION A — STIMULUS & QUESTION 1 (10 MARKS)
+         ======================================================================= -->
+    <section id="sec-a" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between border-b-2 border-slate-900 pb-2 mb-4 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Section A</span>
+          <h2 class="font-serif-exam text-xl font-bold">Writing to Evaluate</h2>
+        </div>
+        <div class="text-right text-xs sm:text-sm">
+          <div class="font-bold">35 marks</div>
+          <div class="text-slate-600">Suggested time for Section A: 20 minutes</div>
+        </div>
+      </div>
+
+      <p class="text-sm mb-4">
+        Read the following review of the film <em>Dune Part 2</em>. In it, the same reviewer gives a range of views on the film. Answer the multiple-choice questions based on the review.
+      </p>
+
+      <!-- Stylized Film Review Poster Header -->
+      <div class="border border-slate-900 bg-gradient-to-r from-amber-950 via-orange-900 to-stone-900 text-amber-50 p-4 mb-4">
+        <div class="text-[10px] uppercase tracking-[0.25em] text-amber-300 font-bold">Feature Film Review</div>
+        <div class="font-serif-exam text-xl sm:text-2xl font-bold tracking-wide mt-0.5">
+          DUNE: PART TWO
+        </div>
+        <div class="text-xs sm:text-sm italic text-amber-200 mt-1">
+          "Dune Part 2 – Film Review: Gorgeous, Awe-Inspiring and Hollow"
+        </div>
+      </div>
+
+      <!-- Full Review Text -->
+      <div class="space-y-3.5 text-sm leading-relaxed text-slate-900 border-b border-slate-300 pb-6 mb-6">
+        <div>
+          <h3 class="font-bold text-sm underline mb-1">The Good</h3>
+          <p>
+            The film is absolutely gorgeous. It's one that you really must see on the biggest, best screen you can find, preferably in a theatre with really great sound. The seats were shaking at some points. There is so much spectacle here, it's a little overwhelming at times. And it's all so well-crafted. Other than the lack of sweat—still odd for such a hot planet—the planet of Arrakis feels real and we see much more of it this time around.
+          </p>
+          <p class="mt-2">
+            Many of the fight scenes were also deftly handled. The scenes with ambushes on the enemy Harkonnen spice vessels were a lot of fun. The climactic fight between Paul, played by Timothée Chalamet, and Feyd-Rautha, played by Austin Butler, is quick but brutal.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-sm underline mb-1">The Mixed</h3>
+          <p>
+            Chani, played by Zendaya, is very upset by Paul's transformation and development in the film and storms out when he is given Princess Irulan's hand in marriage—something that Chani, in the book version, wouldn't be bothered by in the slightest. I suppose I don't care that much but it was weird, and handled a bit awkwardly just in terms of really being able to understand what was bothering Chani so much when she also told Paul she would always be there for him. Just one of the many little details that left me scratching my head. The movie sticks to so many of the book's major plot points, but then steers away from others.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-sm underline mb-1">The Bad</h3>
+          <p>
+            2 hours and 46 minutes is too long, especially since this is the second in what will (I believe) be a trilogy. I'm sorry. I know I say this all the time, but very few films justify these long run-times. There were many great scenes in <em>Dune Part 2</em>, but a lot could have been cut. It's not a very long book and here we have two whole movies to tell it in. Brevity is the soul of wit.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-sm underline mb-1">The Verdict</h3>
+          <p>
+            Overall, while it's not perfect this really was about as good an adaptation from a book as you could ever hope for when it comes to <em>Dune</em>. Other adaptations have failed in the past. Director Denis Villeneuve continues to be one of the more engaging directors in modern cinema and he and his entire team did an admirable job bringing this space opera (spice opera?) to the big screen.
+          </p>
+        </div>
+      </div>
+
+      <!-- QUESTION 1 -->
+      <div id="q1" class="anchor-offset space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serif-exam text-lg font-bold">Question 1</h3>
+          <span class="text-sm font-bold">(10 marks)</span>
+        </div>
+        <p class="text-sm">
+          Answer the following questions by putting a tick (<span class="font-bold">✓</span>) in the relevant box. Tick <strong>one box only</strong> for each question. <em>(2 marks each)</em>
+        </p>
+
+        <!-- Coach & Timer Strip for Q1 -->
+        <div class="coach-strip-wrapper" id="coach-wrapper-q1"></div>
+
+        <!-- Q1 MCQs -->
+        <div id="q1-questions-list" class="space-y-4 pt-1"></div>
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 3–4</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 5–7: SECTION A — QUESTION 2 (25 MARKS)
+         ======================================================================= -->
+    <section id="q2" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h3 class="font-serif-exam text-lg font-bold">Question 2</h3>
+        <span class="text-sm font-bold">(25 marks)</span>
+      </div>
+
+      <p class="text-sm leading-relaxed mb-2">
+        Write a review of a film that you have studied, following the format used in the review for the film in Question 1. Support your views with reference to the film using the prompts below:
+      </p>
+      <ul class="list-disc pl-6 text-sm font-bold space-y-0.5 mb-4">
+        <li>The Good</li>
+        <li>The Mixed</li>
+        <li>The Bad</li>
+        <li>The Verdict.</li>
+      </ul>
+
+      <!-- Coach & Timer Strip for Q2 -->
+      <div class="coach-strip-wrapper mb-4" id="coach-wrapper-q2"></div>
+
+      <!-- Collapsible Optional Rough Work -->
+      <details class="mb-4 border border-slate-400 bg-slate-50 p-2.5">
+        <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+          Optional Rough Work (Click to open planning space)
+        </summary>
+        <textarea
+          rows="4"
+          class="sec-rough-textarea mt-2"
+          placeholder="Jot down camera shots, scenes, actors, or themes before writing your review below..."
+          oninput="saveRoughWork('q2', this.value)"
+          id="rough-q2"
+        ></textarea>
+      </details>
+
+      <!-- Title of Film Fill-in Line -->
+      <div class="flex flex-wrap items-center gap-2 mb-4 text-sm font-bold">
+        <label for="q2-film-title">Title of film:</label>
+        <input
+          type="text"
+          id="q2-film-title"
+          class="sec-inline-input flex-1 min-w-[220px]"
+          placeholder="Enter prescribed Junior Cycle film title..."
+          oninput="updateField('q2', 'filmTitle', this.value)"
+        />
+      </div>
+
+      <!-- Ruled SEC Answer Space for Q2 -->
+      <div class="space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between">
+          <span>Answer Space (Use the 4 headings from Question 1)</span>
+          <span id="a4-readout-q2">0 words · ~0.0 A4 pages</span>
+        </div>
+        <textarea
+          id="q2-body"
+          rows="18"
+          class="sec-ruled-textarea"
+          placeholder="The Good&#10;Begin your review here...&#10;&#10;The Mixed&#10;...&#10;&#10;The Bad&#10;...&#10;&#10;The Verdict&#10;..."
+          oninput="updateField('q2', 'body', this.value)"
+        ></textarea>
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 5–7</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 8–10: SECTION B — THE WIZARD OF OZ & QUESTION 3 (15 MARKS)
+         ======================================================================= -->
+    <section id="sec-b" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between border-b-2 border-slate-900 pb-2 mb-4 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Section B</span>
+          <h2 class="font-serif-exam text-xl font-bold">Appreciating Character, Setting and Story</h2>
+        </div>
+        <div class="text-right text-xs sm:text-sm">
+          <div class="font-bold">40 marks</div>
+          <div class="text-slate-600">Suggested time for Section B: 30 minutes</div>
+        </div>
+      </div>
+
+      <p class="text-sm leading-relaxed mb-4">
+        Read the following extract from the end of L. Frank Baum's classic children's novel <em>The Wizard of Oz</em>. In it, the central character Dorothy is transported to a magical world called Oz, where she meets a number of endearing characters who each have an important influence on her. In this extract, following many adventures, she is ready to return home to Kansas. Answer the question that follows.
+      </p>
+
+      <!-- Extract Box -->
+      <div class="border border-slate-300 bg-stone-50/70 p-4 sm:p-5 text-sm leading-relaxed space-y-2.5 font-serif-exam mb-6">
+        <p>
+          The Scarecrow and the Tin Woodman and the Lion now thanked the Good Witch earnestly for her kindness; and Dorothy exclaimed: "You are certainly as good as you are beautiful! But you have not yet told me how to get back to Kansas."
+        </p>
+        <p>"Your Silver Shoes will carry you over the desert," replied Glinda.</p>
+        <p>"If you had known their power you could have gone back to your Aunt Em the very first day you came to this country."</p>
+        <p>"But then I should not have had my wonderful brains!" cried the Scarecrow. "I might have passed my whole life in the farmer's cornfield."</p>
+        <p>"And I should not have had my lovely heart," said the Tin Woodman. "I might have stood and rusted in the forest till the end of the world."</p>
+        <p>"And I should have lived a coward forever," declared the Lion, "and no beast in all the forest would have had a good word to say to me."</p>
+        <p>"This is all true," said Dorothy, "and I am glad I was of use to these good friends. But now that each of them has had what he most desired, and each is happy in having a kingdom to rule besides, I think I should like to go back to Kansas."</p>
+        <p>"The Silver Shoes," said the Good Witch, "have wonderful powers. And one of the most curious things about them is that they can carry you to any place in the world in three steps, and each step will be made in the wink of an eye. All you have to do is to knock the heels together three times and command the shoes to carry you wherever you wish to go."</p>
+        <p>"If that is so," said the child joyfully, "I will ask them to carry me back to Kansas at once."</p>
+        <p>She threw her arms around the Lion's neck and kissed him, patting his big head tenderly. Then she kissed the Tin Woodman, who was weeping in a way most dangerous to his joints. But she hugged the soft, stuffed body of the Scarecrow in her arms instead of kissing his painted face, and found she was crying herself at this sorrowful parting from her loving comrades.</p>
+        <p>Glinda the Good stepped down from her ruby throne to give the little girl a good-bye kiss, and Dorothy thanked her for all the kindness she had shown to her friends and herself.</p>
+        <p>Dorothy now took Toto up solemnly in her arms, and having said one last good-bye she clapped the heels of her shoes together three times, saying: <strong>"Take me home to Aunt Em!"</strong></p>
+      </div>
+
+      <!-- QUESTION 3 -->
+      <div id="q3" class="anchor-offset space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serif-exam text-lg font-bold">Question 3</h3>
+          <span class="text-sm font-bold">(15 marks)</span>
+        </div>
+
+        <p class="text-sm leading-relaxed">
+          Analyse <strong>three aspects</strong> of the above extract from, <em>The Wizard of Oz</em>, that you think make the text an appealing one for younger readers. Explain your suggestions with reference to the extract.
+        </p>
+
+        <!-- Coach & Timer Strip for Q3 -->
+        <div class="coach-strip-wrapper" id="coach-wrapper-q3"></div>
+
+        <details class="border border-slate-400 bg-slate-50 p-2.5">
+          <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+            Optional Rough Work
+          </summary>
+          <textarea
+            rows="3"
+            class="sec-rough-textarea mt-2"
+            placeholder="List your 3 aspects (e.g. 1. Magical/talking characters, 2. Kindness & friendship, 3. Simple repetitive language)..."
+            oninput="saveRoughWork('q3', this.value)"
+            id="rough-q3"
+          ></textarea>
+        </details>
+
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between pt-1">
+          <span>Answer Space</span>
+          <span id="a4-readout-q3">0 words · ~0.0 A4 pages</span>
+        </div>
+        <textarea
+          id="q3-body"
+          rows="14"
+          class="sec-ruled-textarea"
+          placeholder="First, the extract appeals to younger readers through..."
+          oninput="updateField('q3', 'body', this.value)"
+        ></textarea>
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 8–10</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 11–13: SECTION B — QUESTION 4 (25 MARKS)
+         ======================================================================= -->
+    <section id="q4" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h3 class="font-serif-exam text-lg font-bold">Question 4</h3>
+        <span class="text-sm font-bold">(25 marks)</span>
+      </div>
+
+      <p class="text-sm leading-relaxed mb-4">
+        Describe a key moment from a novel you have studied, that was vital to a character's personal growth. Explain how this moment helped your chosen character to develop. Support your response with reference to your chosen novel.
+      </p>
+
+      <!-- Coach & Timer Strip for Q4 -->
+      <div class="coach-strip-wrapper mb-4" id="coach-wrapper-q4"></div>
+
+      <!-- Title of novel & Author fill lines -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm font-bold">
+        <div class="flex items-center gap-2">
+          <label for="q4-novel-title" class="shrink-0">Title of novel:</label>
+          <input
+            type="text"
+            id="q4-novel-title"
+            class="sec-inline-input w-full"
+            placeholder="Prescribed novel title..."
+            oninput="updateField('q4', 'novelTitle', this.value)"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="q4-novel-author" class="shrink-0">Author:</label>
+          <input
+            type="text"
+            id="q4-novel-author"
+            class="sec-inline-input w-full"
+            placeholder="Author's name..."
+            oninput="updateField('q4', 'novelAuthor', this.value)"
+          />
+        </div>
+      </div>
+
+      <details class="mb-4 border border-slate-400 bg-slate-50 p-2.5">
+        <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+          Optional Rough Work
+        </summary>
+        <textarea
+          rows="3"
+          class="sec-rough-textarea mt-2"
+          placeholder="Plan: 1. Character before the moment -> 2. Key turning point -> 3. How they grew..."
+          oninput="saveRoughWork('q4', this.value)"
+          id="rough-q4"
+        ></textarea>
+      </details>
+
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between mb-1">
+        <span>Answer Space</span>
+        <span id="a4-readout-q4">0 words · ~0.0 A4 pages</span>
+      </div>
+      <textarea
+        id="q4-body"
+        rows="18"
+        class="sec-ruled-textarea"
+        placeholder="In my studied novel..."
+        oninput="updateField('q4', 'body', this.value)"
+      ></textarea>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 11–13</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 14–16: SECTION C — SHAKESPEARE QUOTATIONS & QUESTION 5 (25 MARKS)
+         ======================================================================= -->
+    <section id="sec-c" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between border-b-2 border-slate-900 pb-2 mb-4 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Section C</span>
+          <h2 class="font-serif-exam text-xl font-bold">Responding to Shakespearean Drama</h2>
+        </div>
+        <div class="text-right text-xs sm:text-sm">
+          <div class="font-bold">50 marks</div>
+          <div class="text-slate-600">Suggested time for Section C: 30 minutes</div>
+        </div>
+      </div>
+
+      <div id="q5" class="anchor-offset space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serif-exam text-lg font-bold">Question 5</h3>
+          <span class="text-sm font-bold">(25 marks)</span>
+        </div>
+
+        <p class="text-sm leading-relaxed">
+          The following lines are from a selection of plays written by William Shakespeare. Explain what advice or reflection on life you think Shakespeare is sharing in these lines. <em>(5 marks each)</em>
+        </p>
+
+        <!-- Coach & Timer Strip for Q5 -->
+        <div class="coach-strip-wrapper" id="coach-wrapper-q5"></div>
+
+        <!-- Five Quote Sub-questions (a) to (e) -->
+        <div id="q5-quotes-list" class="space-y-6 pt-2"></div>
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 14–16</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 17–19: SECTION C — QUESTION 6 (25 MARKS)
+         ======================================================================= -->
+    <section id="q6" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h3 class="font-serif-exam text-lg font-bold">Question 6</h3>
+        <span class="text-sm font-bold">(25 marks)</span>
+      </div>
+
+      <p class="text-sm italic font-serif-exam text-slate-800 mb-2">
+        'Shakespearean drama remains important for people today, as the characters deal with issues that continue to be relevant.'
+      </p>
+      <p class="text-sm leading-relaxed mb-4">
+        Describe a key moment when a character, in a Shakespearean play you have studied, dealt with an issue that you think is still relevant today. Outline the issue and explain whether the character dealt with it effectively. Support your response with reference to your chosen play.
+      </p>
+
+      <!-- Coach & Timer Strip for Q6 -->
+      <div class="coach-strip-wrapper mb-4" id="coach-wrapper-q6"></div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-4 text-sm font-bold">
+        <label for="q6-play-title">Studied Shakespearean Play:</label>
+        <input
+          type="text"
+          id="q6-play-title"
+          class="sec-inline-input flex-1 min-w-[220px]"
+          placeholder="e.g. The Merchant of Venice / Romeo and Juliet / Macbeth..."
+          oninput="updateField('q6', 'playTitle', this.value)"
+        />
+      </div>
+
+      <details class="mb-4 border border-slate-400 bg-slate-50 p-2.5">
+        <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+          Optional Rough Work
+        </summary>
+        <textarea
+          rows="3"
+          class="sec-rough-textarea mt-2"
+          placeholder="Plan: 1. Key scene & issue -> 2. Relevant today -> 3. Did they deal with it effectively?..."
+          oninput="saveRoughWork('q6', this.value)"
+          id="rough-q6"
+        ></textarea>
+      </details>
+
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between mb-1">
+        <span>Answer Space</span>
+        <span id="a4-readout-q6">0 words · ~0.0 A4 pages</span>
+      </div>
+      <textarea
+        id="q6-body"
+        rows="18"
+        class="sec-ruled-textarea"
+        placeholder="In Shakespeare's..."
+        oninput="updateField('q6', 'body', this.value)"
+      ></textarea>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 17–19</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 20: SECTION D — ENVOI IN CHALK & QUESTION 7 (15 MARKS)
+         ======================================================================= -->
+    <section id="sec-d" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between border-b-2 border-slate-900 pb-2 mb-4 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Section D</span>
+          <h2 class="font-serif-exam text-xl font-bold">Writing to Analyse and Imagine</h2>
+        </div>
+        <div class="text-right text-xs sm:text-sm">
+          <div class="font-bold">55 marks</div>
+          <div class="text-slate-600">Suggested time for Section D: 35 minutes</div>
+        </div>
+      </div>
+
+      <p class="text-sm mb-4">
+        Read the following poem by Emily Cullen and answer the question that follows.
+      </p>
+
+      <!-- Poem & Chalk Illustration Block -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center border border-slate-300 bg-stone-50/70 p-4 sm:p-5 mb-6">
+        <div class="md:col-span-7 font-serif-exam text-sm leading-relaxed space-y-3">
+          <h3 class="font-bold text-base">Envoi* in Chalk</h3>
+          <p>
+            I'm calling my son from the end of the estate<br />
+            when my eye snags on green pastel words.<br />
+            He has chalked on the pavement:<br />
+            <strong>The world is great</strong>
+          </p>
+          <p>
+            This is just the line I need to read;<br />
+            my mother in hospital, my shoulder inflamed,<br />
+            our financial future uncertain,<br />
+            Earth eyeballing Armageddon.*
+          </p>
+          <p>
+            Yet how right, his perception.<br />
+            He bolts up on his yellow scooter,<br />
+            eight-year-old fringe quiffed with gel,<br />
+            on the cusp of the age of cool.
+          </p>
+          <div class="text-xs text-slate-600 pt-2 border-t border-slate-300 font-sans">
+            * concluding remarks<br />
+            * an event of great destruction
+          </div>
+        </div>
+
+        <!-- Pavement Chalk Artwork -->
+        <div class="md:col-span-5 bg-neutral-700 border-2 border-slate-900 p-6 text-center shadow-inner">
+          <div class="font-chalk text-3xl sm:text-4xl text-emerald-300 leading-tight tracking-wide">
+            the world<br />is<br />great
+          </div>
+          <div class="text-[10px] uppercase tracking-widest text-neutral-300 mt-3">
+            Green pastel chalk on tarmac
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTION 7 -->
+      <div id="q7" class="anchor-offset space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serif-exam text-lg font-bold">Question 7</h3>
+          <span class="text-sm font-bold">(15 marks)</span>
+        </div>
+
+        <p class="text-sm leading-relaxed">
+          <strong>'The world is great'</strong><br />
+          Explain why these words had such an impact on the speaker in this poem. Support your response with reference to the poem.
+        </p>
+
+        <!-- Coach & Timer Strip for Q7 -->
+        <div class="coach-strip-wrapper" id="coach-wrapper-q7"></div>
+
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between pt-1">
+          <span>Answer Space</span>
+          <span id="a4-readout-q7">0 words · ~0.0 A4 pages</span>
+        </div>
+        <textarea
+          id="q7-body"
+          rows="13"
+          class="sec-ruled-textarea"
+          placeholder="The simple chalk message 'The world is great' had a powerful impact on the speaker because..."
+          oninput="updateField('q7', 'body', this.value)"
+        ></textarea>
+      </div>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Page 20</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 21–22: SECTION D — QUESTION 8 (20 MARKS)
+         ======================================================================= -->
+    <section id="q8" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h3 class="font-serif-exam text-lg font-bold">Question 8</h3>
+        <span class="text-sm font-bold">(20 marks)</span>
+      </div>
+
+      <p class="text-sm leading-relaxed mb-4">
+        Imagine you have been asked to deliver a speech to fellow students about a poem that made you think more about how you view the world. Write the text of this speech below. Support your response with reference to the poem that you have chosen. <strong>You may not use the poem printed on this examination paper.</strong>
+      </p>
+
+      <!-- Coach & Timer Strip for Q8 -->
+      <div class="coach-strip-wrapper mb-4" id="coach-wrapper-q8"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm font-bold">
+        <div class="flex items-center gap-2">
+          <label for="q8-poem-title" class="shrink-0">Chosen poem:</label>
+          <input
+            type="text"
+            id="q8-poem-title"
+            class="sec-inline-input w-full"
+            placeholder="Title of studied poem (NOT Envoi in Chalk)..."
+            oninput="updateField('q8', 'poemTitle', this.value)"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="q8-poet-name" class="shrink-0">Poet:</label>
+          <input
+            type="text"
+            id="q8-poet-name"
+            class="sec-inline-input w-full"
+            placeholder="Poet's name..."
+            oninput="updateField('q8', 'poetName', this.value)"
+          />
+        </div>
+      </div>
+
+      <details class="mb-4 border border-slate-400 bg-slate-50 p-2.5">
+        <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+          Optional Rough Work
+        </summary>
+        <textarea
+          rows="3"
+          class="sec-rough-textarea mt-2"
+          placeholder="Speech hook -> Poem's perspective & quotes -> How it changed your worldview..."
+          oninput="saveRoughWork('q8', this.value)"
+          id="rough-q8"
+        ></textarea>
+      </details>
+
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between mb-1">
+        <span>Speech Text Answer Space</span>
+        <span id="a4-readout-q8">0 words · ~0.0 A4 pages</span>
+      </div>
+      <textarea
+        id="q8-body"
+        rows="16"
+        class="sec-ruled-textarea"
+        placeholder="Good morning everyone..."
+        oninput="updateField('q8', 'body', this.value)"
+      ></textarea>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 21–22</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGES 23–26: SECTION D — QUESTION 9 (20 MARKS)
+         ======================================================================= -->
+    <section id="q9" class="sec-sheet anchor-offset">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h3 class="font-serif-exam text-lg font-bold">Question 9</h3>
+        <span class="text-sm font-bold">(20 marks)</span>
+      </div>
+
+      <p class="text-sm leading-relaxed mb-2">
+        Imagine your youth group has been invited by the local county council to select one of the posters below as part of a campaign to promote the participation of women, particularly girls, in sport.
+      </p>
+      <p class="text-sm font-semibold mb-2">Write an email to your county council in which you:</p>
+      <ul class="list-disc pl-6 text-sm space-y-1 mb-5">
+        <li>identify your chosen poster</li>
+        <li>outline why you think your chosen poster is the better option. In your response you should refer to <strong>both the content and the visual aspects</strong> of the poster</li>
+        <li>suggest a slogan for your campaign to accompany your chosen poster</li>
+        <li>explain why you think that this slogan would be effective.</li>
+      </ul>
+
+      <!-- Visual Stimulus: Poster A and Poster B -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <!-- Poster A -->
+        <div class="border-2 border-slate-900 flex flex-col">
+          <div class="bg-slate-900 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider flex justify-between">
+            <span>Poster A</span>
+            <span class="text-pink-300">HerSport · Paris 2024</span>
+          </div>
+          <div class="p-4 bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-900 text-white flex-1 flex flex-col justify-between space-y-3">
+            <div class="text-right">
+              <div class="text-base sm:text-lg font-black leading-tight">
+                IN 1964<br />
+                IRELAND HAD<br />
+                <span class="text-pink-400">JUST ONE<br />WOMAN</span> AT<br />
+                THE OLYMPIC<br />
+                GAMES.
+              </div>
+            </div>
+            <div class="border-y border-emerald-400/40 py-2 text-center text-xs text-emerald-200">
+              [Visual: Eiffel Tower illuminated at night in the Irish green, white &amp; orange tricolour with bright light beams shining from the top]
+            </div>
+            <div class="bg-indigo-700/90 px-2.5 py-1.5 text-center text-xs font-black tracking-wide">
+              IN 2024 IRELAND HAD <span class="text-pink-300">66 WOMEN</span> REPRESENTED AT THE PARIS OLYMPICS
+            </div>
+          </div>
+        </div>
+
+        <!-- Poster B -->
+        <div class="border-2 border-slate-900 flex flex-col">
+          <div class="bg-slate-900 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider flex justify-between">
+            <span>Poster B</span>
+            <span class="text-pink-300">HerSport · 1900 vs. 2024</span>
+          </div>
+          <div class="flex-1 flex flex-col">
+            <div class="bg-neutral-200 p-3.5 border-b-2 border-slate-900 text-slate-900 space-y-1.5">
+              <div class="text-[11px] italic text-neutral-600">
+                [Top Half — Black &amp; White Archival Photo: Single female tennis player in 1900]
+              </div>
+              <div class="bg-white/95 px-2.5 py-1.5 text-xs font-extrabold border border-slate-400">
+                1900 SUMMER OLYMPIC GAMES<br />
+                WOMEN MADE UP <span class="text-pink-600">2.2%</span> OF OLYMPIC ATHLETES
+              </div>
+            </div>
+            <div class="bg-emerald-50 p-3.5 text-slate-900 flex-1 flex flex-col justify-between space-y-1.5">
+              <div class="text-[11px] italic text-emerald-900">
+                [Bottom Half — Full-Colour Photo: Four smiling Irish female relay athletes celebrating together with the Irish flag]
+              </div>
+              <div class="bg-white/95 px-2.5 py-1.5 text-xs font-extrabold border border-slate-400">
+                2024 SUMMER OLYMPIC GAMES<br />
+                WOMEN MADE UP <span class="text-pink-600">50%</span> OF OLYMPIC ATHLETES
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coach & Timer Strip for Q9 -->
+      <div class="coach-strip-wrapper mb-4" id="coach-wrapper-q9"></div>
+
+      <details class="mb-4 border border-slate-400 bg-slate-50 p-2.5">
+        <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+          Optional Rough Work
+        </summary>
+        <textarea
+          rows="3"
+          class="sec-rough-textarea mt-2"
+          placeholder="Content points (stats) + Visual points (colours/lighting/athletes) + Slogan idea..."
+          oninput="saveRoughWork('q9', this.value)"
+          id="rough-q9"
+        ></textarea>
+      </details>
+
+      <!-- Chosen Poster Line (Matching Page 24 of SEC Booklet) -->
+      <div class="flex flex-wrap items-center gap-3 mb-4 text-sm font-bold">
+        <span>Chosen Poster:</span>
+        <button
+          type="button"
+          id="choose-poster-a"
+          onclick="selectPosterChoice('Poster A')"
+          class="px-3 py-1 border border-slate-900 text-xs font-bold transition"
+        >
+          Poster A
+        </button>
+        <button
+          type="button"
+          id="choose-poster-b"
+          onclick="selectPosterChoice('Poster B')"
+          class="px-3 py-1 border border-slate-900 text-xs font-bold transition"
+        >
+          Poster B
+        </button>
+      </div>
+
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 flex justify-between mb-1">
+        <span>Email Answer Space</span>
+        <span id="a4-readout-q9">0 words · ~0.0 A4 pages</span>
+      </div>
+      <textarea
+        id="q9-body"
+        rows="18"
+        class="sec-ruled-textarea"
+        placeholder="To: sports.partnership@countycouncil.ie&#10;Subject: Youth Group Poster Selection — Promoting Girls in Sport&#10;&#10;Dear Sir/Madam,&#10;On behalf of our youth group..."
+        oninput="updateField('q9', 'body', this.value)"
+      ></textarea>
+
+      <div class="sec-footer">
+        <span>Junior Cycle Final Examination 2026</span>
+        <span>English – Higher Level · Pages 23–26</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeResetModal()">
+    <div class="bg-white border-2 border-slate-900 max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 class="font-serif-exam text-lg font-bold">Reset Examination Booklet?</h3>
+      <p class="text-xs sm:text-sm text-slate-700">
+        This will clear all candidate details, MCQ ticks, written responses, rough work, and self-scores across Pages 1–26. Export a <code>.txt</code> copy first if you wish to save your work.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-3 py-1.5 border border-slate-900 text-xs font-bold bg-white">
+          Cancel
+        </button>
+        <button type="button" onclick="executeReset()" class="px-3 py-1.5 border border-slate-900 text-xs font-extrabold bg-amber-300">
+          Yes, Clear Booklet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOAST -->
+  <div id="toast-banner" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-amber-300 border border-slate-700 px-4 py-2 rounded text-xs font-bold shadow-lg">
+    Saved
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 2026 SEC MARKING SCHEME DATA & QUESTION SPECIFICATIONS
+    // =========================================================================
+    const STORAGE_KEY = "jc_2026_sec_booklet_v1";
+
+    const Q1_DATA = [
+      {
+        id: "a",
+        prompt: "(a) Why does the reviewer suggest that the presentation of characters on the planet of Arrakis is strange?",
+        options: [
+          "it does not feel like the characters belong there",
+          "the characters show no physical signs of the heat",
+          "characters seem lost in the desert location"
+        ],
+        correct: 1,
+        explanation: "2 marks: 'Other than the lack of sweat—still odd for such a hot planet—the planet of Arrakis feels real'."
+      },
+      {
+        id: "b",
+        prompt: "(b) Which word describes the reviewer's opinion on Chani's actions best?",
+        options: ["spiteful", "loving", "confusing"],
+        correct: 2,
+        explanation: "2 marks: Described as 'weird, and handled a bit awkwardly... left me scratching my head'."
+      },
+      {
+        id: "c",
+        prompt: "(c) Why does the reviewer have 'mixed' opinions on the film?",
+        options: [
+          "the director used poor visual effects",
+          "the dialogue was not engaging",
+          "the plot was too different compared to the book version"
+        ],
+        correct: 2,
+        explanation: "2 marks: 'something that Chani, in the book version, wouldn't be bothered by in the slightest... steers away from others'."
+      },
+      {
+        id: "d",
+        prompt: "(d) What is the reviewer's harshest criticism of the film?",
+        options: [
+          "the Harkonnen spice vessels had poor visual effects",
+          "the film needed better editing to condense the story",
+          "the character of Paul was not on screen for enough time"
+        ],
+        correct: 1,
+        explanation: "2 marks: '2 hours and 46 minutes is too long... a lot could have been cut... Brevity is the soul of wit'."
+      },
+      {
+        id: "e",
+        prompt: "(e) Which word describes the reviewer's overall tone in the verdict of the film best?",
+        options: ["complimentary", "disappointed", "underwhelmed"],
+        correct: 0,
+        explanation: "2 marks: Praises it as 'about as good an adaptation... as you could ever hope for' and an 'admirable job'."
+      }
+    ];
+
+    const Q5_DATA = [
+      {
+        id: "a",
+        quote: "'We know what we are but know not what we may be.'",
+        source: "Ophelia, Act 4 Scene 5, Hamlet.",
+        hints: [
+          "We are always learning and evolving as humans",
+          "Unpredictable events in life can change us",
+          "We don't know what our full potential could be"
+        ]
+      },
+      {
+        id: "b",
+        quote: "'Things won are done; joy's soul lies in the doing.'",
+        source: "Cressida, Act 1 Scene 2, Troilus and Cressida.",
+        hints: [
+          "Once the goal is achieved, it is finished; the process of achieving it is what brings joy",
+          "Joy comes not from external reward but from the act of striving/doing",
+          "We get more pleasure from the journey than the arrival"
+        ]
+      },
+      {
+        id: "c",
+        quote: "'What's in a name?\nThat which we call a rose\nBy any other name would smell as sweet.'",
+        source: "Juliet, Act 2 Scene 2, Romeo and Juliet.",
+        hints: [
+          "Names are arbitrary; a label does not change the intrinsic nature of a person or thing",
+          "Real meaning comes through genuine connection rather than family/social titles"
+        ]
+      },
+      {
+        id: "d",
+        quote: "'This above all: to thine own self be true,\nAnd it must follow, as night the day,\nThou canst not be false to any man.'",
+        source: "Polonius, Act 1 Scene 3, Hamlet.",
+        hints: [
+          "Above everything else, stay faithful to your own core beliefs and moral values",
+          "If you are honest with yourself, you will be honest and straight-dealing with others"
+        ]
+      },
+      {
+        id: "e",
+        quote: "'The web of our life is of a mingled yarn, good and ill together.'",
+        source: "French Lord, Act 4 Scene 3, All's Well That Ends Well.",
+        hints: [
+          "Nothing in life is purely good or purely bad",
+          "Human life is a complex weave of joy, strengths, mistakes, and hardship"
+        ]
+      }
+    ];
+
+    const QUESTION_SPECS = {
+      q1: { marks: 10, mins: 6 },
+      q2: {
+        marks: 25,
+        mins: 14,
+        targetWords: 190,
+        bands: [
+          { label: "High (23–25m)", text: "Well-developed review using all 4 prompts; strong film language; well-supported ideas; coherent structure & accurate spelling/punctuation." },
+          { label: "Medium (14–22m)", text: "Somewhat developed review using some/all prompts; some supporting evidence; reasonably good expression with occasional lapses." },
+          { label: "Low (0–13m)", text: "Relies on plot summary; few insights; little or no specific reference to the film; weak structure." }
+        ],
+        indicative: [
+          "Effective use of film techniques (camera angles, lighting, colour, sound, music, cinematography, editing)",
+          "Themes developed well through characters and relevant to a modern audience",
+          "Balanced evaluation in 'The Mixed' and specific critique in 'The Bad'",
+          "Confident final evaluation in 'The Verdict' (recommendation, target audience, star rating) rather than plot summary"
+        ]
+      },
+      q3: {
+        marks: 15,
+        mins: 10,
+        targetWords: 135,
+        bands: [
+          { label: "High (13–15m)", text: "Analyses clearly THREE aspects of the extract appealing to younger readers; well-developed & supported with textual references." },
+          { label: "Medium (8–12m)", text: "Analyses two or more aspects with some analysis and supporting evidence; reasonably good expression." },
+          { label: "Low (0–7m)", text: "Relies on retelling the extract; fewer than two aspects analysed; little or no textual reference." }
+        ],
+        indicative: [
+          "Fantastical creatures & magic (talking Lion, Scarecrow, Tin Woodman, Silver Shoes) sparking imagination",
+          "Good vs. evil moral polarity & happy-ever-after moral reward",
+          "Dorothy's kindness, warmth, and emotional loyalty to her comrades",
+          "Simple, clear language and rhythmic repetition ('knock the heels together three times')"
+        ]
+      },
+      q4: {
+        marks: 25,
+        mins: 20,
+        targetWords: 200,
+        bands: [
+          { label: "High (23–25m)", text: "Clearly describes a vital key moment AND fully explains how it helped the character develop; reveals authentic nature; strong support." },
+          { label: "Medium (14–22m)", text: "Provides some description of a key moment and explains somewhat how it helped growth; some supporting evidence." },
+          { label: "Low (0–13m)", text: "Relies on plot summary; little explanation of personal growth; minimal reference to novel." }
+        ],
+        indicative: [
+          "Character acts against the prevailing values or pressures of their world",
+          "Moment forces reflection, challenges assumptions, or brings a decisive change in viewpoint",
+          "Character finds strength they previously lacked, revealing their authentic nature",
+          "Links this turning point to the character's wider development across the novel"
+        ]
+      },
+      q5: {
+        marks: 25,
+        mins: 15,
+        targetWords: 175,
+        bands: [
+          { label: "High (21–25m · 4–5m each)", text: "Explains the figurative meaning of each quote clearly and extends into thoughtful personal reflection/advice on life." },
+          { label: "Medium (13–20m · 3m each)", text: "Shows reasonable understanding of most quotations with some explanation, though reflection may be brief." },
+          { label: "Low (0–12m · 0–2m each)", text: "Merely repeats words in the quote without explaining figurative life advice, or leaves parts blank." }
+        ],
+        indicative: [
+          "Marked by impression Ex 5 marks per quotation (5 = Very good, 4 = Good, 3 = Reasonable, 2 = Fair, 1 = Poor)",
+          "Identify the figurative meaning behind the imagery (e.g. 'rose', 'mingled yarn')",
+          "Extend responses through personal reflection on human behaviour and life"
+        ]
+      },
+      q6: {
+        marks: 25,
+        mins: 15,
+        targetWords: 200,
+        bands: [
+          { label: "High (23–25m)", text: "Clearly describes a key moment with a relevant modern issue AND fully evaluates whether the character dealt with it effectively." },
+          { label: "Medium (14–22m)", text: "Describes a relevant issue and touches on effectiveness; some supporting evidence; reasonably clear expression." },
+          { label: "Low (0–13m)", text: "Plot summary only; fails to evaluate effectiveness or explain modern relevance; weak textual reference." }
+        ],
+        indicative: [
+          "Clearly names a prescribed Shakespeare play and a specific key moment",
+          "Outlines an enduring human/social issue (prejudice, ambition, revenge, power, justice, peer pressure)",
+          "Explicitly evaluates effectiveness: did the character resolve it, inflame the problem, or trigger tragic consequences?"
+        ]
+      },
+      q7: {
+        marks: 15,
+        mins: 10,
+        targetWords: 130,
+        bands: [
+          { label: "High (13–15m)", text: "Fully explains why the phrase had such a powerful impact on the speaker; well-developed with apt poetic references." },
+          { label: "Medium (8–12m)", text: "Gives some explanation of the phrase's impact; some supporting evidence from the poem." },
+          { label: "Low (0–7m)", text: "Simply paraphrases the poem; little insight into why the words affected the speaker." }
+        ],
+        indicative: [
+          "Contrast between her heavy personal/global worries (mother in hospital, inflamed shoulder, uncertain finances, 'Earth eyeballing Armageddon') and the simple optimism",
+          "The tactile verb 'snags' shows the green chalk words abruptly catching her attention and awakening her",
+          "Personification ('Earth eyeballing Armageddon') emphasizes global anxiety before the child's innocent perspective restores hope"
+        ]
+      },
+      q8: {
+        marks: 20,
+        mins: 15,
+        targetWords: 170,
+        bands: [
+          { label: "High (18–20m)", text: "Engaging speech register addressed to fellow students; detailed discussion of how a chosen poem reshaped worldview; well-supported." },
+          { label: "Medium (12–17m)", text: "Speech features may be inconsistent; discusses a poem's impact on worldview with some supporting evidence." },
+          { label: "Low (0–11m)", text: "No speech register; relies on poem summary; uses 'Envoi in Chalk' or gives no textual reference." }
+        ],
+        indicative: [
+          "Clear speech register addressing fellow students (direct greeting, rhetorical questions, inclusive 'we/you')",
+          "Must NOT use 'Envoi in Chalk' printed on the exam paper",
+          "Explains how specific imagery, metaphor, or another person's perspective challenged assumptions or increased empathy"
+        ]
+      },
+      q9: {
+        marks: 20,
+        mins: 15,
+        targetWords: 165,
+        bands: [
+          { label: "High (18–20m)", text: "Well-developed formal email on behalf of youth group; addresses all 4 bullets thoroughly (choice, content + visuals, slogan, effectiveness)." },
+          { label: "Medium (12–17m)", text: "Formal email tone may lapse; addresses some/all bullets with moderate development and evidence." },
+          { label: "Low (0–11m)", text: "Missing email format; ignores visual or content analysis; misses slogan or explanation." }
+        ],
+        indicative: [
+          "Formal email conventions on behalf of a youth group to the county council (To/Subject, polite greeting, sign-off)",
+          "Covers BOTH content (1 vs 66 Irish women OR 2.2% vs 50% stats) AND visual aspects (tricolour Eiffel Tower light beams OR B&W vs colour relay team contrast)",
+          "Catchy, concise slogan + clear explanation of why it motivates teenage girls to participate"
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (TEAMS-SAFE LOCALSTORAGE)
+    // =========================================================================
+    let memoryBackup = null;
+
+    const defaultState = {
+      coachMode: true,
+      waiverMode: false,
+      examNumber: ["", "", "", "", "", "", ""],
+      dob: ["", "", "", "", "", ""],
+      q1: { a: null, b: null, c: null, d: null, e: null },
+      q2: { filmTitle: "", body: "", rough: "", selfScore: null },
+      q3: { body: "", rough: "", selfScore: null },
+      q4: { novelTitle: "", novelAuthor: "", body: "", rough: "", selfScore: null },
+      q5: { a: "", b: "", c: "", d: "", e: "", selfScore: null },
+      q6: { playTitle: "", body: "", rough: "", selfScore: null },
+      q7: { body: "", selfScore: null },
+      q8: { poemTitle: "", poetName: "", body: "", rough: "", selfScore: null },
+      q9: { chosenPoster: "", body: "", rough: "", selfScore: null },
+      openSchemeDrawers: {}
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+
+    const timers = {};
+    Object.keys(QUESTION_SPECS).forEach((qId) => {
+      const secs = QUESTION_SPECS[qId].mins * 60;
+      timers[qId] = { open: false, running: false, totalSec: secs, remainingSec: secs, intervalId: null };
+    });
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = mergeDeep(JSON.parse(JSON.stringify(defaultState)), parsed);
+        }
+      } catch (e) {
+        if (memoryBackup) state = memoryBackup;
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        memoryBackup = JSON.parse(JSON.stringify(state));
+      }
+      updateTopSummary();
+    }
+
+    function mergeDeep(target, source) {
+      if (!source || typeof source !== "object") return target;
+      Object.keys(source).forEach((k) => {
+        if (source[k] && typeof source[k] === "object" && !Array.isArray(source[k])) {
+          if (!target[k]) target[k] = {};
+          mergeDeep(target[k], source[k]);
+        } else {
+          target[k] = source[k];
+        }
+      });
+      return target;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function countWords(text) {
+      const clean = (text || "").trim();
+      return clean ? clean.split(/\s+/).length : 0;
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    // =========================================================================
+    // 3. COVER DIGIT BOXES (EXAM NUMBER & DATE OF BIRTH)
+    // =========================================================================
+    function renderCoverBoxes() {
+      const examWrap = document.getElementById("exam-num-boxes");
+      examWrap.innerHTML = state.examNumber.map((val, idx) => `
+        <input
+          type="text"
+          maxlength="1"
+          inputmode="numeric"
+          value="${escapeHtml(val)}"
+          oninput="handleDigitInput('examNumber', ${idx}, this)"
+          class="digit-box"
+          aria-label="Examination number digit ${idx + 1}"
+        />
+      `).join("");
+
+      const dobWrap = document.getElementById("dob-boxes");
+      dobWrap.innerHTML = state.dob.map((val, idx) => `
+        <input
+          type="text"
+          maxlength="1"
+          inputmode="numeric"
+          value="${escapeHtml(val)}"
+          oninput="handleDigitInput('dob', ${idx}, this)"
+          class="digit-box ${idx === 1 || idx === 3 ? "mr-2" : ""}"
+          aria-label="Date of birth digit ${idx + 1}"
+        />
+      `).join("");
+    }
+
+    function handleDigitInput(arrKey, idx, el) {
+      const clean = el.value.replace(/[^0-9]/g, "").slice(0, 1);
+      el.value = clean;
+      state[arrKey][idx] = clean;
+      saveState();
+      if (clean && el.nextElementSibling && el.nextElementSibling.tagName === "INPUT") {
+        el.nextElementSibling.focus();
+      }
+    }
+
+    // =========================================================================
+    // 4. GLOBAL MODE TOGGLES & TELEMETRY
+    // =========================================================================
+    function toggleCoachMode() {
+      state.coachMode = !state.coachMode;
+      applyCoachModeUI();
+      saveState();
+    }
+
+    function applyCoachModeUI() {
+      document.body.classList.toggle("pure-exam-mode", !state.coachMode);
+      const btn = document.getElementById("coach-mode-btn");
+      btn.textContent = state.coachMode ? "Coach Mode: Live" : "Coach Mode: Pure Exam";
+      btn.className = state.coachMode
+        ? "px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-500 text-white font-bold transition"
+        : "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-200 font-bold transition";
+    }
+
+    function toggleWaiverMode() {
+      state.waiverMode = !state.waiverMode;
+      applyWaiverModeUI();
+      saveState();
+      refreshAllCoachStrips();
+    }
+
+    function applyWaiverModeUI() {
+      const btn = document.getElementById("waiver-mode-btn");
+      const callout = document.getElementById("waiver-status-callout");
+      btn.textContent = state.waiverMode ? "♿ Waiver (App. 1): On" : "♿ Waiver (App. 1): Off";
+      btn.className = state.waiverMode
+        ? "px-2.5 py-1 rounded bg-amber-300 text-slate-950 font-extrabold transition"
+        : "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold transition";
+
+      callout.innerHTML = state.waiverMode
+        ? "<strong>Modified Marking Scheme Active (Appendix 1):</strong> Spelling and written punctuation errors are <strong>not penalised</strong> on this paper."
+        : "<strong>Standard SEC Scheme Active:</strong> Spelling and written punctuation are assessed up to a maximum 10% cap on questions of 10 marks or more. Toggle <strong>♿ Waiver (App. 1)</strong> in the top bar if you use the Modified Marking Scheme.";
+    }
+
+    function getQ1Score() {
+      return Q1_DATA.reduce((sum, item) => sum + (state.q1[item.id] === item.correct ? 2 : 0), 0);
+    }
+
+    function getQuestionWords(qId) {
+      if (qId === "q1") return 0;
+      if (qId === "q5") {
+        return Q5_DATA.reduce((sum, item) => sum + countWords(state.q5[item.id]), 0);
+      }
+      return countWords(state[qId].body);
+    }
+
+    function updateA4Readouts() {
+      ["q2", "q3", "q4", "q6", "q7", "q8", "q9"].forEach((qId) => {
+        const el = document.getElementById(`a4-readout-${qId}`);
+        if (!el) return;
+        const wc = getQuestionWords(qId);
+        const pages = (wc / 225).toFixed(1);
+        el.textContent = `${wc} words · ~${pages} A4 pages`;
+      });
+    }
+
+    function updateTopSummary() {
+      let answeredCount = 0;
+      let totalWords = 0;
+      let estScore = getQ1Score();
+
+      if (Q1_DATA.some((m) => state.q1[m.id] !== null)) answeredCount += 1;
+
+      ["q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9"].forEach((qId) => {
+        const wc = getQuestionWords(qId);
+        totalWords += wc;
+        if (wc > 0) answeredCount += 1;
+
+        if (typeof state[qId].selfScore === "number") {
+          estScore += state[qId].selfScore;
+        } else if (wc > 0) {
+          const spec = QUESTION_SPECS[qId];
+          const ratio = Math.min(1, wc / spec.targetWords);
+          estScore += Math.round(spec.marks * (0.35 + 0.45 * ratio));
+        }
+      });
+
+      document.getElementById("top-answered-stat").textContent = `Answered ${answeredCount}/9`;
+      document.getElementById("top-words-stat").textContent = `${totalWords} words`;
+      document.getElementById("top-score-stat").textContent = `Est. ${Math.min(180, estScore)} / 180`;
+    }
+
+    // =========================================================================
+    // 5. Q1 MCQS & Q5 SHAKESPEARE QUOTES RENDERING
+    // =========================================================================
+    function renderQ1List() {
+      const wrap = document.getElementById("q1-questions-list");
+      wrap.innerHTML = Q1_DATA.map((item) => {
+        const picked = state.q1[item.id];
+        const isCorrect = picked === item.correct;
+        return `
+          <div class="border border-slate-300 p-3.5 bg-white space-y-2">
+            <div class="text-sm font-bold text-slate-900">${item.prompt}</div>
+            <div class="space-y-1.5 pl-2">
+              ${item.options.map((opt, idx) => {
+                const isSelected = picked === idx;
+                let rowCls = "hover:bg-slate-50";
+                if (picked !== null) {
+                  if (idx === item.correct) rowCls = "bg-emerald-50 font-bold text-emerald-950";
+                  else if (isSelected) rowCls = "bg-rose-50 text-rose-950";
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="selectQ1Answer('${item.id}', ${idx})"
+                    class="w-full text-left py-1.5 px-2 rounded flex items-center gap-3 text-sm transition ${rowCls}"
+                  >
+                    <span class="sec-checkbox">${isSelected ? "✓" : ""}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${picked !== null ? `
+              <div class="text-xs font-semibold px-3 py-1.5 border ${
+                isCorrect ? "bg-emerald-50 border-emerald-600 text-emerald-900" : "bg-rose-50 border-rose-600 text-rose-900"
+              }">
+                ${isCorrect ? "✓ Correct (2/2 marks) —" : "✗ Incorrect (0/2 marks) —"} ${item.explanation}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectQ1Answer(partId, idx) {
+      state.q1[partId] = idx;
+      saveState();
+      renderQ1List();
+      renderCoachStrip("q1");
+    }
+
+    function renderQ5List() {
+      const wrap = document.getElementById("q5-quotes-list");
+      wrap.innerHTML = Q5_DATA.map((item) => {
+        const val = state.q5[item.id] || "";
+        const wc = countWords(val);
+        return `
+          <div class="border border-slate-300 p-4 bg-white space-y-2.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="text-sm font-bold">(${item.id})</span>
+              <span id="q5-wc-${item.id}" class="text-xs font-semibold text-slate-500">${wc} words (5 marks)</span>
+            </div>
+            <blockquote class="font-serif-exam text-sm leading-relaxed pl-3 border-l-2 border-slate-900 whitespace-pre-line">
+              ${item.quote}
+              <footer class="font-sans text-xs text-slate-600 mt-1">(${item.source})</footer>
+            </blockquote>
+            <textarea
+              id="q5-input-${item.id}"
+              rows="5"
+              class="sec-ruled-textarea"
+              placeholder="Explain what advice or reflection on life Shakespeare is sharing here..."
+              oninput="updateQ5Quote('${item.id}', this.value)"
+            >${escapeHtml(val)}</textarea>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateQ5Quote(partId, val) {
+      state.q5[partId] = val;
+      const badge = document.getElementById(`q5-wc-${partId}`);
+      if (badge) badge.textContent = `${countWords(val)} words (5 marks)`;
+      saveState();
+      renderCoachStrip("q5");
+    }
+
+    // =========================================================================
+    // 6. FIELD UPDATES, ROUGH WORK & POSTER SELECTION
+    // =========================================================================
+    function updateField(qId, key, val) {
+      state[qId][key] = val;
+      saveState();
+      updateA4Readouts();
+      renderCoachStrip(qId);
+    }
+
+    function saveRoughWork(qId, val) {
+      state[qId].rough = val;
+      saveState();
+    }
+
+    function selectPosterChoice(choice) {
+      state.q9.chosenPoster = choice;
+      applyPosterChoiceUI();
+      saveState();
+      renderCoachStrip("q9");
+    }
+
+    function applyPosterChoiceUI() {
+      const btnA = document.getElementById("choose-poster-a");
+      const btnB = document.getElementById("choose-poster-b");
+      if (!btnA || !btnB) return;
+      btnA.className = state.q9.chosenPoster === "Poster A"
+        ? "px-3 py-1 border-2 border-slate-900 text-xs font-extrabold bg-amber-300"
+        : "px-3 py-1 border border-slate-900 text-xs font-bold bg-white hover:bg-slate-100";
+      btnB.className = state.q9.chosenPoster === "Poster B"
+        ? "px-3 py-1 border-2 border-slate-900 text-xs font-extrabold bg-amber-300"
+        : "px-3 py-1 border border-slate-900 text-xs font-bold bg-white hover:bg-slate-100";
+    }
+
+    // =========================================================================
+    // 7. PER-QUESTION OPTIONAL TIMERS
+    // =========================================================================
+    function toggleTimerOpen(qId) {
+      const t = timers[qId];
+      t.open = !t.open;
+      if (!t.open && t.running) {
+        clearInterval(t.intervalId);
+        t.running = false;
+      }
+      renderCoachStrip(qId);
+    }
+
+    function toggleTimerRun(qId) {
+      const t = timers[qId];
+      if (t.running) {
+        clearInterval(t.intervalId);
+        t.running = false;
+        renderCoachStrip(qId);
+        return;
+      }
+      if (t.remainingSec <= 0) t.remainingSec = t.totalSec;
+      t.running = true;
+      t.intervalId = setInterval(() => {
+        if (t.remainingSec > 0) {
+          t.remainingSec -= 1;
+          renderCoachStrip(qId);
+        } else {
+          clearInterval(t.intervalId);
+          t.running = false;
+          renderCoachStrip(qId);
+          showToast(`${qId.toUpperCase()} timer complete — review your points against the Marking Scheme.`);
+        }
+      }, 1000);
+      renderCoachStrip(qId);
+    }
+
+    function resetQuestionTimer(qId) {
+      const t = timers[qId];
+      if (t.running) clearInterval(t.intervalId);
+      t.running = false;
+      t.remainingSec = t.totalSec;
+      renderCoachStrip(qId);
+    }
+
+    // =========================================================================
+    // 8. LIVE 2026 MARKING-SCHEME COACH & BAND RUBRIC DRAWERS
+    // =========================================================================
+    function getCoachAnalysis(qId) {
+      const waiverSuffix = state.waiverMode
+        ? " (Modified Scheme active: spelling/punctuation not penalised.)"
+        : "";
+
+      if (qId === "q1") {
+        const answered = Q1_DATA.filter((m) => state.q1[m.id] !== null).length;
+        const score = getQ1Score();
+        return {
+          status: `${answered}/5 answered · ${score}/10 marks`,
+          checks: Q1_DATA.map((m) => ({
+            ok: state.q1[m.id] === m.correct,
+            label: `(${m.id}) ${state.q1[m.id] === null ? "Unanswered" : state.q1[m.id] === m.correct ? "2/2m" : "Check text"}`
+          })),
+          nudge:
+            answered < 5
+              ? "Tick one box only for each part (a)–(e) using the exact wording from the Dune Part 2 review."
+              : `Completed! You scored ${score}/10 marks. Use this same 4-part layout (The Good, The Mixed, The Bad, The Verdict) in Question 2.`
+        };
+      }
+
+      if (qId === "q2") {
+        const title = state.q2.filmTitle.trim();
+        const body = state.q2.body || "";
+        const wc = countWords(body);
+        const hasTitle = title.length > 1;
+        const hasAll4 = /the good/i.test(body) && /the mixed/i.test(body) && /the bad/i.test(body) && /the verdict/i.test(body);
+        const hasFilmTerms = /\b(camera|lighting|sound|score|music|cinematograph|shot|scene|director|acting|performance|editing|pacing|costume)\b/i.test(body);
+        const hasVerdictEval = /\b(recommend|star|rating|out of|audience|viewer|overall|strengths|weaknesses|worth)\b/i.test(body);
+
+        let nudge = "Fill in your prescribed film title and structure your review under The Good, The Mixed, The Bad, and The Verdict.";
+        if (wc > 0) {
+          if (!hasTitle) nudge = "Enter the Title of film above — remember SEC rules halve marks if the film is not on the prescribed list.";
+          else if (!hasAll4) nudge = "Include all four headings from Question 1 (The Good, The Mixed, The Bad, The Verdict) to match the required format.";
+          else if (!hasFilmTerms) nudge = "Reward alert: Add film language (e.g., cinematography, lighting, sound/score, pacing, acting) rather than just retelling the plot.";
+          else if (!hasVerdictEval) nudge = "In 'The Verdict', conclude whether strengths outweigh weaknesses, who it appeals to, and give a clear rating.";
+          else nudge = `Strong High-band (23–25m) review structure (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~190 words`,
+          checks: [
+            { ok: hasTitle, label: "Prescribed film title" },
+            { ok: hasAll4, label: "4 format headings" },
+            { ok: hasFilmTerms, label: "Film terminology" },
+            { ok: hasVerdictEval, label: "Evaluative verdict" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q3") {
+        const body = state.q3.body || "";
+        const wc = countWords(body);
+        const hasThreeMarkers = /\b(first|second|third|another|finally|1\.|2\.|3\.)/i.test(body) || wc >= 110;
+        const hasRefs = /["“”'’]|dorothy|scarecrow|tin woodman|lion|glinda|silver shoes|kansas|aunt em|heels/i.test(body);
+        const hasAppealLink = /\b(younger|child|children|reader|imagination|appeal|magic|kindness|moral|simple|repetition|adventure)\b/i.test(body);
+
+        let nudge = "Analyse THREE distinct aspects of the extract (content and/or style) that make it appealing for younger readers.";
+        if (wc > 0) {
+          if (!hasThreeMarkers) nudge = "Ensure you clearly analyse THREE separate aspects — analysing only two caps the response in the Medium band (8–12m).";
+          else if (!hasRefs) nudge = "Support each point with a short quote or specific detail from the extract (e.g., 'Silver Shoes', 'wink of an eye').";
+          else if (!hasAppealLink) nudge = "Explicitly explain WHY each feature appeals to a child reader (e.g., sparks imagination, comforting moral reward).";
+          else nudge = `Solid 3-aspect analysis (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~135 words`,
+          checks: [
+            { ok: hasThreeMarkers, label: "3 distinct aspects" },
+            { ok: hasRefs, label: "Extract quotes/refs" },
+            { ok: hasAppealLink, label: "Links to younger readers" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q4") {
+        const hasNovel = state.q4.novelTitle.trim().length > 1 && state.q4.novelAuthor.trim().length > 1;
+        const body = state.q4.body || "";
+        const wc = countWords(body);
+        const hasGrowth = /\b(develop|growth|change|realise|realize|mature|learn|authentic|values|perspective|turning point|courage|strength)\b/i.test(body);
+        const hasRefs = /["“”'’]|\b(chapter|scene|moment|when|says|tells|decides)\b/i.test(body);
+
+        let nudge = "Enter your prescribed novel & author, describe one pivotal moment, and explain how it drove the character's personal growth.";
+        if (wc > 0) {
+          if (!hasNovel) nudge = "Fill in both 'Title of novel' and 'Author' above (must be on the prescribed Junior Cycle list).";
+          else if (!hasGrowth) nudge = "Avoid pure plot summary — explain HOW this moment changed the character's thinking, maturity, or authentic nature.";
+          else if (!hasRefs) nudge = "Support your explanation with a specific quote or close reference to the novel.";
+          else nudge = `Strong character-development response (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~200 words`,
+          checks: [
+            { ok: hasNovel, label: "Novel & author named" },
+            { ok: wc >= 60, label: "Key moment described" },
+            { ok: hasGrowth, label: "Explains personal growth" },
+            { ok: hasRefs, label: "Textual support" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q5") {
+        const completed = Q5_DATA.filter((q) => countWords(state.q5[q.id]) >= 18).length;
+        const wc = getQuestionWords("q5");
+        const combined = Q5_DATA.map((q) => state.q5[q.id]).join(" ");
+        const hasReflection = /\b(life|advice|human|people|we|us|journey|true|honest|label|good|bad|change|potential|meaning)\b/i.test(combined);
+
+        let nudge = "Explain the advice or reflection on life in all 5 quotations (5 marks each). Unpack the metaphor rather than repeating words.";
+        if (wc > 0) {
+          if (completed < 5) {
+            const nextMissing = Q5_DATA.find((q) => countWords(state.q5[q.id]) < 18);
+            nudge = `Complete quotation (${nextMissing.id}) — every part carries 5 marks by impression.`;
+          } else if (!hasReflection) {
+            nudge = "Extend each answer with a brief reflection on how Shakespeare's advice applies to everyday life.";
+          } else {
+            nudge = `All 5 Shakespeare reflections drafted (${wc} words). Check the Marking Scheme drawer below to compare your ideas.${waiverSuffix}`;
+          }
+        }
+
+        return {
+          status: `${completed}/5 quotes · ${wc} words`,
+          checks: [
+            { ok: completed === 5, label: `All 5 quotes (${completed}/5)` },
+            { ok: hasReflection, label: "Figurative life advice" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q6") {
+        const hasPlay = state.q6.playTitle.trim().length > 1;
+        const body = state.q6.body || "";
+        const wc = countWords(body);
+        const hasRelevance = /\b(today|modern|relevant|society|still|contemporary|now|prejudice|ambition|revenge|power|justice|pressure)\b/i.test(body);
+        const hasEffectiveness = /\b(effective|effectively|ineffective|failed|succeeded|worsened|inflamed|consequence|mistake|wisely|poorly)\b/i.test(body);
+
+        let nudge = "Describe a key moment in your prescribed Shakespeare play, outline the modern issue, and judge whether the character dealt with it effectively.";
+        if (wc > 0) {
+          if (!hasPlay) nudge = "Enter your prescribed Shakespearean play title above.";
+          else if (!hasRelevance) nudge = "Explain clearly why this issue continues to be relevant to people today.";
+          else if (!hasEffectiveness) nudge = "Don't miss the second half of the question: explain WHETHER the character dealt with the issue effectively (or made it worse).";
+          else nudge = `Evaluative, well-anchored Shakespeare response (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~200 words`,
+          checks: [
+            { ok: hasPlay, label: "Prescribed play named" },
+            { ok: hasRelevance, label: "Modern relevance outlined" },
+            { ok: hasEffectiveness, label: "Evaluates effectiveness" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q7") {
+        const body = state.q7.body || "";
+        const wc = countWords(body);
+        const hasContrast = /\b(hospital|shoulder|financial|armageddon|stress|burden|hardship|contrast|optimis|innocen|child|son)\b/i.test(body);
+        const hasQuotes = /["“”'’]|snags|eyeballing|green pastel|world is great|scooter/i.test(body);
+
+        let nudge = "Explain why 'The world is great' had such an impact on the speaker, contrasting her adult worries with her son's optimism.";
+        if (wc > 0) {
+          if (!hasQuotes) nudge = "Quote key details from the poem — e.g., 'snags', 'mother in hospital', or 'Earth eyeballing Armageddon'.";
+          else if (!hasContrast) nudge = "Highlight the contrast between the speaker's personal/global anxieties and her eight-year-old son's hopeful perspective.";
+          else nudge = `Insightful unseen poetry response (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~130 words`,
+          checks: [
+            { ok: wc >= 85, label: "Developed explanation" },
+            { ok: hasContrast, label: "Hardship vs. optimism" },
+            { ok: hasQuotes, label: "Poem quotes/imagery" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q8") {
+        const poem = state.q8.poemTitle.trim();
+        const body = state.q8.body || "";
+        const wc = countWords(body);
+        const bannedUsed = /envoi in chalk|emily cullen/i.test(`${poem} ${state.q8.poetName} ${body}`);
+        const hasSpeechTone = /\b(fellow students|good morning|today|imagine|listen|think about|we|you|us|\?)\b/i.test(body);
+        const hasWorldview = /\b(view the world|perspective|outlook|changed|empathy|realise|realize|think differently|eyes)\b/i.test(body);
+        const hasRef = poem.length > 1 && (/["“”'’]|\b(stanza|imagery|metaphor|poet|line|tone)\b/i.test(body));
+
+        let nudge = "Deliver a speech to fellow students about a studied poem that changed how you view the world (do NOT use 'Envoi in Chalk').";
+        if (bannedUsed) {
+          nudge = "⛔ EXAM RULE WARNING: You may NOT use 'Envoi in Chalk' from Question 7! Choose another poem you studied.";
+        } else if (wc > 0) {
+          if (!hasSpeechTone) nudge = "Use speech register — address your fellow students directly ('you', 'we', rhetorical questions) to hit the High band.";
+          else if (!hasRef) nudge = "Include quotes or specific imagery from your chosen poem to support your points.";
+          else if (!hasWorldview) nudge = "Explain clearly how this poem reshaped how you view the world or deepened your empathy.";
+          else nudge = `Engaging student speech (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~170 words`,
+          checks: [
+            { ok: !bannedUsed && poem.length > 1, label: "Valid poem (not Q7)" },
+            { ok: hasSpeechTone, label: "Speech register" },
+            { ok: hasRef, label: "Poem quotes/imagery" },
+            { ok: hasWorldview, label: "Worldview impact" }
+          ],
+          nudge
+        };
+      }
+
+      if (qId === "q9") {
+        const body = state.q9.body || "";
+        const wc = countWords(body);
+        const hasChoice = Boolean(state.q9.chosenPoster) || /poster a|poster b/i.test(body);
+        const hasContent = /\b(1964|66|one woman|1900|2\.2%|50%|statistic|fact|number|olympic)\b/i.test(body);
+        const hasVisual = /\b(visual|eiffel|tricolour|light|night|black and white|colour|color|photo|relay|smile|contrast|image)\b/i.test(body);
+        const hasSlogan = /slogan|["“”'’]/i.test(body);
+        const hasEmail = /\b(dear|council|youth group|sincerely|regards|subject)\b/i.test(body);
+
+        let nudge = "Select Poster A or Poster B and write a formal youth-group email covering all 4 bullets (choice, content + visuals, slogan, effectiveness).";
+        if (wc > 0) {
+          if (!hasChoice) nudge = "Click 'Poster A' or 'Poster B' on the Chosen Poster line and identify your choice in paragraph 1.";
+          else if (!hasContent || !hasVisual) nudge = "Refer to BOTH content (e.g. 1 vs 66 women or 2.2% vs 50%) AND visual aspects (e.g. tricolour Eiffel Tower or B&W vs colour contrast).";
+          else if (!hasSlogan) nudge = "Include a catchy campaign slogan in quotation marks and explain why it will motivate girls to join sport.";
+          else if (!hasEmail) nudge = "Include formal email conventions on behalf of your youth group ('Dear County Council...', polite sign-off).";
+          else nudge = `All 4 email requirements addressed (${wc} words).${waiverSuffix}`;
+        }
+
+        return {
+          status: `${wc} / ~165 words`,
+          checks: [
+            { ok: hasChoice && hasEmail, label: "Formal email + choice" },
+            { ok: hasContent, label: "Content (stats/facts)" },
+            { ok: hasVisual, label: "Visual aspects" },
+            { ok: hasSlogan, label: "Slogan & effectiveness" }
+          ],
+          nudge
+        };
+      }
+
+      return { status: "", checks: [], nudge: "" };
+    }
+
+    function toggleSchemeDrawer(qId) {
+      state.openSchemeDrawers[qId] = !state.openSchemeDrawers[qId];
+      saveState();
+      renderCoachStrip(qId);
+    }
+
+    function setQuestionSelfScore(qId, score) {
+      state[qId].selfScore = score;
+      saveState();
+      renderCoachStrip(qId);
+      showToast(`${qId.toUpperCase()} self-check updated: ${score}/${QUESTION_SPECS[qId].marks} marks`);
+    }
+
+    function refreshAllCoachStrips() {
+      Object.keys(QUESTION_SPECS).forEach((qId) => renderCoachStrip(qId));
+    }
+
+    function renderCoachStrip(qId) {
+      const container = document.getElementById(`coach-wrapper-${qId}`);
+      if (!container) return;
+
+      const spec = QUESTION_SPECS[qId];
+      const t = timers[qId];
+      const analysis = getCoachAnalysis(qId);
+      const mins = String(Math.floor(t.remainingSec / 60)).padStart(2, "0");
+      const secs = String(t.remainingSec % 60).padStart(2, "0");
+      const clockText = `${mins}:${secs}`;
+      const isDrawerOpen = Boolean(state.openSchemeDrawers[qId]);
+
+      const maxM = spec.marks;
+      const bandButtons = maxM === 25
+        ? [{ label: "Low (10m)", val: 10 }, { label: "Medium (18m)", val: 18 }, { label: "High (24m)", val: 24 }]
+        : maxM === 20
+          ? [{ label: "Low (8m)", val: 8 }, { label: "Medium (15m)", val: 15 }, { label: "High (19m)", val: 19 }]
+          : [{ label: "Low (5m)", val: 5 }, { label: "Medium (10m)", val: 10 }, { label: "High (14m)", val: 14 }];
+
+      container.innerHTML = `
+        <div class="border border-teal-800 bg-teal-50/70 rounded-lg p-3 text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-teal-700 text-white font-bold uppercase tracking-wider text-[10px]">
+                2026 SEC Coach
+              </span>
+              <span class="font-bold text-teal-950">${analysis.status}</span>
+            </div>
+
+            <!-- Optional Per-Question Timer -->
+            <div class="flex items-center gap-1.5">
+              ${!t.open ? `
+                <button type="button" onclick="toggleTimerOpen('${qId}')" class="px-2.5 py-1 rounded border border-teal-800 bg-white hover:bg-teal-100 font-bold text-teal-950">
+                  ⏱ Timer (${spec.mins}m): Off
+                </button>
+              ` : `
+                <div class="inline-flex items-center gap-1 bg-white border border-teal-800 rounded px-2 py-0.5">
+                  <span class="font-mono font-extrabold ${t.remainingSec <= 60 ? "text-rose-700" : "text-slate-900"}">${clockText}</span>
+                  <button type="button" onclick="toggleTimerRun('${qId}')" class="px-1.5 py-0.5 rounded bg-teal-700 text-white font-bold">
+                    ${t.running ? "Pause" : "Start"}
+                  </button>
+                  <button type="button" onclick="resetQuestionTimer('${qId}')" class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-semibold">
+                    Reset
+                  </button>
+                  <button type="button" onclick="toggleTimerOpen('${qId}')" class="px-1 text-slate-500 hover:text-black font-bold" title="Hide timer">✕</button>
+                </div>
+              `}
+
+              ${qId !== "q1" ? `
+                <button type="button" onclick="toggleSchemeDrawer('${qId}')" class="px-2.5 py-1 rounded border border-teal-800 bg-white hover:bg-teal-100 font-bold text-teal-950">
+                  ${isDrawerOpen ? "Hide Scheme ▲" : "Marking Scheme ▼"}
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Live Checklist Chips -->
+          <div class="flex flex-wrap gap-1.5">
+            ${analysis.checks.map((c) => `
+              <span class="px-2 py-0.5 rounded border text-[11px] font-semibold ${
+                c.ok ? "bg-emerald-100 border-emerald-700 text-emerald-950" : "bg-white border-slate-300 text-slate-700"
+              }">
+                ${c.ok ? "✓" : "○"} ${escapeHtml(c.label)}
+              </span>
+            `).join("")}
+          </div>
+
+          <!-- Actionable Guidance Line -->
+          <div class="text-slate-900 font-semibold leading-snug">
+            <span class="text-teal-800 font-extrabold">Coach:</span> ${escapeHtml(analysis.nudge)}
+          </div>
+
+          <!-- Expandable Official 2026 SEC Marking Scheme & Self-Scoring -->
+          ${qId !== "q1" && isDrawerOpen ? `
+            <div class="mt-2 pt-2.5 border-t border-teal-300 bg-white p-3 rounded border space-y-2.5">
+              <div>
+                <div class="font-extrabold uppercase tracking-wider text-[10px] text-slate-500 mb-1">
+                  2026 SEC Quality Indicators (Ex ${maxM} Marks):
+                </div>
+                <div class="space-y-1">
+                  ${spec.bands.map((b) => `
+                    <div class="p-1.5 rounded bg-slate-50 border border-slate-200">
+                      <strong>${b.label}:</strong> ${b.text}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div>
+                <div class="font-extrabold uppercase tracking-wider text-[10px] text-slate-500 mb-1">
+                  Indicative Material (Not Exhaustive):
+                </div>
+                <ul class="list-disc pl-4 space-y-0.5 text-slate-700">
+                  ${spec.indicative.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="pt-1.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-800">Self-Assess Band:</span>
+                <div class="flex gap-1.5">
+                  ${bandButtons.map((btn) => `
+                    <button
+                      type="button"
+                      onclick="setQuestionSelfScore('${qId}', ${btn.val})"
+                      class="px-2.5 py-1 rounded border font-bold ${
+                        state[qId].selfScore === btn.val
+                          ? "bg-amber-300 border-slate-900 text-slate-950"
+                          : "bg-white border-slate-400 hover:bg-slate-100"
+                      }"
+                    >
+                      ${btn.label}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. EXPORT (.TXT) & RESET BOOKLET
+    // =========================================================================
+    function exportPaperTxt() {
+      const lines = [
+        "====================================================================",
+        "JUNIOR CYCLE FINAL EXAMINATION 2026 — ENGLISH (HIGHER LEVEL)",
+        "Theme: Critical Reflection | Total Marks: 180",
+        `Examination Number: ${state.examNumber.join("") || "[Not Entered]"} | DOB: ${state.dob.join("") || "[Not Entered]"}`,
+        `Scheme Mode: ${state.waiverMode ? "Appendix 1 Modified Scheme (Waiver Active)" : "Standard Scheme"}`,
+        "====================================================================",
+        "",
+        "SECTION A — WRITING TO EVALUATE (35 Marks)",
+        "--------------------------------------------------------------------",
+        "Question 1 (10 Marks):",
+        ...Q1_DATA.map((m) => {
+          const picked = state.q1[m.id];
+          const text = picked !== null ? m.options[picked] : "[Unanswered]";
+          const pts = picked === m.correct ? "2/2" : "0/2";
+          return `  (${m.id}) ${text} [${pts}]`;
+        }),
+        "",
+        `Question 2 (25 Marks) — Title of film: ${state.q2.filmTitle || "[None]"}`,
+        state.q2.body,
+        "",
+        "SECTION B — APPRECIATING CHARACTER, SETTING AND STORY (40 Marks)",
+        "--------------------------------------------------------------------",
+        "Question 3 (15 Marks) — The Wizard of Oz:",
+        state.q3.body,
+        "",
+        `Question 4 (25 Marks) — Title of novel: ${state.q4.novelTitle || "[None]"} | Author: ${state.q4.novelAuthor || "[None]"}`,
+        state.q4.body,
+        "",
+        "SECTION C — RESPONDING TO SHAKESPEAREAN DRAMA (50 Marks)",
+        "--------------------------------------------------------------------",
+        "Question 5 (25 Marks — 5 marks each):",
+        ...Q5_DATA.map((q) => `(${q.id}) ${q.quote.replace(/\n/g, " / ")}\n${state.q5[q.id]}\n`),
+        `Question 6 (25 Marks) — Studied Play: ${state.q6.playTitle || "[None]"}`,
+        state.q6.body,
+        "",
+        "SECTION D — WRITING TO ANALYSE AND IMAGINE (55 Marks)",
+        "--------------------------------------------------------------------",
+        "Question 7 (15 Marks) — Envoi in Chalk:",
+        state.q7.body,
+        "",
+        `Question 8 (20 Marks) — Poem: ${state.q8.poemTitle || "[None]"} (${state.q8.poetName || "[None]"})`,
+        state.q8.body,
+        "",
+        `Question 9 (20 Marks) — Chosen Poster: ${state.q9.chosenPoster || "[None]"}`,
+        state.q9.body
+      ];
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "2026_JC_English_HL_Exam_Booklet.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported 2026_JC_English_HL_Exam_Booklet.txt");
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+
+    function executeReset() {
+      Object.keys(timers).forEach((qId) => resetQuestionTimer(qId));
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      closeResetModal();
+      hydrateBooklet();
+      showToast("Booklet cleared");
+    }
+
+    // =========================================================================
+    // 10. INITIALIZE & HYDRATE ENTIRE SEC BOOKLET
+    // =========================================================================
+    function hydrateBooklet() {
+      renderCoverBoxes();
+      applyCoachModeUI();
+      applyWaiverModeUI();
+
+      renderQ1List();
+
+      document.getElementById("q2-film-title").value = state.q2.filmTitle || "";
+      document.getElementById("q2-body").value = state.q2.body || "";
+      document.getElementById("rough-q2").value = state.q2.rough || "";
+
+      document.getElementById("q3-body").value = state.q3.body || "";
+      document.getElementById("rough-q3").value = state.q3.rough || "";
+
+      document.getElementById("q4-novel-title").value = state.q4.novelTitle || "";
+      document.getElementById("q4-novel-author").value = state.q4.novelAuthor || "";
+      document.getElementById("q4-body").value = state.q4.body || "";
+      document.getElementById("rough-q4").value = state.q4.rough || "";
+
+      renderQ5List();
+
+      document.getElementById("q6-play-title").value = state.q6.playTitle || "";
+      document.getElementById("q6-body").value = state.q6.body || "";
+      document.getElementById("rough-q6").value = state.q6.rough || "";
+
+      document.getElementById("q7-body").value = state.q7.body || "";
+
+      document.getElementById("q8-poem-title").value = state.q8.poemTitle || "";
+      document.getElementById("q8-poet-name").value = state.q8.poetName || "";
+      document.getElementById("q8-body").value = state.q8.body || "";
+      document.getElementById("rough-q8").value = state.q8.rough || "";
+
+      applyPosterChoiceUI();
+      document.getElementById("q9-body").value = state.q9.body || "";
+      document.getElementById("rough-q9").value = state.q9.rough || "";
+
+      refreshAllCoachStrips();
+      updateA4Readouts();
+      updateTopSummary();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeResetModal();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      hydrateBooklet();
+    });
+  </script>
+</body>
+</html>
