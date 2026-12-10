@@ -123,7 +123,7 @@
       );
     }
 
-    /* Index-card sticky note style for coach checklist */
+    /* Index-card sticky note style for Live Coach panel */
     .coach-note {
       background-color: #fcfcfa;
       border: 2px solid #1a1a1a;
@@ -255,7 +255,7 @@
       border-top: 2px dashed #1a1a1a;
     }
 
-    /* Exam Pacing Timer — Sketchbook Aesthetic & Gentle Pacing States */
+    /* Mark-Based Exam Pacing Timer — Sketchbook Aesthetic & Calm States */
     .timer-badge-amber {
       background-color: #fde68a !important;
       border-color: #b45309 !important;
@@ -318,8 +318,8 @@
 
   <!-- TOP SKETCHBOOK NOTEBOOK HEADER -->
   <header class="bg-white/95 backdrop-blur-sm text-[#1a1a1a] sticky top-0 z-30 border-b-2 border-[#1a1a1a] shadow-[0_3px_0_#1a1a1a]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-3">
         <!-- Brand & Title -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-[#1a1a1a] text-lg sm:text-xl shrink-0">
@@ -336,72 +336,62 @@
           </div>
         </div>
 
-        <!-- Gamified XP & Rank Bar -->
-        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 bg-white px-3 sm:px-3.5 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] min-w-0">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div id="rank-icon" class="w-9 h-9 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] text-[#1a1a1a] flex items-center justify-center font-bold shrink-0">
-              <i class="fa-solid fa-seedling"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span id="rank-title" class="font-sketch text-sm sm:text-base font-bold text-[#1a1a1a] leading-none">Drafting Apprentice</span>
-                <span id="xp-badge" class="text-[11px] font-extrabold bg-[#fcfcfa] text-[#1a1a1a] px-2 py-0.5 rounded-md border-2 border-[#1a1a1a] whitespace-nowrap">
-                  0 / 400 XP
-                </span>
-              </div>
-              <div class="w-full max-w-[11rem] min-w-[7.5rem] h-2.5 bg-white border-2 border-[#1a1a1a] rounded-full overflow-hidden mt-1.5">
-                <div id="xp-bar" class="h-full xp-hatch border-r border-[#1a1a1a] transition-all duration-500" style="width: 4%"></div>
-              </div>
-            </div>
-          </div>
+        <!-- Clean Header Navigation: Writing Studio, My Essays & Optional Mark Timer (Off by default) -->
+        <nav aria-label="Studio navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+          <button
+            type="button"
+            id="nav-studio-btn"
+            onclick="switchView('studio')"
+            aria-pressed="true"
+            class="sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fde047] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Writing Studio</span>
+          </button>
 
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-1.5 md:border-l-2 md:border-[#1a1a1a] md:pl-3 min-w-0 max-w-full">
-            <button type="button" id="exam-timer-toggle-btn" onclick="handleTimerHeaderToggle()" aria-expanded="false" aria-controls="exam-timer-panel" title="Optional Exam Pacing Timer (Off by default)" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
-              <span aria-hidden="true">⏱</span>
-              <span id="exam-timer-header-text" class="tabular-nums">Exam Timer</span>
-              <span id="exam-timer-header-pill" class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#fcfcfa] text-neutral-600 border border-[#1a1a1a]/40 leading-none">Off</span>
-            </button>
-            <button onclick="openPreviewModal()" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
-              <i class="fa-solid fa-file-lines"></i>
-              <span>Full Essay</span>
-            </button>
-          </div>
-        </div>
-      </div>
+          <button
+            type="button"
+            id="nav-essays-btn"
+            onclick="switchView('essays')"
+            aria-pressed="false"
+            class="sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <i class="fa-solid fa-folder-open"></i>
+            <span>My Essays</span>
+            <span id="essays-count-badge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#fcfcfa] text-[#1a1a1a] border border-[#1a1a1a] leading-none">0</span>
+          </button>
 
-      <!-- Genre Selector Index Tabs -->
-      <div class="mt-3 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <span class="font-sketch text-sm font-bold text-[#1a1a1a] mr-1"><i class="fa-solid fa-layer-group mr-1"></i>Choose Genre:</span>
-        <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left">
-          <i class="fa-solid fa-book-open shrink-0"></i> <span>Studied Text (Novel/Drama/Film)</span>
-        </button>
-        <button onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
-          <i class="fa-solid fa-bullhorn shrink-0"></i> <span>Persuasive Speech / Article</span>
-        </button>
-        <button onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
-          <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i> <span>Narrative / Descriptive</span>
-        </button>
-        <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
-          <i class="fa-solid fa-newspaper shrink-0"></i> <span>Unseen & Media Response</span>
-        </button>
+          <button
+            type="button"
+            id="exam-timer-toggle-btn"
+            onclick="handleTimerHeaderToggle()"
+            aria-expanded="false"
+            aria-controls="exam-timer-panel"
+            title="Optional Mark-Based Exam Timer (Off by default)"
+            class="sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <span aria-hidden="true">⏱</span>
+            <span id="exam-timer-header-text" class="tabular-nums">Mark Timer</span>
+            <span id="exam-timer-header-pill" class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#fcfcfa] text-neutral-600 border border-[#1a1a1a]/40 leading-none">Off</span>
+          </button>
+        </nav>
       </div>
 
       <!-- COMPACT MINIMIZED PACING CUE STRIP (Only shown if Timer is On, Minimized, and a gentle cue is active) -->
       <div id="exam-timer-mini-cue" class="hidden mt-2.5"></div>
 
-      <!-- OPTIONAL EXAM PACING TIMER DRAWER (Off / Hidden by Default) -->
+      <!-- OPTIONAL MARK-BASED EXAM PACING TIMER DRAWER (Off / Hidden by Default) -->
       <div id="exam-timer-panel" class="hidden mt-3 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 animate-pop max-h-[70vh] overflow-y-auto">
         <div class="bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-xl p-2.5 sm:p-3 shadow-[3px_3px_0_#1a1a1a] space-y-2.5 min-w-0">
 
-          <!-- Row 1: Countdown Readout, Start/Pause/Reset Controls, SEC Tooltip & Minimize/Off -->
+          <!-- Row 1: Countdown Readout, Start/Pause/Reset Controls, SEC Tooltip & Hide/Off -->
           <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
               <!-- Main Timer Badge -->
               <div id="exam-timer-display-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] transition-colors">
                 <span aria-hidden="true" class="text-sm leading-none">⏱</span>
-                <span id="exam-timer-clock" class="font-mono text-base sm:text-lg font-extrabold tabular-nums leading-none">18:00</span>
-                <span id="exam-timer-preset-tag" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-white/85 border border-[#1a1a1a]/30 leading-none whitespace-nowrap">20–25 Marks</span>
+                <span id="exam-timer-clock" class="font-mono text-base sm:text-lg font-extrabold tabular-nums leading-none">28:00</span>
+                <span id="exam-timer-preset-tag" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-white/85 border border-[#1a1a1a]/30 leading-none whitespace-nowrap">30–40 Marks</span>
               </div>
 
               <!-- Start / Pause / Reset Controls -->
@@ -421,8 +411,11 @@
               </div>
             </div>
 
-            <!-- Right Utilities: SEC Rule-of-Thumb Tooltip + Minimize + Turn Off -->
+            <!-- Right Utilities: Sync Status + SEC Rule Tooltip + Hide + Off -->
             <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span id="timer-sync-note" class="text-[11px] font-bold text-neutral-600 px-2 py-0.5 rounded bg-white border border-[#1a1a1a]/25 whitespace-nowrap">
+                Synced to Studied Text (30m)
+              </span>
               <button
                 type="button"
                 id="timer-rule-btn"
@@ -433,25 +426,25 @@
                 class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap"
               >
                 <i class="fa-solid fa-circle-info"></i>
-                <span>SEC Rule (~40s/mark)</span>
+                <span>SEC ~40s/mark</span>
               </button>
               <button type="button" id="timer-minimize-btn" onclick="toggleTimerMinimize()" title="Hide timer controls while keeping the header clock visible" class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
                 <i class="fa-solid fa-chevron-up text-[10px]"></i>
                 <span>Hide</span>
               </button>
-              <button type="button" id="timer-off-btn" onclick="turnOffExamTimer()" title="Turn Exam Timer off" class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-neutral-100 text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
+              <button type="button" id="timer-off-btn" onclick="turnOffExamTimer()" title="Turn Mark Timer off" class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-neutral-100 text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
                 <i class="fa-solid fa-xmark text-[10px]"></i>
                 <span>Off</span>
               </button>
             </div>
           </div>
 
-          <!-- SEC Exam Rule-of-Thumb Inline Tooltip Callout (Guaranteed no horizontal clipping in narrow Teams tabs) -->
+          <!-- SEC Exam Rule-of-Thumb Inline Tooltip Callout -->
           <div id="timer-rule-tooltip" role="note" class="hidden bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-3 py-2 text-xs text-[#1a1a1a] flex items-start justify-between gap-2 animate-pop">
             <div class="flex items-start gap-2 min-w-0">
               <i class="fa-solid fa-graduation-cap mt-0.5 shrink-0"></i>
               <p class="leading-snug break-words">
-                <strong>Junior Cycle SEC Rule of Thumb:</strong> On the 2-hour (120-min) / 180-mark paper, aim for roughly <strong>40 seconds per mark</strong> (<strong>1.5 marks per minute</strong>). These presets mirror real SEC mark weightings with a small buffer to plan &amp; proofread.
+                <strong>Junior Cycle SEC Rule of Thumb:</strong> On the 2-hour (120-min) / 180-mark paper, aim for roughly <strong>40 seconds per mark</strong> (<strong>1.5 marks per minute</strong>). Selecting a prompt auto-syncs its recommended preset, and you can manually override it below at any time.
               </p>
             </div>
             <button type="button" onclick="toggleTimerRuleTooltip(false)" aria-label="Close pacing tip" class="text-xs font-extrabold px-1.5 py-0.5 rounded hover:bg-[#fde047] shrink-0">
@@ -460,25 +453,21 @@
           </div>
 
           <!-- Subtle Visual Pacing Bar (marks ~15% planning window & final 2-minute wrap-up window) -->
-          <div class="space-y-1">
-            <div class="relative w-full h-2 bg-white border-2 border-[#1a1a1a] rounded-full overflow-hidden">
-              <div id="exam-timer-progress" class="h-full bg-[#fde047] transition-all duration-300" style="width: 0%"></div>
-              <!-- ~15% planning marker -->
-              <div id="exam-timer-plan-marker" class="absolute top-0 bottom-0 w-0.5 bg-[#1a1a1a]/35 pointer-events-none" style="left: 15%" title="First ~15%: Plan & highlight command verbs"></div>
-              <!-- Final 2-minute wrap-up marker -->
-              <div id="exam-timer-wrap-marker" class="absolute top-0 bottom-0 w-0.5 bg-[#b45309]/65 pointer-events-none" style="left: 88.9%" title="Final 2 mins: Wrap up conclusion & proofread"></div>
-            </div>
+          <div class="relative w-full h-2 bg-white border-2 border-[#1a1a1a] rounded-full overflow-hidden">
+            <div id="exam-timer-progress" class="h-full bg-[#fde047] transition-all duration-300" style="width: 0%"></div>
+            <div id="exam-timer-plan-marker" class="absolute top-0 bottom-0 w-0.5 bg-[#1a1a1a]/35 pointer-events-none" style="left: 15%" title="First ~15%: Plan & highlight command verbs"></div>
+            <div id="exam-timer-wrap-marker" class="absolute top-0 bottom-0 w-0.5 bg-[#b45309]/65 pointer-events-none" style="left: 92.9%" title="Final 2 mins: Wrap up conclusion & proofread"></div>
           </div>
 
-          <!-- Junior Cycle SEC Mark-Based Presets (2-Hour / 180-Mark Paper Pacing) -->
+          <!-- Junior Cycle SEC Mark-Based Presets (Manual Override Always Available) -->
           <div id="exam-timer-presets" class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2" role="group" aria-label="Junior Cycle SEC mark presets">
             <!-- Rendered by JS -->
           </div>
 
-          <!-- Gentle Pacing Cue Strip (First ~15% planning cue OR 2-min amber wrap-up prompt) -->
+          <!-- Gentle Pacing Cue Strip (First ~15% planning cue OR 2-min amber wrap-up nudge) -->
           <div id="exam-timer-cue" class="hidden" aria-live="polite"></div>
 
-          <!-- Calm Completion Summary (Shown at 00:00 — never locks writing boxes) -->
+          <!-- Calm Non-Blocking Completion Summary (Shown at 00:00 — never locks writing boxes) -->
           <div id="exam-timer-summary" class="hidden timer-summary-card rounded-xl p-3 sm:p-3.5 space-y-2.5 animate-pop" aria-live="polite">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="flex items-start gap-2.5 min-w-0">
@@ -488,10 +477,10 @@
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <h4 class="font-sketch text-base sm:text-lg font-bold text-[#1a1a1a] leading-tight">Time&rsquo;s up &mdash; calm exam wrap-up</h4>
-                    <span class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#ecfdf5] text-[#065f46] border border-[#065f46]">Boxes stay unlocked</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#ecfdf5] text-[#065f46] border border-[#065f46]">Boxes stay open</span>
                   </div>
                   <p class="text-xs text-neutral-700 mt-0.5">
-                    Well done practicing <strong id="timer-summary-preset">20–25 Marks (18m)</strong> pacing! You can keep typing to finish a sentence or proofread freely.
+                    Well done practicing <strong id="timer-summary-preset">30–40 Marks (28m)</strong> pacing! Your text boxes remain open so you can finish a sentence or proofread freely.
                   </p>
                 </div>
               </div>
@@ -520,13 +509,17 @@
               <button type="button" onclick="dismissTimerSummary()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-bold">
                 Keep Writing
               </button>
+              <button type="button" onclick="openSaveEssayModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
+                <i class="fa-solid fa-floppy-disk text-[11px]"></i>
+                <span>Save to My Essays</span>
+              </button>
               <button type="button" onclick="resetExamTimer()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-bold flex items-center gap-1.5">
                 <i class="fa-solid fa-rotate-left text-[10px]"></i>
                 <span>Reset Timer</span>
               </button>
-              <button type="button" onclick="openPreviewModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
-                <i class="fa-solid fa-file-lines"></i>
-                <span>Preview Full Answer</span>
+              <button type="button" onclick="openPreviewModal('booklet')" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
+                <i class="fa-solid fa-file-pen"></i>
+                <span>A4 Preview</span>
               </button>
             </div>
           </div>
@@ -536,152 +529,309 @@
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6 space-y-5 sm:space-y-6 min-w-0">
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6 min-w-0">
 
-    <!-- ACTIVE EXAM QUESTION INDEX CARD -->
-    <section class="sketch-card rounded-xl p-4 sm:p-6 relative overflow-hidden">
-      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
-        <div class="space-y-2.5 flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="genre-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-[#1a1a1a] text-white border-2 border-[#1a1a1a]">
-              <i class="fa-solid fa-book-open"></i> Studied Text Question
+    <!-- ======================================================================= -->
+    <!-- VIEW 1: GUIDED WRITING STUDIO                                           -->
+    <!-- ======================================================================= -->
+    <div id="view-studio" class="space-y-5 sm:space-y-6">
+
+      <!-- 5 JUNIOR CYCLE PROMPT SELECTOR + LIVE STUDIO PROGRESS BAR -->
+      <section class="sketch-card rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a] inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check"></i> Choose Exam Question Type (Auto-Syncs Recommended Mark Timer):
             </span>
-            <span class="text-xs font-semibold text-neutral-600">
-              <i class="fa-solid fa-highlighter text-[#1a1a1a] bg-[#fde047] px-1 py-0.5 rounded border border-[#1a1a1a] mr-1"></i>Highlighted words = exam command verbs to echo in your answer
-            </span>
+            <p class="text-xs text-neutral-600">Pick any of the 5 Junior Cycle English question types below, or enter your own custom exam prompt.</p>
           </div>
 
-          <!-- Display Prompt -->
-          <div id="prompt-display-box" class="pt-1">
-            <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-[#1a1a1a] leading-relaxed font-normal break-words"></p>
-          </div>
-
-          <!-- Custom Prompt Input (Hidden by default) -->
-          <div id="custom-prompt-box" class="hidden pt-1 space-y-2">
-            <label for="custom-prompt-input" class="block font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">Paste or type your own exam question:</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="custom-prompt-input" type="text" placeholder="e.g., Describe a key moment from your studied film where tension is created..." class="sketch-input flex-1 min-w-0 px-3.5 py-2.5 rounded-lg text-sm text-[#1a1a1a]" />
-              <button onclick="applyCustomPrompt()" class="sketch-btn px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold shrink-0">
-                Use Question
-              </button>
+          <!-- Compact XP & Rank Progress Pill -->
+          <div class="flex items-center gap-2.5 bg-[#fcfcfa] px-3 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] shrink-0 max-w-full">
+            <div id="rank-icon" class="w-8 h-8 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="rank-title" class="font-sketch text-sm font-bold text-[#1a1a1a] leading-none">Drafting Apprentice</span>
+                <span id="xp-badge" class="text-[10px] font-extrabold bg-white text-[#1a1a1a] px-1.5 py-0.5 rounded border border-[#1a1a1a] whitespace-nowrap">
+                  0 / 400 XP
+                </span>
+              </div>
+              <div class="w-32 sm:w-36 h-2 bg-white border border-[#1a1a1a] rounded-full overflow-hidden mt-1">
+                <div id="xp-bar" class="h-full xp-hatch border-r border-[#1a1a1a] transition-all duration-500" style="width: 4%"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Prompt Controls -->
-        <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
-          <button onclick="drawRandomQuestion()" class="sketch-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap">
-            <i class="fa-solid fa-dice"></i>
-            <span>Draw New Question</span>
+        <!-- 5 Prompt Category Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Junior Cycle English prompt types">
+          <button type="button" onclick="selectGenre('studied')" id="tab-studied" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left">
+            <i class="fa-solid fa-book-open shrink-0"></i>
+            <span>Studied Text</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-white/85 border border-[#1a1a1a]/30 whitespace-nowrap">30m · 28m</span>
           </button>
-          <button onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="sketch-btn-sm flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
-            <i class="fa-solid fa-pen"></i>
-            <span>Custom Question</span>
+          <button type="button" onclick="selectGenre('persuasive')" id="tab-persuasive" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
+            <i class="fa-solid fa-bullhorn shrink-0"></i>
+            <span>Persuasive Writing</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#fcfcfa] border border-[#1a1a1a]/25 whitespace-nowrap">45m · 38m</span>
+          </button>
+          <button type="button" onclick="selectGenre('narrative')" id="tab-narrative" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
+            <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i>
+            <span>Narrative / Descriptive</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#fcfcfa] border border-[#1a1a1a]/25 whitespace-nowrap">45m · 38m</span>
+          </button>
+          <button type="button" onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
+            <i class="fa-solid fa-newspaper shrink-0"></i>
+            <span>Unseen / Media Response</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#fcfcfa] border border-[#1a1a1a]/25 whitespace-nowrap">15m · 10m</span>
+          </button>
+          <button type="button" onclick="selectGenre('poetry')" id="tab-poetry" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
+            <i class="fa-solid fa-masks-theater shrink-0"></i>
+            <span>Poetry / Studied Scene</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#fcfcfa] border border-[#1a1a1a]/25 whitespace-nowrap">20m · 18m</span>
           </button>
         </div>
-      </div>
 
-      <!-- Prompt Tip Strip -->
-      <div class="mt-4 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-neutral-700">
-        <div id="genre-strategy-tip" class="flex items-start sm:items-center gap-2 min-w-0">
-          <i class="fa-solid fa-lightbulb text-[#1a1a1a] bg-[#fde047] px-1.5 py-1 rounded border border-[#1a1a1a] mt-0.5 sm:mt-0 shrink-0"></i>
-          <span><strong>Examiner Tip:</strong> Name your studied text & author/director in the introduction, and use <strong>PQE</strong> (Point, Quote/Example, Explain) in each body paragraph.</span>
-        </div>
-        <button onclick="resetAllSections()" class="text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded font-bold underline decoration-2 underline-offset-2 self-end sm:self-auto shrink-0 transition">
-          Clear All Boxes
-        </button>
-      </div>
-    </section>
+        <!-- Active Exam Question Display -->
+        <div class="pt-3.5 border-t-2 border-dashed border-[#1a1a1a]/25">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-2.5 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="genre-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-[#1a1a1a] text-white border-2 border-[#1a1a1a]">
+                  <i class="fa-solid fa-book-open"></i> Studied Text
+                </span>
+                <span id="genre-marks-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a]">
+                  <i class="fa-regular fa-clock"></i> 30 Marks • 28m Recommended
+                </span>
+                <span class="text-xs font-semibold text-neutral-600">
+                  <i class="fa-solid fa-highlighter text-[#1a1a1a] bg-[#fde047] px-1 py-0.5 rounded border border-[#1a1a1a] mr-1"></i>Highlighted = command verbs to echo
+                </span>
+              </div>
 
-    <!-- LIVE A4 ANSWER BOOK ESTIMATOR STRIP -->
-    <section class="sketch-card rounded-xl px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <!-- Live Word Count + A4 Page / Lines Readout -->
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-[#fcfcfa] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-base shrink-0">
-          <i class="fa-solid fa-book-open-reader"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-[#1a1a1a]">
-            <span class="font-sketch text-base font-bold leading-none">A4 Answer Book:</span>
-            <strong id="total-words-top" class="font-extrabold">0 words</strong>
-            <span class="text-neutral-400">•</span>
-            <strong id="a4-estimate-top" class="bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] font-extrabold text-xs sm:text-sm">0.0 A4 pages (0 lines)</strong>
+              <!-- Active Editing Indicator (Shown when editing a saved essay from My Essays) -->
+              <div id="active-essay-banner" class="hidden inline-flex flex-wrap items-center gap-2 text-xs bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-2.5 py-1">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Working on saved essay: <strong id="active-essay-title-label"></strong></span>
+                <button type="button" onclick="startFreshEssay()" class="underline font-extrabold hover:bg-[#fde047] px-1 rounded">Start New Draft</button>
+              </div>
+
+              <!-- Display Prompt -->
+              <div id="prompt-display-box" class="pt-0.5">
+                <p id="active-prompt-text" class="font-serif text-base sm:text-lg md:text-xl text-[#1a1a1a] leading-relaxed font-normal break-words"></p>
+              </div>
+
+              <!-- Custom Prompt Input (Hidden by default) -->
+              <div id="custom-prompt-box" class="hidden pt-1 space-y-2">
+                <label for="custom-prompt-input" class="block font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">Paste or type your own Junior Cycle exam question:</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="custom-prompt-input" type="text" placeholder="e.g., Choose a poem you have studied and explain how imagery creates mood..." class="sketch-input flex-1 min-w-0 px-3.5 py-2.5 rounded-lg text-sm text-[#1a1a1a]" />
+                  <button type="button" onclick="applyCustomPrompt()" class="sketch-btn px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold shrink-0">
+                    Use Question
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prompt Controls -->
+            <div class="flex flex-wrap lg:flex-col gap-2 shrink-0">
+              <button type="button" onclick="drawRandomQuestion()" class="sketch-btn flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-dice"></i>
+                <span>Draw New Question</span>
+              </button>
+              <button type="button" onclick="toggleCustomPrompt()" id="custom-prompt-toggle-btn" class="sketch-btn-sm flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-pen"></i>
+                <span>Custom Question</span>
+              </button>
+            </div>
           </div>
-          <p class="text-[11px] text-neutral-600 mt-1">
-            Based on <span id="a4-scale-caption" class="font-bold text-[#1a1a1a]">Medium handwriting (~225 words / 25-line A4 page)</span>
-          </p>
-        </div>
-      </div>
 
-      <!-- Compact Handwriting Size Selector + Quick Booklet Preview -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
-        <div class="flex flex-wrap items-center gap-1.5 bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-lg px-2 py-1">
-          <span class="font-sketch text-xs font-bold uppercase tracking-wider text-[#1a1a1a] px-1">
-            <i class="fa-solid fa-pen-fancy mr-1"></i>Handwriting:
-          </span>
-          <div class="inline-flex items-center gap-1" role="group" aria-label="Handwriting size">
-            <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small handwriting (~260 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition">
-              Small
-            </button>
-            <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium handwriting (~225 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition">
-              Medium
-            </button>
-            <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large handwriting (~185 words per A4 page)" class="hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition">
-              Large
+          <!-- Prompt Tip Strip -->
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-neutral-700">
+            <div id="genre-strategy-tip" class="flex items-start sm:items-center gap-2 min-w-0">
+              <i class="fa-solid fa-lightbulb text-[#1a1a1a] bg-[#fde047] px-1.5 py-1 rounded border border-[#1a1a1a] mt-0.5 sm:mt-0 shrink-0"></i>
+              <span><strong>Examiner Tip:</strong> Name your studied text &amp; author/director in the introduction, and use <strong>PQE</strong> (Point, Quote/Example, Explain) in each body paragraph.</span>
+            </div>
+            <button type="button" onclick="resetAllSections()" class="text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded font-bold underline decoration-2 underline-offset-2 self-end sm:self-auto shrink-0 transition">
+              Clear All Boxes
             </button>
           </div>
         </div>
+      </section>
 
-        <button type="button" onclick="openPreviewModal('booklet')" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-file-pen"></i>
-          <span>A4 Booklet Preview</span>
-        </button>
+      <!-- LIVE A4 ANSWER BOOK ESTIMATOR STRIP -->
+      <section class="sketch-card rounded-xl px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Live Word Count + A4 Page / Lines Readout -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-[#fcfcfa] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-base shrink-0">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-[#1a1a1a]">
+              <span class="font-sketch text-base font-bold leading-none">A4 Answer Book:</span>
+              <strong id="total-words-top" class="font-extrabold">0 words</strong>
+              <span class="text-neutral-400">•</span>
+              <strong id="a4-estimate-top" class="bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] font-extrabold text-xs sm:text-sm">0.0 A4 pages (0 lines)</strong>
+            </div>
+            <p class="text-[11px] text-neutral-600 mt-1">
+              Based on <span id="a4-scale-caption" class="font-bold text-[#1a1a1a]">Medium handwriting (~225 words / 25-line A4 page)</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact Handwriting Size Selector + Quick Save & A4 Booklet Preview -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
+          <div class="flex flex-wrap items-center gap-1.5 bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-lg px-2 py-1">
+            <span class="font-sketch text-xs font-bold uppercase tracking-wider text-[#1a1a1a] px-1">
+              <i class="fa-solid fa-pen-fancy mr-1"></i>Handwriting:
+            </span>
+            <div class="inline-flex items-center gap-1" role="group" aria-label="Handwriting size">
+              <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small handwriting (~260 words per A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition">
+                Small
+              </button>
+              <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium handwriting (~225 words per A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition">
+                Medium
+              </button>
+              <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large handwriting (~185 words per A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition">
+                Large
+              </button>
+            </div>
+          </div>
+
+          <button type="button" onclick="openSaveEssayModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Essay</span>
+          </button>
+
+          <button type="button" onclick="openPreviewModal('booklet')" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-file-pen"></i>
+            <span>A4 Booklet Preview</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GUIDED SECTION CARDS CONTAINER (4 Structured Sections) -->
+      <div id="sections-container" class="space-y-5">
+        <!-- Dynamically rendered section cards (Introduction, Paragraph 1, Paragraph 2, Conclusion) -->
       </div>
-    </section>
 
-    <!-- GUIDED SECTION CARDS CONTAINER -->
-    <div id="sections-container" class="space-y-5">
-      <!-- Dynamically rendered section cards (Introduction, Paragraph 1, Paragraph 2, Conclusion) -->
+      <!-- BOTTOM SUMMARY, BINDER SAVE & EXPORT BAR -->
+      <section class="sketch-card rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div class="min-w-0 space-y-1">
+            <h2 class="font-sketch text-lg sm:text-xl font-bold text-[#1a1a1a] leading-tight">Ready to save or submit to Teams / OneNote?</h2>
+            <p class="text-xs sm:text-sm text-neutral-700 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>Total Word Count: <strong id="total-words-footer" class="text-[#1a1a1a] font-extrabold">0 words</strong></span>
+              <span class="text-neutral-400">•</span>
+              <span>A4 Estimate: <strong id="a4-estimate-footer" class="bg-[#fde047] text-[#1a1a1a] px-1.5 py-0.5 rounded border border-[#1a1a1a] font-extrabold text-xs">0.0 A4 pages (0 lines)</strong></span>
+              <span class="text-neutral-400">•</span>
+              <span>Checkpoints Met: <strong id="total-checks-footer" class="text-[#1a1a1a] font-extrabold">0 / 12</strong></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:justify-end">
+          <!-- Synced compact handwriting selector -->
+          <div class="flex items-center gap-1 bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-lg px-2 py-1">
+            <span class="font-sketch text-xs font-bold text-[#1a1a1a] px-1">Size:</span>
+            <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Small</button>
+            <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Medium</button>
+            <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Large</button>
+          </div>
+
+          <button type="button" onclick="openSaveEssayModal()" class="sketch-btn-sm px-3.5 py-2.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save to My Essays</span>
+          </button>
+
+          <button type="button" onclick="openPreviewModal('plain')" class="sketch-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-eye"></i>
+            <span>Preview, Copy &amp; Export</span>
+          </button>
+        </div>
+      </section>
     </div>
 
-    <!-- BOTTOM SUMMARY & EXPORT BAR -->
-    <section class="sketch-card rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] flex items-center justify-center text-xl shrink-0">
-          <i class="fa-solid fa-award"></i>
-        </div>
-        <div class="min-w-0 space-y-1">
-          <h2 class="font-sketch text-lg sm:text-xl font-bold text-[#1a1a1a] leading-tight">Ready to submit to Teams or OneNote?</h2>
-          <p class="text-xs sm:text-sm text-neutral-700 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Total Word Count: <strong id="total-words-footer" class="text-[#1a1a1a] font-extrabold">0 words</strong></span>
-            <span class="text-neutral-400">•</span>
-            <span>A4 Estimate: <strong id="a4-estimate-footer" class="bg-[#fde047] text-[#1a1a1a] px-1.5 py-0.5 rounded border border-[#1a1a1a] font-extrabold text-xs">0.0 A4 pages (0 lines)</strong></span>
-            <span class="text-neutral-400">•</span>
-            <span>Checkpoints Met: <strong id="total-checks-footer" class="text-[#1a1a1a] font-extrabold">0 / 12</strong></span>
-          </p>
-        </div>
-      </div>
+    <!-- ======================================================================= -->
+    <!-- VIEW 2: MY ESSAYS BINDER (Safe localStorage Collection)                 -->
+    <!-- ======================================================================= -->
+    <div id="view-essays" class="hidden space-y-5 animate-pop">
+      <section class="sketch-card rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-lg text-[#1a1a1a] shrink-0">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-sketch text-2xl font-bold text-[#1a1a1a] leading-tight">My Essays Binder</h2>
+              <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                Saved locally in this browser. Reload any essay back into the studio, copy it for Teams, or download a clean <code class="font-mono font-bold text-[#1a1a1a]">.txt</code> file.
+              </p>
+            </div>
+          </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto lg:justify-end">
-        <!-- Synced compact handwriting selector -->
-        <div class="flex items-center gap-1 bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-lg px-2 py-1">
-          <span class="font-sketch text-xs font-bold text-[#1a1a1a] px-1">Size:</span>
-          <button type="button" data-hw-size="small" onclick="setHandwritingSize('small')" title="Small (~260 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Small</button>
-          <button type="button" data-hw-size="medium" onclick="setHandwritingSize('medium')" title="Medium (~225 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Medium</button>
-          <button type="button" data-hw-size="large" onclick="setHandwritingSize('large')" title="Large (~185 words/A4 page)" class="hw-size-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Large</button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="switchView('studio')" class="sketch-btn-sm px-3.5 py-2 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-pen-nib"></i>
+              <span>Back to Studio</span>
+            </button>
+          </div>
         </div>
 
-        <button onclick="openPreviewModal()" class="sketch-btn flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap">
-          <i class="fa-solid fa-eye"></i>
-          <span>Preview & Copy Full Answer</span>
-        </button>
+        <!-- Storage Fallback Notice (Only shown if browser/Teams blocks localStorage) -->
+        <div id="storage-fallback-notice" class="hidden bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-3.5 py-2.5 text-xs text-[#1a1a1a] flex items-start gap-2">
+          <i class="fa-solid fa-circle-info mt-0.5 shrink-0"></i>
+          <span>Browser storage is restricted in this embedded view. Saved essays will remain available during this session—use <strong>Export .txt</strong> or <strong>Copy</strong> to keep a permanent copy.</span>
+        </div>
+
+        <!-- Binder Filter & Search Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2 border-t-2 border-dashed border-[#1a1a1a]/25">
+          <div class="relative flex-1 min-w-0">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+            <input
+              id="essays-search-input"
+              type="text"
+              oninput="renderMyEssays()"
+              placeholder="Search saved essays by title, question, or content..."
+              class="sketch-input w-full pl-8 pr-3 py-2 rounded-lg text-xs sm:text-sm text-[#1a1a1a]"
+            />
+          </div>
+          <select
+            id="essays-genre-filter"
+            onchange="renderMyEssays()"
+            aria-label="Filter essays by question type"
+            class="sketch-input px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#1a1a1a] bg-white"
+          >
+            <option value="all">All Question Types</option>
+            <option value="studied">Studied Text (30m)</option>
+            <option value="persuasive">Persuasive Writing (45m)</option>
+            <option value="narrative">Narrative / Descriptive (45m)</option>
+            <option value="unseen">Unseen / Media Response (15m)</option>
+            <option value="poetry">Poetry / Studied Scene (20m)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Saved Essays List / Empty State -->
+      <div id="essays-list-container" class="space-y-4">
+        <!-- Rendered by JS -->
       </div>
-    </section>
+    </div>
 
   </main>
 
-  <!-- FULL ESSAY PREVIEW & EXPORT MODAL -->
+  <!-- GLOBAL FLOATING TOAST (Non-blocking feedback for Save / Copy / Export / Load) -->
+  <div id="studio-toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden max-w-[calc(100vw-2rem)] bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a] shadow-[4px_4px_0_#1a1a1a] rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center gap-2 animate-pop">
+    <i class="fa-solid fa-circle-check shrink-0"></i>
+    <span id="studio-toast-text">Saved to My Essays!</span>
+  </div>
+
+  <!-- FULL ESSAY PREVIEW, A4 BOOKLET & EXPORT MODAL -->
   <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
     <div class="sketch-modal rounded-xl max-w-3xl w-full max-h-[92vh] flex flex-col animate-pop overflow-hidden">
       <!-- Modal Header -->
@@ -691,11 +841,11 @@
             <i class="fa-solid fa-scroll text-base"></i>
           </div>
           <div class="min-w-0">
-            <h3 class="font-sketch font-bold text-xl sm:text-2xl leading-tight truncate">Completed Response Preview</h3>
+            <h3 class="font-sketch font-bold text-xl sm:text-2xl leading-tight truncate">Completed Response &amp; A4 Preview</h3>
             <p class="text-xs text-neutral-600">Stitched cleanly from your 4 guided sections</p>
           </div>
         </div>
-        <button onclick="closePreviewModal()" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fde047] flex items-center justify-center text-[#1a1a1a] shrink-0">
+        <button type="button" onclick="closePreviewModal()" aria-label="Close preview" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fde047] flex items-center justify-center text-[#1a1a1a] shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -770,11 +920,19 @@
         <span id="copy-toast" class="text-xs font-extrabold text-[#1a1a1a] bg-[#fde047] border-2 border-[#1a1a1a] px-2.5 py-1 rounded-lg hidden flex items-center gap-1.5">
           <i class="fa-solid fa-circle-check"></i> Copied to clipboard! Ready to paste into Teams.
         </span>
-        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end ml-auto">
-          <button onclick="closePreviewModal()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end ml-auto">
+          <button type="button" onclick="closePreviewModal()" class="sketch-btn-sm px-3.5 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs sm:text-sm">
             Keep Editing
           </button>
-          <button onclick="copyFullEssay()" class="sketch-btn px-4 sm:px-5 py-2 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap">
+          <button type="button" onclick="exportCurrentDraftTxt()" class="sketch-btn-sm px-3.5 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-download"></i>
+            <span>Export .txt</span>
+          </button>
+          <button type="button" onclick="closePreviewModal(); openSaveEssayModal();" class="sketch-btn-sm px-3.5 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Essay</span>
+          </button>
+          <button type="button" onclick="copyFullEssay()" class="sketch-btn px-4 py-2 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap">
             <i class="fa-solid fa-copy"></i>
             <span>Copy Full Answer</span>
           </button>
@@ -783,23 +941,63 @@
     </div>
   </div>
 
-  <!-- CONFIRMATION MODAL (Replaces confirm() cleanly) -->
+  <!-- SAVE ESSAY MODAL (Clean Sketchbook Dialog — Safe for Teams iframes) -->
+  <div id="save-essay-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="sketch-modal rounded-xl max-w-md w-full p-5 sm:p-6 animate-pop space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-lg text-[#1a1a1a]">
+            <i class="fa-solid fa-floppy-disk"></i>
+          </div>
+          <h3 class="font-sketch font-bold text-xl text-[#1a1a1a]">Save to My Essays</h3>
+        </div>
+        <button type="button" onclick="closeSaveEssayModal()" aria-label="Close save dialog" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fde047] flex items-center justify-center text-[#1a1a1a]">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="save-essay-title-input" class="block font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">Essay Title:</label>
+        <input id="save-essay-title-input" type="text" maxlength="100" placeholder="e.g., Of Mice and Men — Difficult Decision" class="sketch-input w-full px-3.5 py-2.5 rounded-lg text-sm text-[#1a1a1a]" />
+        <p id="save-essay-meta-preview" class="text-xs text-neutral-600"></p>
+      </div>
+
+      <div id="save-essay-empty-warning" class="hidden bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-3 py-2 text-xs text-[#1a1a1a]">
+        <i class="fa-solid fa-circle-info mr-1"></i> Your writing boxes are currently empty—write a few words first, or save this as a starter template.
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2 pt-1">
+        <button type="button" onclick="closeSaveEssayModal()" class="sketch-btn-sm px-3.5 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-xs sm:text-sm">
+          Cancel
+        </button>
+        <button type="button" id="save-as-new-btn" onclick="saveCurrentEssay(true)" class="hidden sketch-btn-sm px-3.5 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-extrabold text-xs sm:text-sm">
+          Save as New Copy
+        </button>
+        <button type="button" id="save-primary-btn" onclick="saveCurrentEssay(false)" class="sketch-btn px-4 py-2 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span id="save-primary-btn-label">Save Essay</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (Replaces confirm() cleanly for Clear Boxes & Delete Essay) -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="sketch-modal rounded-xl max-w-md w-full p-6 animate-pop space-y-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-lg text-[#1a1a1a]">
+        <div id="confirm-modal-icon" class="w-10 h-10 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] flex items-center justify-center text-lg text-[#1a1a1a]">
           <i class="fa-solid fa-eraser"></i>
         </div>
-        <h3 class="font-sketch font-bold text-xl text-[#1a1a1a]">Clear all your writing?</h3>
+        <h3 id="confirm-modal-title" class="font-sketch font-bold text-xl text-[#1a1a1a]">Clear all your writing?</h3>
       </div>
-      <p class="text-sm text-neutral-700">
-        This will empty all four writing boxes so you can start a fresh draft. Your current XP will reset for the new answer.
+      <p id="confirm-modal-body" class="text-sm text-neutral-700">
+        This will empty all four writing boxes so you can start a fresh draft. Your saved essays in My Essays are untouched.
       </p>
       <div class="flex justify-end gap-2.5 pt-2">
-        <button onclick="closeConfirmModal()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-sm">
+        <button type="button" onclick="closeConfirmModal()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] font-bold text-sm">
           Cancel
         </button>
-        <button onclick="executeResetAll()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 text-white font-bold text-sm">
+        <button type="button" id="confirm-modal-action-btn" onclick="executeConfirmAction()" class="sketch-btn-sm px-4 py-2 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 text-white font-bold text-sm">
           Yes, Clear Boxes
         </button>
       </div>
@@ -808,13 +1006,18 @@
 
   <script>
     // =========================================================================
-    // 1. JUNIOR CYCLE CURRICULUM DATA (Questions, Tips, Checklists, Starters)
+    // 1. JUNIOR CYCLE CURRICULUM DATA (All 5 Prompts + Recommended Mark Timers)
     // =========================================================================
     const GENRE_DATA = {
       studied: {
-        label: "Studied Text (Novel / Drama / Film)",
+        label: "Studied Text",
+        fullLabel: "Studied Text (Novel / Drama / Film)",
         badgeIcon: "fa-book-open",
-        strategyTip: "Name your studied text & author/director in the introduction, and use PQE (Point, Quote/Example, Explain) in each body paragraph.",
+        marks: 30,
+        marksLabel: "30 Marks",
+        recommendedPresetId: "p28",
+        recommendedMinutes: 28,
+        strategyTip: "Name your studied text & author/director in the introduction, and use PQE (Point, Quote/Example, Explain) in each body paragraph—focus on analysis rather than plot summary.",
         questions: [
           "Choose a character from a novel or play you have studied who faces a difficult decision. Explain the choice they make and discuss how it affects them.",
           "Describe a key moment of tension or conflict in your studied film or drama. Explain how the director or playwright creates this tension.",
@@ -849,7 +1052,7 @@
             checklist: [
               { id: "s_p1_len", label: "Developed paragraph (70+ words)" },
               { id: "s_p1_ev", label: "Includes a quote (\"...\") or specific scene detail" },
-              { id: "s_p1_an", label: "Uses analytical verbs (reveals, highlights, shows...)" }
+              { id: "s_p1_an", label: "Uses analytical depth (reveals, highlights, conveys...) over plot summary" }
             ],
             starters: [
               "Firstly, this is clearly demonstrated in the opening chapters/scenes when...",
@@ -867,7 +1070,7 @@
             checklist: [
               { id: "s_p2_len", label: "Developed paragraph (70+ words)" },
               { id: "s_p2_ev", label: "Includes a second quote or specific example" },
-              { id: "s_p2_an", label: "Explains impact on character, theme, or audience" }
+              { id: "s_p2_an", label: "Explains deeper impact on character, theme, or audience" }
             ],
             starters: [
               "Furthermore, this becomes even more apparent later in the text when...",
@@ -897,9 +1100,14 @@
       },
 
       persuasive: {
-        label: "Persuasive Speech / Article",
+        label: "Persuasive Writing",
+        fullLabel: "Persuasive Writing (Speech / Article / Letter)",
         badgeIcon: "fa-bullhorn",
-        strategyTip: "Hook your audience immediately! Use direct address ('you', 'we'), rhetorical questions (?), and emotive language to win them over.",
+        marks: 45,
+        marksLabel: "45 Marks",
+        recommendedPresetId: "p38",
+        recommendedMinutes: 38,
+        strategyTip: "Hook your audience immediately! Use direct address ('you', 'we'), rhetorical questions (?), counter-arguments, and vivid evidence to win them over.",
         questions: [
           "Write the text of a persuasive speech for your school assembly arguing that smartphones should be banned during the entire school day.",
           "Write an opinion article for a youth magazine persuading teenagers that reading fiction is more valuable than scrolling on social media.",
@@ -911,11 +1119,11 @@
           intro: {
             title: "Introduction — Hook & Position",
             subtitle: "Grab attention, address the audience & state your stance",
-            targetMin: 35,
-            targetMax: 75,
+            targetMin: 40,
+            targetMax: 85,
             placeholder: "Imagine walking into a room where nobody looks up from a screen... Fellow students, today I stand before you to argue...",
             checklist: [
-              { id: "p_intro_len", label: "Engaging opening (30+ words)" },
+              { id: "p_intro_len", label: "Engaging opening (35+ words)" },
               { id: "p_intro_addr", label: "Addresses audience directly (you, we, fellow...)" },
               { id: "p_intro_hook", label: "Includes a hook (question ?, imagine, or bold claim)" }
             ],
@@ -928,13 +1136,13 @@
           para1: {
             title: "Paragraph 1 — Strongest Argument & Evidence",
             subtitle: "Present your primary reason with facts, examples & rhetoric",
-            targetMin: 75,
-            targetMax: 135,
+            targetMin: 85,
+            targetMax: 150,
             placeholder: "First and foremost, we cannot ignore the impact on... Ask yourself: is it really worth...? Research and everyday experience prove...",
             checklist: [
-              { id: "p_p1_len", label: "Substantial argument (70+ words)" },
+              { id: "p_p1_len", label: "Substantial argument (80+ words)" },
               { id: "p_p1_rhet", label: "Uses a rhetorical question (?) or rule of three" },
-              { id: "p_p1_pron", label: "Uses inclusive language ('we', 'us', 'our')" }
+              { id: "p_p1_pron", label: "Uses inclusive language ('we', 'us', 'our') & evidence" }
             ],
             starters: [
               "First and foremost, let us look at the reality facing us today:",
@@ -945,11 +1153,11 @@
           para2: {
             title: "Paragraph 2 — Counter-Argument & Emotional Appeal",
             subtitle: "Dismiss the opposing view & appeal to shared values",
-            targetMin: 75,
-            targetMax: 135,
+            targetMin: 85,
+            targetMax: 150,
             placeholder: "Some people might claim that... However, that argument ignores... We owe it to ourselves to...",
             checklist: [
-              { id: "p_p2_len", label: "Substantial argument (70+ words)" },
+              { id: "p_p2_len", label: "Substantial argument (80+ words)" },
               { id: "p_p2_rebut", label: "Addresses & counters an opposing view (However...)" },
               { id: "p_p2_emo", label: "Uses strong persuasive or emotive phrasing" }
             ],
@@ -962,11 +1170,11 @@
           conc: {
             title: "Conclusion — Call to Action",
             subtitle: "End with urgency and a memorable takeaway",
-            targetMin: 35,
-            targetMax: 65,
+            targetMin: 40,
+            targetMax: 75,
             placeholder: "The choice is in our hands. Let us step up, speak out, and make that change starting today. Thank you.",
             checklist: [
-              { id: "p_conc_len", label: "Punchy closing (30+ words)" },
+              { id: "p_conc_len", label: "Punchy closing (35+ words)" },
               { id: "p_conc_cta", label: "Includes a clear call to action (Let us, Join, Act)" },
               { id: "p_conc_echo", label: "Reinforces your core message from the prompt" }
             ],
@@ -980,9 +1188,14 @@
       },
 
       narrative: {
-        label: "Narrative / Descriptive Story",
+        label: "Narrative / Descriptive",
+        fullLabel: "Narrative / Descriptive Composition",
         badgeIcon: "fa-wand-magic-sparkles",
-        strategyTip: "'Show, don't tell!' Focus on one tight moment in time, use sensory details (sight, sound, touch), and vary your sentence lengths.",
+        marks: 45,
+        marksLabel: "45 Marks",
+        recommendedPresetId: "p38",
+        recommendedMinutes: 38,
+        strategyTip: "'Show, don't tell!' Focus on one tight moment in time, layer sensory details (sight, sound, touch), and vary your sentence lengths for tension.",
         questions: [
           "Write a descriptive story inspired by the moment just before a major event, match, or performance begins.",
           "Describe a busy train station, harbour, or city street at dusk, capturing the sights, sounds, and atmosphere of the place.",
@@ -994,11 +1207,11 @@
           intro: {
             title: "Opening — Setting & Atmosphere",
             subtitle: "Drop the reader straight into the scene with sensory detail",
-            targetMin: 35,
-            targetMax: 75,
+            targetMin: 40,
+            targetMax: 85,
             placeholder: "Rain hammered against the rattled glass like gravel, and the streetlamp outside flickered into a pale amber glow...",
             checklist: [
-              { id: "n_intro_len", label: "Atmospheric opening (30+ words)" },
+              { id: "n_intro_len", label: "Atmospheric opening (35+ words)" },
               { id: "n_intro_sense", label: "Uses sensory imagery (light, sound, cold, shadow...)" },
               { id: "n_intro_hook", label: "Establishes a clear setting or mood immediately" }
             ],
@@ -1011,11 +1224,11 @@
           para1: {
             title: "Paragraph 1 — Rising Action & Detail",
             subtitle: "Introduce movement, character reaction, or a small discovery",
-            targetMin: 75,
-            targetMax: 135,
+            targetMin: 85,
+            targetMax: 150,
             placeholder: "Slowly, I reached toward the brass handle. My fingers trembled slightly as the hinges let out a sharp groan...",
             checklist: [
-              { id: "n_p1_len", label: "Vivid scene development (70+ words)" },
+              { id: "n_p1_len", label: "Vivid scene development (80+ words)" },
               { id: "n_p1_craft", label: "Uses imagery/comparison (like, as, vivid verbs)" },
               { id: "n_p1_pace", label: "Varies sentence length (mix of short & longer)" }
             ],
@@ -1028,12 +1241,12 @@
           para2: {
             title: "Paragraph 2 — The Turning Point / Climax",
             subtitle: "Build tension or emotion at the heart of the moment",
-            targetMin: 75,
-            targetMax: 135,
+            targetMin: 85,
+            targetMax: 150,
             placeholder: "Suddenly, the entire room plunged into darkness. My heart hammered against my ribs as footsteps echoed...",
             checklist: [
-              { id: "n_p2_len", label: "Detailed climax/turning point (70+ words)" },
-              { id: "n_p2_show", label: "Shows emotion through action (heart raced, hands shook)" },
+              { id: "n_p2_len", label: "Detailed climax/turning point (80+ words)" },
+              { id: "n_p2_show", label: "Shows emotion through physical clues (heart raced, hands shook)" },
               { id: "n_p2_echo", label: "Connects clearly to the scenario in the prompt" }
             ],
             starters: [
@@ -1045,11 +1258,11 @@
           conc: {
             title: "Ending — Resolution or Lingering Image",
             subtitle: "Close on a memorable image, realization, or twist",
-            targetMin: 35,
-            targetMax: 65,
+            targetMin: 40,
+            targetMax: 75,
             placeholder: "As the first pale streak of dawn broke over the rooftops, I knew nothing would ever look quite the same again.",
             checklist: [
-              { id: "n_conc_len", label: "Effective closing (30+ words)" },
+              { id: "n_conc_len", label: "Effective closing (35+ words)" },
               { id: "n_conc_img", label: "Ends with a strong final image or reflection" },
               { id: "n_conc_tone", label: "Matches the tone of the story smoothly" }
             ],
@@ -1063,9 +1276,14 @@
       },
 
       unseen: {
-        label: "Unseen & Media Response",
+        label: "Unseen / Media Response",
+        fullLabel: "Unseen / Media Response",
         badgeIcon: "fa-newspaper",
-        strategyTip: "Treat visuals, posters, or unseen extracts like clues: identify the target audience, layout/tone, and back up every point with specific detail.",
+        marks: 15,
+        marksLabel: "15 Marks",
+        recommendedPresetId: "p10",
+        recommendedMinutes: 10,
+        strategyTip: "Treat visuals, posters, or unseen extracts like clues: identify the target audience, layout/tone, and back up every point with a specific example.",
         questions: [
           "Imagine you are reviewing a newly released film, game, or book for a student website. Evaluate what makes it engaging for a teenage audience.",
           "Explain how an effective advertisement or public awareness poster uses colour, imagery, and slogans to persuade young people.",
@@ -1077,11 +1295,11 @@
           intro: {
             title: "Introduction — Context & Overview",
             subtitle: "Identify the text/medium, target audience & main purpose",
-            targetMin: 35,
-            targetMax: 75,
+            targetMin: 25,
+            targetMax: 55,
             placeholder: "When targeting a teenage audience, effective media and reviews rely on a blend of visual appeal, clear tone, and relatable themes...",
             checklist: [
-              { id: "u_intro_len", label: "Clear opening (30+ words)" },
+              { id: "u_intro_len", label: "Focused opening (25+ words)" },
               { id: "u_intro_aud", label: "Identifies target audience or purpose" },
               { id: "u_intro_echo", label: "Addresses the exact focus of the prompt" }
             ],
@@ -1094,11 +1312,11 @@
           para1: {
             title: "Paragraph 1 — Technique & Audience Impact",
             subtitle: "Analyze a specific feature (visuals, tone, or structure)",
-            targetMin: 75,
-            targetMax: 135,
+            targetMin: 55,
+            targetMax: 95,
             placeholder: "Firstly, visual and structural choices play a vital role. For instance, bold typography and contrasting colours draw the viewer's eye...",
             checklist: [
-              { id: "u_p1_len", label: "Detailed analysis (70+ words)" },
+              { id: "u_p1_len", label: "Clear analytical point (50+ words)" },
               { id: "u_p1_ev", label: "Gives a concrete example ('for instance', 'such as')" },
               { id: "u_p1_an", label: "Explains how the technique affects the audience" }
             ],
@@ -1111,11 +1329,11 @@
           para2: {
             title: "Paragraph 2 — Language, Tone & Engagement",
             subtitle: "Discuss a second feature or point of comparison",
-            targetMin: 75,
-            targetMax: 135,
+            targetMin: 55,
+            targetMax: 95,
             placeholder: "In addition, tone and register determine whether an audience stays interested. A conversational yet informative voice...",
             checklist: [
-              { id: "u_p2_len", label: "Detailed analysis (70+ words)" },
+              { id: "u_p2_len", label: "Clear analytical point (50+ words)" },
               { id: "u_p2_term", label: "Uses media/literary terms (tone, audience, imagery, layout)" },
               { id: "u_p2_an", label: "Evaluates why this works well (or falls short)" }
             ],
@@ -1128,11 +1346,11 @@
           conc: {
             title: "Conclusion — Overall Verdict",
             subtitle: "Summarize your evaluation clearly",
-            targetMin: 35,
-            targetMax: 65,
+            targetMin: 25,
+            targetMax: 50,
             placeholder: "Overall, when tone, visuals, and clear purpose work together, the message becomes impossible for the audience to ignore.",
             checklist: [
-              { id: "u_conc_len", label: "Clear summary verdict (30+ words)" },
+              { id: "u_conc_len", label: "Concise verdict (25+ words)" },
               { id: "u_conc_sign", label: "Uses a concluding marker (Overall, In summary...)" },
               { id: "u_conc_echo", label: "Answers the prompt directly" }
             ],
@@ -1143,13 +1361,106 @@
             ]
           }
         }
+      },
+
+      poetry: {
+        label: "Poetry / Studied Scene",
+        fullLabel: "Poetry / Studied Scene Analysis",
+        badgeIcon: "fa-masks-theater",
+        marks: 20,
+        marksLabel: "20 Marks",
+        recommendedPresetId: "p18",
+        recommendedMinutes: 18,
+        strategyTip: "Quote short, vivid phrases (3–6 words) and zoom in on the poet's or playwright's craft—imagery, tone, sound, stage directions, or dialogue—rather than retelling the lines.",
+        questions: [
+          "Choose a poem you have studied that creates a powerful mood or emotion. Explain how the poet uses imagery and language to achieve this effect.",
+          "Select a memorable scene from a play or film you have studied. Discuss how dialogue, lighting, or stage directions make this scene dramatic for an audience.",
+          "Identify a poem you have studied whose title or opening stanza caught your attention. Explain how the poet develops its central message.",
+          "Choose a studied poem that explores nature, memory, or growing up. Discuss two poetic techniques that made the poem stand out to you.",
+          "Describe a key scene from your studied Shakespearean or modern drama where conflict escalates, and explain how the playwright builds tension."
+        ],
+        sections: {
+          intro: {
+            title: "Introduction — Poem / Scene & Focus",
+            subtitle: "Name the poem/scene, poet/playwright & central mood or theme",
+            targetMin: 30,
+            targetMax: 65,
+            placeholder: "In the studied poem/scene '...' by ..., a striking sense of ... is created through vivid imagery and carefully chosen language...",
+            checklist: [
+              { id: "po_intro_len", label: "Focused opening (28+ words)" },
+              { id: "po_intro_ref", label: "Names the poem/scene and poet, playwright, or director" },
+              { id: "po_intro_echo", label: "Echoes key command words from the prompt" }
+            ],
+            starters: [
+              "In the studied poem '[Title]' by [Poet], the mood of ... is established immediately...",
+              "One of the most dramatic scenes in '[Title]' occurs when...",
+              "Through striking imagery and sound/staging, [Poet/Playwright] captures..."
+            ]
+          },
+          para1: {
+            title: "Paragraph 1 — Imagery / Craft Technique 1",
+            subtitle: "Quote a short phrase & unpack the technique and effect",
+            targetMin: 65,
+            targetMax: 115,
+            placeholder: "Firstly, the poet/playwright uses striking imagery in the line \"...\" This metaphor/contrast reveals how...",
+            checklist: [
+              { id: "po_p1_len", label: "Developed analysis (60+ words)" },
+              { id: "po_p1_ev", label: "Embeds a short quote (\"...\") or specific staging detail" },
+              { id: "po_p1_tech", label: "Names a poetic/dramatic craft term (imagery, tone, metaphor, lighting...)" }
+            ],
+            starters: [
+              "Firstly, the poet creates a vivid visual picture in the line \"...\"",
+              "In this key scene, the use of lighting/dialogue/stage directions highlights...",
+              "The metaphor/alliteration in \"...\" suggests that...",
+              "This choice of language makes the reader/audience feel..."
+            ]
+          },
+          para2: {
+            title: "Paragraph 2 — Sound, Tone or Dramatic Shift",
+            subtitle: "Analyze a second technique, stanza, or turning point in the scene",
+            targetMin: 65,
+            targetMax: 115,
+            placeholder: "Furthermore, the tone shifts in the final stanza/moment when \"...\" The rhythm and word choice emphasize...",
+            checklist: [
+              { id: "po_p2_len", label: "Developed analysis (60+ words)" },
+              { id: "po_p2_ev", label: "Includes a second quote or close textual detail" },
+              { id: "po_p2_an", label: "Explains the emotional or thematic effect analytically" }
+            ],
+            starters: [
+              "Furthermore, the tone shifts noticeably when the speaker/character says \"...\"",
+              "The poet's use of rhythm, contrast, or repetition reinforces...",
+              "At this turning point in the scene, the tension intensifies because...",
+              "This effectively conveys the central theme of..."
+            ]
+          },
+          conc: {
+            title: "Conclusion — Personal Response & Verdict",
+            subtitle: "Sum up why the poem or scene stays memorable",
+            targetMin: 30,
+            targetMax: 60,
+            placeholder: "In conclusion, '[Title]' remains deeply memorable because its imagery and tone leave the audience reflecting on...",
+            checklist: [
+              { id: "po_conc_len", label: "Clear closing reflection (28+ words)" },
+              { id: "po_conc_sign", label: "Uses a concluding marker (In conclusion, Overall...)" },
+              { id: "po_conc_echo", label: "Ties back clearly to the exam question" }
+            ],
+            starters: [
+              "In conclusion, '[Title]' leaves a lasting impression through its...",
+              "Overall, the combination of vivid imagery and controlled tone makes...",
+              "Ultimately, this poem/scene powerfully captures..."
+            ]
+          }
+        }
       }
     };
 
     // =========================================================================
-    // 2. APPLICATION STATE & A4 ANSWER BOOK PROFILES
+    // 2. APPLICATION STATE, SAFE LOCALSTORAGE & A4 ANSWER BOOK PROFILES
     // =========================================================================
+    const ESSAYS_STORAGE_KEY = "jc_exam_studio_v1_essays";
+    const HW_STORAGE_KEY = "gws_handwriting_size";
     const A4_LINES_PER_PAGE = 25;
+
     const HANDWRITING_PROFILES = {
       small: {
         key: "small",
@@ -1171,22 +1482,60 @@
       }
     };
 
-    let savedHandwritingSize = "medium";
-    try {
-      const stored = localStorage.getItem("gws_handwriting_size");
-      if (stored && HANDWRITING_PROFILES[stored]) {
-        savedHandwritingSize = stored;
+    let storageAvailable = true;
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        storageAvailable = false;
+        return null;
       }
-    } catch (e) {
-      // Ignore storage access errors in sandboxed iframes (e.g. Teams)
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        storageAvailable = false;
+        return false;
+      }
+    }
+
+    function loadSavedEssays() {
+      const raw = safeStorageGet(ESSAYS_STORAGE_KEY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSavedEssays(essaysList) {
+      const ok = safeStorageSet(ESSAYS_STORAGE_KEY, JSON.stringify(essaysList));
+      const notice = document.getElementById("storage-fallback-notice");
+      if (notice) notice.classList.toggle("hidden", ok && storageAvailable);
+      return ok;
+    }
+
+    let savedHandwritingSize = "medium";
+    const storedHw = safeStorageGet(HW_STORAGE_KEY);
+    if (storedHw && HANDWRITING_PROFILES[storedHw]) {
+      savedHandwritingSize = storedHw;
     }
 
     let state = {
+      view: "studio",          // "studio" | "essays"
       genre: "studied",
       promptIndex: 0,
       customPrompt: null,
       handwritingSize: savedHandwritingSize,
       previewMode: "plain",
+      activeEssayId: null,     // ID of currently loaded/saved essay in My Essays
+      savedEssays: loadSavedEssays(),
       drafts: {
         intro: "",
         para1: "",
@@ -1208,6 +1557,8 @@
     };
 
     const SECTION_KEYS = ["intro", "para1", "para2", "conc"];
+    let pendingConfirmAction = null;
+    let toastTimeoutId = null;
 
     function escapeHtml(str) {
       return String(str)
@@ -1216,6 +1567,18 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("studio-toast");
+      const textEl = document.getElementById("studio-toast-text");
+      if (!toast || !textEl) return;
+      textEl.textContent = message;
+      toast.classList.remove("hidden");
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
     }
 
     function calculateA4Estimate(totalWords, sizeKey = state.handwritingSize) {
@@ -1259,9 +1622,7 @@
         p.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(part => flatParas.push(part));
       });
 
-      if (flatParas.length === 0) {
-        return [];
-      }
+      if (flatParas.length === 0) return [];
 
       const pages = [];
       let currentPage = {
@@ -1326,7 +1687,7 @@
     }
 
     // =========================================================================
-    // 3. HEURISTIC EXAM COACH ENGINE (Real-time Student Feedback)
+    // 3. HEURISTIC LIVE COACH ENGINE (Rewards Analysis & Evidence over Summary)
     // =========================================================================
     function getActivePrompt() {
       if (state.customPrompt && state.customPrompt.trim().length > 0) {
@@ -1368,8 +1729,8 @@
 
       // Pattern detectors
       const hasQuotes = /["“”'‘’].{3,}["“”'‘’]/.test(clean);
-      const hasEvidencePhrase = /\b(for example|for instance|this is shown|this is evident|demonstrated when|occurs when|in the scene|in chapter|such as|proof of this)\b/i.test(clean);
-      const hasAnalyticalVerb = /\b(reveals|highlights|suggests|creates|demonstrates|conveys|symbolises|symbolizes|emphasises|emphasizes|illustrates|portrays|reflects|proves|reinforces|exposes|underlines)\b/i.test(clean);
+      const hasEvidencePhrase = /\b(for example|for instance|this is shown|this is evident|demonstrated when|occurs when|in the scene|in chapter|in stanza|such as|proof of this)\b/i.test(clean);
+      const hasAnalyticalVerb = /\b(reveals|highlights|suggests|creates|demonstrates|conveys|symbolises|symbolizes|emphasises|emphasizes|illustrates|portrays|reflects|proves|reinforces|exposes|underlines|evokes|captures|intensifies|signals)\b/i.test(clean);
       const hasConcludingMarker = /\b(in conclusion|overall|to conclude|ultimately|in summary|all in all|finally)\b/i.test(clean);
       const hasDirectAddress = /\b(you|your|yours|we|us|our|ours|fellow|everyone|together)\b/i.test(clean);
       const hasRhetoricalOrRule3 = clean.includes("?") || /,\s*[^,]+,\s*and\s+/i.test(clean);
@@ -1379,7 +1740,17 @@
       const hasSimileOrImagery = /\b(like a|like the|as if|as though|seemed to)\b/i.test(clean) || hasSensoryWords;
       const hasShowEmotion = /\b(heart|breath|fingers|hands|throat|pulse|shiver|stomach|eyes|gaze|voice|trembl|rac(ed|ing)|pound(ed|ing))\b/i.test(clean);
       const hasMediaTerms = /\b(audience|tone|register|layout|imagery|colour|color|slogan|typography|font|contrast|headline|soundtrack|camera|visual|viewer|reader|medium)\b/i.test(clean);
-      const hasTextMention = /["“”'‘’].{2,}["“”'‘’]/.test(clean) || /\b(novel|play|drama|film|movie|author|director|playwright|poem|poet|protagonist|character)\b/i.test(clean);
+      const hasPoetryCraftTerms = /\b(imagery|metaphor|simile|alliteration|rhythm|rhyme|stanza|tone|mood|contrast|repetition|personification|symbol|symbolism|dialogue|lighting|stage direction|stage directions|soundtrack|camera|close-up|monologue|soliloquy|word choice|diction)\b/i.test(clean);
+      const hasTextMention = /["“”'‘’].{2,}["“”'‘’]/.test(clean) || /\b(novel|play|drama|film|movie|author|director|playwright|poem|poet|scene|protagonist|character)\b/i.test(clean);
+
+      // Plot-summary detector for analytical genres (Studied Text & Poetry / Studied Scene)
+      const plotSummaryMatches = (clean.match(/\b(and then|after that|next he|next she|then he|then she|happens next|goes to|went to|tells him|tells her|in the story|at the end he|at the end she)\b/gi) || []).length;
+      const isPlotSummaryHeavy =
+        (state.genre === "studied" || state.genre === "poetry") &&
+        (sectionKey === "para1" || sectionKey === "para2") &&
+        wordCount >= 35 &&
+        plotSummaryMatches >= 2 &&
+        !hasAnalyticalVerb;
 
       // Sentence length variety / run-on check
       const longSentences = sentences.filter(s => s.split(/\s+/).length > 38);
@@ -1404,19 +1775,21 @@
 
           if (!checks[1]) nextStep = "Name your studied novel, play, or film (in quotes) and its author or director.";
           else if (!checks[2]) nextStep = `Echo a key word from the question (such as "${promptKeywords[0] || 'character'}") so the examiner sees you are answering directly.`;
-          else if (!checks[0]) nextStep = "Expand slightly (aim for 40–70 words) to outline the two main points you will discuss.";
+          else if (!checks[0]) nextStep = `Expand slightly (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words) to outline the two main points you will discuss.`;
         } else if (sectionKey === "para1" || sectionKey === "para2") {
           checks[0] = wordCount >= 70;
           checks[1] = hasQuotes || hasEvidencePhrase;
-          checks[2] = hasAnalyticalVerb;
+          checks[2] = hasAnalyticalVerb && !isPlotSummaryHeavy;
 
-          if (checks[1]) stars.push(hasQuotes ? "Great job embedding a direct quote to back up your point!" : "Nice use of specific textual evidence.");
-          if (checks[2]) stars.push("Strong analytical vocabulary—you are explaining *why* it matters, not just retelling the plot.");
+          if (checks[1] && checks[2]) stars.push("Excellent analytical depth—pairing evidence with an analytical verb earns higher SEC marks than plot summary!");
+          else if (checks[1]) stars.push(hasQuotes ? "Great job embedding a direct quote to back up your point!" : "Nice use of specific textual evidence.");
+          if (checks[2] && !checks[1]) stars.push("Strong analytical vocabulary—you are explaining *why* it matters, not just retelling the plot.");
           if (checks[0]) stars.push("Well-developed paragraph length for a full PQE point.");
 
-          if (!checks[1]) nextStep = "Add a short quote in quotation marks (\"...\") or introduce a specific moment with 'For example...' or 'This is shown when...'.";
-          else if (!checks[2]) nextStep = "Add an explanation sentence using an analytical verb like 'reveals', 'highlights', 'suggests', or 'creates'.";
-          else if (!checks[0]) nextStep = "Develop your explanation a little further (aim for 80–130 words) linking back to the question.";
+          if (isPlotSummaryHeavy) nextStep = "Shift from plot summary to analysis: replace 'and then' retelling with an analytical verb ('reveals', 'highlights', 'conveys') explaining *why* the writer made this choice.";
+          else if (!checks[1]) nextStep = "Add a short quote in quotation marks (\"...\") or introduce a specific moment with 'For example...' or 'This is shown when...'.";
+          else if (!checks[2]) nextStep = "Deepen your analysis beyond plot summary—use an analytical verb like 'reveals', 'highlights', 'suggests', or 'conveys'.";
+          else if (!checks[0]) nextStep = `Develop your explanation slightly further (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words) linking back to the question.`;
         } else if (sectionKey === "conc") {
           checks[0] = wordCount >= 30;
           checks[1] = hasConcludingMarker;
@@ -1428,35 +1801,35 @@
 
           if (!checks[1]) nextStep = "Begin with a clear concluding phrase such as 'In conclusion,' or 'Overall,'.";
           else if (!checks[2]) nextStep = `Restate your final answer using key words from the prompt (${promptKeywords.slice(0, 2).join(", ")}).`;
-          else if (!checks[0]) nextStep = "Add one final sentence on what the audience learns from this text (aim for 40–60 words).";
+          else if (!checks[0]) nextStep = `Add one final sentence on what the audience learns from this text (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         }
       } else if (state.genre === "persuasive") {
         if (sectionKey === "intro") {
-          checks[0] = wordCount >= 30;
+          checks[0] = wordCount >= 35;
           checks[1] = hasDirectAddress;
           checks[2] = clean.includes("?") || /\b(imagine|picture this|stop and think|truth is|fact is|today)\b/i.test(clean);
 
           if (checks[1]) stars.push("Great direct address ('you'/'we') to connect with your audience immediately.");
           if (checks[2]) stars.push("Strong opening hook to grab attention.");
-          if (checks[0]) stars.push("Effective opening length.");
+          if (checks[0]) stars.push("Effective opening length for a 45-mark composition.");
 
           if (!checks[1]) nextStep = "Speak directly to your listeners/readers using 'you', 'we', or 'fellow students'.";
           else if (!checks[2]) nextStep = "Add an engaging hook—try opening with 'Imagine...' or a thought-provoking question (?).";
-          else if (!checks[0]) nextStep = "Add one more sentence clearly stating your main argument (aim for 40–70 words).";
+          else if (!checks[0]) nextStep = `Add one more sentence clearly stating your stance (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para1") {
-          checks[0] = wordCount >= 70;
+          checks[0] = wordCount >= 80;
           checks[1] = hasRhetoricalOrRule3;
-          checks[2] = /\b(we|us|our)\b/i.test(clean);
+          checks[2] = /\b(we|us|our)\b/i.test(clean) && (hasEvidencePhrase || hasAnalyticalVerb || wordCount >= 60);
 
           if (checks[1]) stars.push("Effective rhetorical device (rhetorical question or rule of three) detected!");
           if (checks[2]) stars.push("Inclusive pronouns ('we'/'us'/'our') build unity with your audience.");
           if (checks[0]) stars.push("Substantial, well-paced persuasive paragraph.");
 
           if (!checks[1]) nextStep = "Include a rhetorical question (?) or a 'rule of three' list to make your point punchier.";
-          else if (!checks[2]) nextStep = "Use inclusive pronouns like 'we', 'us', and 'our' so the audience feels part of the solution.";
-          else if (!checks[0]) nextStep = "Back up your point with a concrete everyday example (aim for 80–130 words).";
+          else if (!checks[2]) nextStep = "Use inclusive pronouns ('we', 'us', 'our') paired with a concrete example to persuade your audience.";
+          else if (!checks[0]) nextStep = `Back up your point with a real-world example (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para2") {
-          checks[0] = wordCount >= 70;
+          checks[0] = wordCount >= 80;
           checks[1] = hasRebuttal;
           checks[2] = hasDirectAddress || hasRhetoricalOrRule3;
 
@@ -1466,9 +1839,9 @@
 
           if (!checks[1]) nextStep = "Acknowledge and dismiss the opposing side using 'Some might argue that... However,...'.";
           else if (!checks[2]) nextStep = "Add a rhetorical question (?) or direct 'you/we' appeal to heighten the emotion.";
-          else if (!checks[0]) nextStep = "Expand on why your view outweighs the counter-argument (aim for 80–130 words).";
+          else if (!checks[0]) nextStep = `Expand on why your view outweighs the counter-argument (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "conc") {
-          checks[0] = wordCount >= 30;
+          checks[0] = wordCount >= 35;
           checks[1] = hasCallToAction;
           checks[2] = echoedKeywords.length >= 1 || hasDirectAddress;
 
@@ -1478,11 +1851,11 @@
 
           if (!checks[1]) nextStep = "End with a clear call to action—tell your audience what to do next (e.g., 'Let us...', 'Start today...').";
           else if (!checks[2]) nextStep = "Echo the core topic of the prompt one final time before signing off.";
-          else if (!checks[0]) nextStep = "Add one memorable closing line (aim for 35–65 words).";
+          else if (!checks[0]) nextStep = `Add one memorable closing line (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         }
       } else if (state.genre === "narrative") {
         if (sectionKey === "intro") {
-          checks[0] = wordCount >= 30;
+          checks[0] = wordCount >= 35;
           checks[1] = hasSensoryWords;
           checks[2] = sentenceCount >= 2;
 
@@ -1492,9 +1865,9 @@
 
           if (!checks[1]) nextStep = "Add sensory details (light, shadow, sound, temperature) so the reader can picture the setting.";
           else if (!checks[2]) nextStep = "Break your opening into 2–3 well-crafted sentences to build atmosphere.";
-          else if (!checks[0]) nextStep = "Develop the setting slightly more before the action begins (aim for 40–70 words).";
+          else if (!checks[0]) nextStep = `Develop the setting slightly more before the action begins (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para1") {
-          checks[0] = wordCount >= 70;
+          checks[0] = wordCount >= 80;
           checks[1] = hasSimileOrImagery;
           checks[2] = hasVariedLengths;
 
@@ -1504,9 +1877,9 @@
 
           if (!checks[1]) nextStep = "Try adding a simile ('like a...', 'as if...') or vivid sensory adjectives.";
           else if (!checks[2]) nextStep = "Vary your rhythm: follow a detailed descriptive sentence with a short, punchy one.";
-          else if (!checks[0]) nextStep = "Slow down the moment and describe small actions or dialogue (aim for 80–130 words).";
+          else if (!checks[0]) nextStep = `Slow down the moment and describe small actions or dialogue (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para2") {
-          checks[0] = wordCount >= 70;
+          checks[0] = wordCount >= 80;
           checks[1] = hasShowEmotion || hasSensoryWords;
           checks[2] = echoedKeywords.length >= 1 || sentenceCount >= 4;
 
@@ -1516,9 +1889,9 @@
 
           if (!checks[1]) nextStep = "Show how the character feels through physical clues (e.g., racing heart, trembling hands, held breath).";
           else if (!checks[2]) nextStep = "Ensure this turning point clearly connects to the scenario in the prompt.";
-          else if (!checks[0]) nextStep = "Build up the tension a little further before resolving the moment (aim for 80–130 words).";
+          else if (!checks[0]) nextStep = `Build up the tension a little further before resolving the moment (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "conc") {
-          checks[0] = wordCount >= 30;
+          checks[0] = wordCount >= 35;
           checks[1] = hasSensoryWords || /\b(realized|realised|knew|remember|remained|quiet|silence|dawn|night|never)\b/i.test(clean);
           checks[2] = sentenceCount >= 2;
 
@@ -1528,35 +1901,35 @@
 
           if (!checks[1]) nextStep = "Close on a lingering visual image or a quiet realization from your narrator.";
           else if (!checks[2]) nextStep = "Use at least two sentences so the ending lands smoothly rather than stopping abruptly.";
-          else if (!checks[0]) nextStep = "Add one more reflective line to give the story a satisfying finish (aim for 35–65 words).";
+          else if (!checks[0]) nextStep = `Add one more reflective line to give the story a satisfying finish (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         }
       } else if (state.genre === "unseen") {
         if (sectionKey === "intro") {
-          checks[0] = wordCount >= 30;
+          checks[0] = wordCount >= 25;
           checks[1] = hasMediaTerms || /\b(teenag|young|reader|viewer|student|listener)\b/i.test(clean);
-          checks[2] = echoedKeywords.length >= 1 && wordCount >= 15;
+          checks[2] = echoedKeywords.length >= 1 && wordCount >= 12;
 
           if (checks[1]) stars.push("Good awareness of target audience and media format.");
           if (checks[2]) stars.push("Directly addresses the focus of the exam prompt.");
-          if (checks[0]) stars.push("Clear, focused introduction.");
+          if (checks[0]) stars.push("Crisp, focused introduction for a 15-mark response.");
 
           if (!checks[1]) nextStep = "Mention who the target audience is (e.g., teenagers, students) and the purpose of the text/media.";
           else if (!checks[2]) nextStep = `Include key terms from the prompt (${promptKeywords.slice(0, 2).join(", ")}) in your opening.`;
-          else if (!checks[0]) nextStep = "Expand slightly to introduce the two main techniques you will examine (aim for 40–70 words).";
+          else if (!checks[0]) nextStep = `Expand slightly to introduce the two main techniques you will examine (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para1" || sectionKey === "para2") {
-          checks[0] = wordCount >= 70;
+          checks[0] = wordCount >= 50;
           checks[1] = hasEvidencePhrase || hasQuotes;
           checks[2] = hasMediaTerms && hasAnalyticalVerb;
 
           if (checks[1]) stars.push("Concrete examples make your media analysis much more persuasive.");
           if (checks[2]) stars.push("Excellent use of media terminology paired with analytical explanation.");
-          if (checks[0]) stars.push("Well-developed analytical paragraph.");
+          if (checks[0]) stars.push("Well-paced analytical paragraph for a 15-mark answer.");
 
           if (!checks[1]) nextStep = "Give a specific example using 'For example,' or 'Such as...' to illustrate your point.";
-          else if (!checks[2]) nextStep = "Use media terms (tone, layout, colour, slogan, imagery) + an analytical verb (highlights, attracts, suggests).";
-          else if (!checks[0]) nextStep = "Explain in more detail *why* this appeals to the target audience (aim for 80–130 words).";
+          else if (!checks[2]) nextStep = "Pair media terms (tone, layout, colour, slogan, imagery) with an analytical verb (highlights, attracts, suggests).";
+          else if (!checks[0]) nextStep = `Explain in a bit more detail *why* this appeals to the target audience (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "conc") {
-          checks[0] = wordCount >= 30;
+          checks[0] = wordCount >= 25;
           checks[1] = hasConcludingMarker;
           checks[2] = echoedKeywords.length >= 1 || hasMediaTerms;
 
@@ -1566,13 +1939,58 @@
 
           if (!checks[1]) nextStep = "Start with 'Overall,' or 'In summary,' to signal your final evaluation.";
           else if (!checks[2]) nextStep = "Restate your overall verdict using key words from the prompt.";
-          else if (!checks[0]) nextStep = "Add one final sentence summarizing why these choices succeed (aim for 35–65 words).";
+          else if (!checks[0]) nextStep = `Add one final sentence summarizing why these choices succeed (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
+        }
+      } else if (state.genre === "poetry") {
+        if (sectionKey === "intro") {
+          checks[0] = wordCount >= 28;
+          checks[1] = hasTextMention;
+          checks[2] = echoedKeywords.length >= 1 && wordCount >= 14;
+
+          if (checks[1]) stars.push("Clearly introduces your chosen poem or studied scene.");
+          if (checks[2]) stars.push(`Focused directly on the question (echoed: "${echoedKeywords.slice(0, 2).join('", "')}").`);
+          if (checks[0]) stars.push("Well-proportioned opening for a 20-mark response.");
+
+          if (!checks[1]) nextStep = "Name the poem or studied scene (in quotes) along with the poet, playwright, or director.";
+          else if (!checks[2]) nextStep = `Echo key words from the question (${promptKeywords.slice(0, 2).join(", ") || "mood, imagery"}) in your introduction.`;
+          else if (!checks[0]) nextStep = `Add one sentence previewing the key techniques you will analyze (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
+        } else if (sectionKey === "para1" || sectionKey === "para2") {
+          checks[0] = wordCount >= 60;
+          checks[1] = hasQuotes || hasEvidencePhrase;
+          checks[2] = (hasPoetryCraftTerms || hasAnalyticalVerb) && !isPlotSummaryHeavy;
+
+          if (checks[1] && hasPoetryCraftTerms && hasAnalyticalVerb) {
+            stars.push("Top-tier craft analysis! Pairing a quote with specific poetic/dramatic terminology and analytical verbs stands out to examiners.");
+          } else {
+            if (checks[1]) stars.push(hasQuotes ? "Great embedded quote to anchor your close reading!" : "Good reference to a specific moment or detail.");
+            if (checks[2]) stars.push("Strong focus on craft & effect rather than simply paraphrasing the poem or scene.");
+          }
+          if (checks[0]) stars.push("Well-developed paragraph length for a 20-mark answer.");
+
+          if (isPlotSummaryHeavy) nextStep = "Avoid retelling the scene line-by-line—zoom in on one quote or staging detail and explain *how* it creates mood using an analytical verb ('evokes', 'highlights', 'reveals').";
+          else if (!checks[1]) nextStep = "Quote a short 3–6 word phrase in quotation marks (\"...\") or pinpoint a specific lighting/dialogue detail.";
+          else if (!checks[2]) nextStep = "Name a craft technique (imagery, metaphor, tone, rhythm, lighting, stage directions) and explain its effect using 'reveals', 'evokes', or 'highlights'.";
+          else if (!checks[0]) nextStep = `Unpack the effect on the reader or audience a little further (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
+        } else if (sectionKey === "conc") {
+          checks[0] = wordCount >= 28;
+          checks[1] = hasConcludingMarker;
+          checks[2] = echoedKeywords.length >= 1 || hasPoetryCraftTerms;
+
+          if (checks[1]) stars.push("Clear concluding marker to bring your analysis together.");
+          if (checks[2]) stars.push("Strong closing link back to the craft and question.");
+          if (checks[0]) stars.push("Balanced personal verdict.");
+
+          if (!checks[1]) nextStep = "Begin your closing with 'In conclusion,' or 'Overall,'.";
+          else if (!checks[2]) nextStep = "Sum up how the imagery, tone, or staging makes the poem/scene memorable.";
+          else if (!checks[0]) nextStep = `Add one final reflective sentence (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         }
       }
 
       // Bonus check: warn about run-on sentences if everything else is met
       if (longSentences.length > 0 && !nextStep) {
         nextStep = `Watch out for a very long sentence (${longSentences[0].split(/\s+/).length} words)—splitting it in two will sharpen your punctuation mark!`;
+      } else if (wordCount > genreCfg.targetMax + 40 && !nextStep) {
+        nextStep = `Nice depth—you are slightly above the ${genreCfg.targetMin}–${genreCfg.targetMax}w guide, so keep an eye on your overall exam pacing.`;
       } else if (!nextStep) {
         nextStep = "All checkpoints hit! Read it aloud once to check flow and punctuation, then move on.";
       }
@@ -1591,28 +2009,98 @@
         metCount,
         stars: stars.slice(0, 2),
         nextStep,
-        hasRunOn: longSentences.length > 0
+        hasRunOn: longSentences.length > 0,
+        isPlotSummaryHeavy
       };
     }
 
     // =========================================================================
-    // 4. UI RENDERING & INTERACTIONS
+    // 4. UI RENDERING, VIEW SWITCHING & LIVE UPDATES
     // =========================================================================
+    function switchView(viewName) {
+      state.view = viewName === "essays" ? "essays" : "studio";
+      const studioEl = document.getElementById("view-studio");
+      const essaysEl = document.getElementById("view-essays");
+      const studioBtn = document.getElementById("nav-studio-btn");
+      const essaysBtn = document.getElementById("nav-essays-btn");
+
+      const isEssays = state.view === "essays";
+      if (studioEl) studioEl.classList.toggle("hidden", isEssays);
+      if (essaysEl) essaysEl.classList.toggle("hidden", !isEssays);
+
+      if (studioBtn) {
+        studioBtn.setAttribute("aria-pressed", !isEssays ? "true" : "false");
+        studioBtn.className = !isEssays
+          ? "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fde047] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap"
+          : "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap";
+      }
+
+      if (essaysBtn) {
+        essaysBtn.setAttribute("aria-pressed", isEssays ? "true" : "false");
+        essaysBtn.className = isEssays
+          ? "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fde047] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap"
+          : "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap";
+      }
+
+      if (isEssays) {
+        renderMyEssays();
+      }
+    }
+
     function highlightPromptVerbs(text) {
+      const safe = escapeHtml(text);
       const commandVerbs = /\b(Choose|Describe|Explain|Discuss|Identify|Select|Create|Compose|Evaluate|Compare|Imagine|Write|persuading|arguing)\b/gi;
-      return text.replace(commandVerbs, match =>
+      return safe.replace(commandVerbs, match =>
         `<span class="bg-[#fde047] text-[#1a1a1a] font-bold px-1.5 py-0.5 rounded border-b-2 border-[#1a1a1a]">${match}</span>`
       );
     }
 
+    function renderActiveEssayBanner() {
+      const banner = document.getElementById("active-essay-banner");
+      const label = document.getElementById("active-essay-title-label");
+      if (!banner || !label) return;
+      const found = state.activeEssayId
+        ? state.savedEssays.find(e => e.id === state.activeEssayId)
+        : null;
+      if (found) {
+        label.textContent = found.title;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
     function renderPromptArea() {
       const genreObj = GENRE_DATA[state.genre];
-      document.getElementById("genre-badge").innerHTML = `<i class="fa-solid ${genreObj.badgeIcon}"></i> ${genreObj.label}`;
+      document.getElementById("genre-badge").innerHTML = `<i class="fa-solid ${genreObj.badgeIcon}"></i> ${genreObj.fullLabel}`;
+      const marksBadge = document.getElementById("genre-marks-badge");
+      if (marksBadge) {
+        marksBadge.innerHTML = `<i class="fa-regular fa-clock"></i> ${genreObj.marksLabel} • ${genreObj.recommendedMinutes}m Recommended`;
+      }
       document.getElementById("genre-strategy-tip").innerHTML = `
         <i class="fa-solid fa-lightbulb text-[#1a1a1a] bg-[#fde047] px-1.5 py-1 rounded border border-[#1a1a1a] mt-0.5 sm:mt-0 shrink-0"></i>
         <span><strong>Examiner Tip:</strong> ${genreObj.strategyTip}</span>
       `;
       document.getElementById("active-prompt-text").innerHTML = highlightPromptVerbs(getActivePrompt());
+      renderActiveEssayBanner();
+    }
+
+    function renderGenreTabs() {
+      document.querySelectorAll(".genre-pill").forEach(btn => {
+        btn.className = "genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left";
+        const pill = btn.querySelector("span:last-child");
+        if (pill) {
+          pill.className = "text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#fcfcfa] border border-[#1a1a1a]/25 whitespace-nowrap";
+        }
+      });
+      const activeBtn = document.getElementById(`tab-${state.genre}`);
+      if (activeBtn) {
+        activeBtn.className = "genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left";
+        const pill = activeBtn.querySelector("span:last-child");
+        if (pill) {
+          pill.className = "text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-white/85 border border-[#1a1a1a]/30 whitespace-nowrap";
+        }
+      }
     }
 
     function renderSections() {
@@ -1625,7 +2113,6 @@
         const isCollapsed = state.collapsed[key];
         const startersVisible = state.startersOpen[key];
 
-        // Progress bar percentage toward targetMax
         const pct = Math.min(100, Math.round((analysis.wordCount / sec.targetMax) * 100));
         const inSweetSpot = analysis.wordCount >= sec.targetMin && analysis.wordCount <= sec.targetMax + 25;
         const barColor = analysis.wordCount === 0
@@ -1660,12 +2147,12 @@
                 <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border-2 border-[#1a1a1a] text-[#1a1a1a] whitespace-nowrap">
                   <span id="wc-${key}" class="font-extrabold ${inSweetSpot ? 'bg-[#fde047] px-1 rounded' : 'text-[#1a1a1a]'}">${analysis.wordCount}</span> / ${sec.targetMin}–${sec.targetMax}w
                 </span>
-                <button id="starters-btn-${key}" onclick="toggleStarters('${key}')" class="sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap ${startersVisible ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white hover:bg-[#fef9c3] text-[#1a1a1a]'}">
+                <button type="button" id="starters-btn-${key}" onclick="toggleStarters('${key}')" class="sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap ${startersVisible ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white hover:bg-[#fef9c3] text-[#1a1a1a]'}">
                   <i class="fa-solid fa-sparkles"></i>
                   <span class="hidden sm:inline">Sentence Starters</span>
                   <span class="sm:hidden">Starters</span>
                 </button>
-                <button onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] flex items-center justify-center shrink-0">
+                <button type="button" onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] flex items-center justify-center shrink-0">
                   <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
                 </button>
               </div>
@@ -1680,12 +2167,12 @@
                   <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">
                     <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Click a starter to insert it into your box:
                   </span>
-                  <button onclick="toggleStarters('${key}')" class="text-xs font-bold text-[#1a1a1a] underline decoration-2 shrink-0">Hide</button>
+                  <button type="button" onclick="toggleStarters('${key}')" class="text-xs font-bold text-[#1a1a1a] underline decoration-2 shrink-0">Hide</button>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   ${sec.starters.map(st => `
                     <button type="button" onclick="insertStarter('${key}', \`${st.replace(/`/g, "\\`")}\`)" class="sketch-btn-sm text-left text-xs bg-white hover:bg-[#fde047] text-[#1a1a1a] font-medium px-3 py-2 rounded-lg max-w-full whitespace-normal break-words">
-                      + "${st}"
+                      + "${escapeHtml(st)}"
                     </button>
                   `).join("")}
                 </div>
@@ -1699,9 +2186,9 @@
                     id="textarea-${key}"
                     rows="5"
                     oninput="handleTyping('${key}', this.value)"
-                    placeholder="${sec.placeholder}"
+                    placeholder="${escapeHtml(sec.placeholder)}"
                     class="sketch-input w-full flex-1 rounded-xl p-3.5 font-serif text-sm sm:text-base text-[#1a1a1a] placeholder:text-neutral-400 leading-relaxed transition resize-y"
-                  >${state.drafts[key]}</textarea>
+                  >${escapeHtml(state.drafts[key])}</textarea>
 
                   <!-- Word Target Progress Bar -->
                   <div class="mt-2.5 flex items-center gap-3">
@@ -1716,45 +2203,7 @@
 
                 <!-- Live Coach & Checklist Panel -->
                 <div id="coach-${key}" class="lg:col-span-5 min-w-0 coach-note rounded-xl p-3.5 flex flex-col justify-between space-y-3">
-                  <!-- Checklist -->
-                  <div>
-                    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-dashed border-[#1a1a1a]/20">
-                      <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">
-                        What to Include
-                      </span>
-                      <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-extrabold text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] flex items-center gap-1 shrink-0 transition">
-                        <i class="fa-solid fa-rotate"></i> Check Now
-                      </button>
-                    </div>
-                    <ul class="space-y-1.5">
-                      ${sec.checklist.map((item, cIdx) => {
-                        const passed = analysis.checks[cIdx];
-                        return `
-                          <li class="flex items-start gap-2 text-xs ${passed ? 'text-[#1a1a1a] font-bold' : 'text-neutral-600'}">
-                            <span class="mt-0.5 shrink-0 inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#1a1a1a] ${passed ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-transparent'}">
-                              <i class="fa-solid fa-check text-[9px]"></i>
-                            </span>
-                            <span>${item.label}</span>
-                          </li>
-                        `;
-                      }).join("")}
-                    </ul>
-                  </div>
-
-                  <!-- Immediate Feedback ("2 Stars & a Next Step") -->
-                  <div class="pt-2.5 border-t-2 border-dashed border-[#1a1a1a]/20 space-y-1.5">
-                    ${analysis.stars.map(star => `
-                      <div class="flex items-start gap-2 text-xs text-[#1a1a1a] bg-[#fefce8] px-2.5 py-1.5 rounded-lg border-2 border-[#1a1a1a]">
-                        <i class="fa-solid fa-star text-[#1a1a1a] mt-0.5 shrink-0"></i>
-                        <span>${star}</span>
-                      </div>
-                    `).join("")}
-
-                    <div class="flex items-start gap-2 text-xs text-[#1a1a1a] ${analysis.metCount === 3 && !analysis.hasRunOn ? 'bg-[#fde047]' : 'bg-white'} px-2.5 py-2 rounded-lg border-2 border-[#1a1a1a]">
-                      <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy' : 'fa-compass'} text-[#1a1a1a] mt-0.5 shrink-0"></i>
-                      <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
-                    </div>
-                  </div>
+                  ${renderCoachPanelInner(key, sec, analysis)}
                 </div>
               </div>
 
@@ -1766,13 +2215,54 @@
       updateGlobalStats();
     }
 
+    function renderCoachPanelInner(key, sec, analysis) {
+      return `
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-dashed border-[#1a1a1a]/20">
+            <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">
+              Live Coach Checklist
+            </span>
+            <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-extrabold text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] flex items-center gap-1 shrink-0 transition">
+              <i class="fa-solid fa-rotate"></i> Check Now
+            </button>
+          </div>
+          <ul class="space-y-1.5">
+            ${sec.checklist.map((item, cIdx) => {
+              const passed = analysis.checks[cIdx];
+              return `
+                <li class="flex items-start gap-2 text-xs ${passed ? 'text-[#1a1a1a] font-bold' : 'text-neutral-600'}">
+                  <span class="mt-0.5 shrink-0 inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#1a1a1a] ${passed ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-transparent'}">
+                    <i class="fa-solid fa-check text-[9px]"></i>
+                  </span>
+                  <span>${item.label}</span>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+
+        <div class="pt-2.5 border-t-2 border-dashed border-[#1a1a1a]/20 space-y-1.5">
+          ${analysis.stars.map(star => `
+            <div class="flex items-start gap-2 text-xs text-[#1a1a1a] bg-[#fefce8] px-2.5 py-1.5 rounded-lg border-2 border-[#1a1a1a]">
+              <i class="fa-solid fa-star text-[#1a1a1a] mt-0.5 shrink-0"></i>
+              <span>${star}</span>
+            </div>
+          `).join("")}
+
+          <div class="flex items-start gap-2 text-xs text-[#1a1a1a] ${analysis.metCount === 3 && !analysis.hasRunOn ? 'bg-[#fde047]' : 'bg-white'} px-2.5 py-2 rounded-lg border-2 border-[#1a1a1a]">
+            <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy' : 'fa-compass'} text-[#1a1a1a] mt-0.5 shrink-0"></i>
+            <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
+          </div>
+        </div>
+      `;
+    }
+
     // Lightweight in-place update while typing so textarea never loses focus or cursor position
     function handleTyping(key, value) {
       state.drafts[key] = value;
       const sec = GENRE_DATA[state.genre].sections[key];
       const analysis = analyzeSection(key, value);
 
-      // Update word count & progress bar
       const wcEl = document.getElementById(`wc-${key}`);
       const scEl = document.getElementById(`sc-${key}`);
       const barEl = document.getElementById(`bar-${key}`);
@@ -1794,7 +2284,6 @@
         }`;
       }
 
-      // Update card header badge & header tint
       if (cardEl) {
         const headerBar = cardEl.firstElementChild;
         if (headerBar) {
@@ -1813,46 +2302,9 @@
         }
       }
 
-      // Update coach panel HTML
       const coachEl = document.getElementById(`coach-${key}`);
       if (coachEl) {
-        coachEl.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-dashed border-[#1a1a1a]/20">
-              <span class="font-sketch text-sm font-bold uppercase tracking-wider text-[#1a1a1a]">What to Include</span>
-              <button type="button" onclick="pulseFeedback('${key}')" class="text-[11px] font-extrabold text-[#1a1a1a] hover:bg-[#fde047] px-1.5 py-0.5 rounded border border-[#1a1a1a] flex items-center gap-1 shrink-0 transition">
-                <i class="fa-solid fa-rotate"></i> Check Now
-              </button>
-            </div>
-            <ul class="space-y-1.5">
-              ${sec.checklist.map((item, cIdx) => {
-                const passed = analysis.checks[cIdx];
-                return `
-                  <li class="flex items-start gap-2 text-xs ${passed ? 'text-[#1a1a1a] font-bold' : 'text-neutral-600'}">
-                    <span class="mt-0.5 shrink-0 inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#1a1a1a] ${passed ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-transparent'}">
-                      <i class="fa-solid fa-check text-[9px]"></i>
-                    </span>
-                    <span>${item.label}</span>
-                  </li>
-                `;
-              }).join("")}
-            </ul>
-          </div>
-
-          <div class="pt-2.5 border-t-2 border-dashed border-[#1a1a1a]/20 space-y-1.5">
-            ${analysis.stars.map(star => `
-              <div class="flex items-start gap-2 text-xs text-[#1a1a1a] bg-[#fefce8] px-2.5 py-1.5 rounded-lg border-2 border-[#1a1a1a]">
-                <i class="fa-solid fa-star text-[#1a1a1a] mt-0.5 shrink-0"></i>
-                <span>${star}</span>
-              </div>
-            `).join("")}
-
-            <div class="flex items-start gap-2 text-xs text-[#1a1a1a] ${analysis.metCount === 3 && !analysis.hasRunOn ? 'bg-[#fde047]' : 'bg-white'} px-2.5 py-2 rounded-lg border-2 border-[#1a1a1a]">
-              <i class="fa-solid ${analysis.metCount === 3 && !analysis.hasRunOn ? 'fa-trophy' : 'fa-compass'} text-[#1a1a1a] mt-0.5 shrink-0"></i>
-              <span><strong>Next Step:</strong> ${analysis.nextStep}</span>
-            </div>
-          </div>
-        `;
+        coachEl.innerHTML = renderCoachPanelInner(key, sec, analysis);
       }
 
       updateGlobalStats();
@@ -1867,17 +2319,24 @@
       }
     }
 
-    function updateGlobalStats() {
+    function getCurrentEssayMetrics() {
       let totalWords = 0;
       let totalChecks = 0;
-
       SECTION_KEYS.forEach(key => {
         const res = analyzeSection(key, state.drafts[key]);
         totalWords += res.wordCount;
         totalChecks += res.metCount;
       });
+      return {
+        totalWords,
+        totalChecks,
+        a4: calculateA4Estimate(totalWords, state.handwritingSize)
+      };
+    }
 
-      // XP calculation: 25 XP per checkpoint met + bonus 1 XP per 3 words (capped at 400 XP)
+    function updateGlobalStats() {
+      const { totalWords, totalChecks, a4 } = getCurrentEssayMetrics();
+
       const wordBonus = Math.min(100, Math.floor(totalWords / 3));
       const xp = Math.min(400, totalChecks * 25 + wordBonus);
       const pct = Math.max(4, Math.round((xp / 400) * 100));
@@ -1901,8 +2360,6 @@
       document.getElementById("rank-icon").innerHTML = `<i class="fa-solid ${rankIcon}"></i>`;
 
       const wordLabel = `${totalWords} ${totalWords === 1 ? 'word' : 'words'}`;
-      const a4 = calculateA4Estimate(totalWords, state.handwritingSize);
-
       const topWordsEl = document.getElementById("total-words-top");
       const topA4El = document.getElementById("a4-estimate-top");
       const scaleCaptionEl = document.getElementById("a4-scale-caption");
@@ -1918,13 +2375,11 @@
       if (footerA4El) footerA4El.textContent = a4.shortText;
       document.getElementById("total-checks-footer").textContent = `${totalChecks} / 12`;
 
-      // If preview modal is currently open, keep its A4 stats & booklet view live-synced
       const modal = document.getElementById("preview-modal");
       if (modal && !modal.classList.contains("hidden")) {
         refreshPreviewModalContents();
       }
 
-      // If exam timer completion summary is open, keep finished word count & A4 length live-synced
       if (typeof updateExamTimerSummaryStats === "function" && examTimer.status === "completed") {
         updateExamTimerSummaryStats(totalWords, totalChecks, a4);
       }
@@ -1935,19 +2390,15 @@
         const isSelected = btn.getAttribute("data-hw-size") === state.handwritingSize;
         btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
         btn.className = isSelected
-          ? "hw-size-btn px-2.5 py-1 rounded-md text-xs font-extrabold transition bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a]"
-          : "hw-size-btn px-2.5 py-1 rounded-md text-xs font-bold transition bg-white text-[#1a1a1a] border-2 border-transparent hover:border-[#1a1a1a] hover:bg-[#fef9c3]";
+          ? "hw-size-btn px-2 py-1 rounded-md text-xs font-extrabold transition bg-[#fde047] text-[#1a1a1a] border-2 border-[#1a1a1a]"
+          : "hw-size-btn px-2 py-1 rounded-md text-xs font-bold transition bg-white text-[#1a1a1a] border-2 border-transparent hover:border-[#1a1a1a] hover:bg-[#fef9c3]";
       });
     }
 
     function setHandwritingSize(sizeKey) {
       if (!HANDWRITING_PROFILES[sizeKey]) return;
       state.handwritingSize = sizeKey;
-      try {
-        localStorage.setItem("gws_handwriting_size", sizeKey);
-      } catch (e) {
-        // Ignore storage errors in sandboxed iframes
-      }
+      safeStorageSet(HW_STORAGE_KEY, sizeKey);
       renderHandwritingSelectors();
       updateGlobalStats();
     }
@@ -1984,27 +2435,25 @@
     }
 
     // =========================================================================
-    // 5. CONTROLS: GENRE SWITCHING, STARTERS, MODALS, CLIPBOARD
+    // 5. CONTROLS: GENRE SWITCHING, STARTERS, A4 PREVIEW, COPY & TXT EXPORT
     // =========================================================================
-    function selectGenre(genreKey) {
+    function selectGenre(genreKey, options = {}) {
+      if (!GENRE_DATA[genreKey]) return;
       state.genre = genreKey;
-      state.promptIndex = 0;
-      state.customPrompt = null;
+      state.promptIndex = options.keepPromptIndex ? state.promptIndex : 0;
+      if (!options.keepCustomPrompt) {
+        state.customPrompt = null;
+      }
 
       document.getElementById("custom-prompt-box").classList.add("hidden");
       document.getElementById("prompt-display-box").classList.remove("hidden");
 
-      // Update pill styles
-      document.querySelectorAll(".genre-pill").forEach(btn => {
-        btn.className = "genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left";
-      });
-      const activeBtn = document.getElementById(`tab-${genreKey}`);
-      if (activeBtn) {
-        activeBtn.className = "genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left";
-      }
-
+      renderGenreTabs();
       renderPromptArea();
       renderSections();
+
+      // Sync recommended Mark Timer preset for this prompt (while preserving manual override if actively running)
+      syncTimerToGenre(genreKey);
     }
 
     function drawRandomQuestion() {
@@ -2022,6 +2471,7 @@
       }
       renderPromptArea();
       renderSections();
+      syncTimerToGenre(state.genre);
     }
 
     function toggleCustomPrompt() {
@@ -2169,21 +2619,8 @@
     }
 
     function refreshPreviewModalContents() {
-      let totalWords = 0;
-      let totalChecks = 0;
-      const paragraphs = [];
-
-      SECTION_KEYS.forEach(key => {
-        const text = state.drafts[key].trim();
-        const res = analyzeSection(key, text);
-        totalWords += res.wordCount;
-        totalChecks += res.metCount;
-        if (text) {
-          paragraphs.push(text);
-        }
-      });
-
-      const a4 = calculateA4Estimate(totalWords, state.handwritingSize);
+      const { totalWords, totalChecks, a4 } = getCurrentEssayMetrics();
+      const paragraphs = SECTION_KEYS.map(key => state.drafts[key].trim()).filter(Boolean);
 
       document.getElementById("modal-word-count").textContent = totalWords;
       document.getElementById("modal-a4-pages").textContent = a4.pagesLabel;
@@ -2218,79 +2655,516 @@
       document.getElementById("preview-modal").classList.add("hidden");
     }
 
-    function copyFullEssay() {
-      const paragraphs = SECTION_KEYS
-        .map(k => state.drafts[k].trim())
-        .filter(Boolean);
-
-      const fullText = `Question: ${getActivePrompt()}\n\n${paragraphs.join("\n\n")}`;
-
-      // Reliable iFrame/Teams-safe copy via temporary textarea + execCommand
+    function copyTextSafely(text) {
+      // Reliable iFrame/Teams-safe copy via temporary textarea + execCommand fallback
       const tempArea = document.createElement("textarea");
-      tempArea.value = fullText;
+      tempArea.value = text;
       tempArea.style.position = "fixed";
       tempArea.style.left = "-9999px";
       document.body.appendChild(tempArea);
       tempArea.select();
+      let copied = false;
       try {
-        document.execCommand("copy");
-        document.getElementById("copy-toast").classList.remove("hidden");
+        copied = document.execCommand("copy");
       } catch (err) {
-        console.error("Copy failed", err);
+        copied = false;
       }
       document.body.removeChild(tempArea);
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+        copied = true;
+      }
+      return copied;
     }
 
-    function resetAllSections() {
+    function formatEssayPlainText({ title, genreLabel, marksLabel, prompt, drafts, wordCount, a4ShortText }) {
+      const paragraphs = SECTION_KEYS.map(k => (drafts[k] || "").trim()).filter(Boolean);
+      const headerLines = [];
+      if (title) headerLines.push(`Title: ${title}`);
+      if (genreLabel) headerLines.push(`Category: ${genreLabel}${marksLabel ? ` (${marksLabel})` : ""}`);
+      headerLines.push(`Question: ${prompt}`);
+      if (typeof wordCount === "number") {
+        headerLines.push(`Stats: ${wordCount} words | ${a4ShortText || ""}`);
+      }
+      return `${headerLines.join("\n")}\n\n${paragraphs.join("\n\n")}`;
+    }
+
+    function copyFullEssay() {
+      const genreObj = GENRE_DATA[state.genre];
+      const { totalWords, a4 } = getCurrentEssayMetrics();
+      const fullText = formatEssayPlainText({
+        title: null,
+        genreLabel: genreObj.fullLabel,
+        marksLabel: genreObj.marksLabel,
+        prompt: getActivePrompt(),
+        drafts: state.drafts,
+        wordCount: totalWords,
+        a4ShortText: a4.shortText
+      });
+
+      if (copyTextSafely(fullText)) {
+        document.getElementById("copy-toast").classList.remove("hidden");
+        showToast("Copied full answer to clipboard!");
+      }
+    }
+
+    function downloadTxtFile(filename, content) {
+      try {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function slugifyFilename(title) {
+      const base = String(title || "junior-cycle-essay")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 50);
+      return `${base || "junior-cycle-essay"}.txt`;
+    }
+
+    function exportCurrentDraftTxt() {
+      const genreObj = GENRE_DATA[state.genre];
+      const { totalWords, a4 } = getCurrentEssayMetrics();
+      const activeObj = state.activeEssayId ? state.savedEssays.find(e => e.id === state.activeEssayId) : null;
+      const title = activeObj ? activeObj.title : `${genreObj.label} Draft`;
+      const content = formatEssayPlainText({
+        title,
+        genreLabel: genreObj.fullLabel,
+        marksLabel: genreObj.marksLabel,
+        prompt: getActivePrompt(),
+        drafts: state.drafts,
+        wordCount: totalWords,
+        a4ShortText: a4.shortText
+      });
+      if (downloadTxtFile(slugifyFilename(title), content)) {
+        showToast("Exported .txt file!");
+      }
+    }
+
+    // Confirm Modal (Clear Boxes OR Delete Essay)
+    function openConfirmModal({ icon, title, body, actionLabel, onConfirm }) {
+      document.getElementById("confirm-modal-icon").innerHTML = `<i class="fa-solid ${icon}"></i>`;
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-body").textContent = body;
+      document.getElementById("confirm-modal-action-btn").textContent = actionLabel;
+      pendingConfirmAction = onConfirm;
       document.getElementById("confirm-modal").classList.remove("hidden");
     }
 
     function closeConfirmModal() {
+      pendingConfirmAction = null;
       document.getElementById("confirm-modal").classList.add("hidden");
     }
 
-    function executeResetAll() {
-      state.drafts = { intro: "", para1: "", para2: "", conc: "" };
+    function executeConfirmAction() {
+      const fn = pendingConfirmAction;
       closeConfirmModal();
+      if (typeof fn === "function") fn();
+    }
+
+    function resetAllSections() {
+      openConfirmModal({
+        icon: "fa-eraser",
+        title: "Clear all your writing?",
+        body: "This will empty all four writing boxes so you can start a fresh draft. Any essays already saved in My Essays remain safe.",
+        actionLabel: "Yes, Clear Boxes",
+        onConfirm: () => {
+          state.drafts = { intro: "", para1: "", para2: "", conc: "" };
+          renderSections();
+          showToast("Writing boxes cleared.");
+        }
+      });
+    }
+
+    function startFreshEssay() {
+      state.activeEssayId = null;
+      state.drafts = { intro: "", para1: "", para2: "", conc: "" };
+      renderPromptArea();
       renderSections();
+      showToast("Started a fresh draft.");
     }
 
     // =========================================================================
-    // 6. OPTIONAL EXAM PACING TIMER (Junior Cycle SEC 180-Mark Paper Pacing)
+    // 6. SAFE LOCALSTORAGE ESSAY BINDER (jc_exam_studio_v1_essays)
+    // =========================================================================
+    function updateEssaysCountBadge() {
+      const badge = document.getElementById("essays-count-badge");
+      if (badge) badge.textContent = String(state.savedEssays.length);
+    }
+
+    function defaultEssayTitle() {
+      const genreObj = GENRE_DATA[state.genre];
+      const snippet = getActivePrompt().split(/\s+/).slice(0, 6).join(" ").replace(/[.,:;!?]+$/, "");
+      return `${genreObj.label} — ${snippet}...`;
+    }
+
+    function openSaveEssayModal() {
+      const modal = document.getElementById("save-essay-modal");
+      const input = document.getElementById("save-essay-title-input");
+      const meta = document.getElementById("save-essay-meta-preview");
+      const warn = document.getElementById("save-essay-empty-warning");
+      const saveAsNewBtn = document.getElementById("save-as-new-btn");
+      const primaryLabel = document.getElementById("save-primary-btn-label");
+
+      const genreObj = GENRE_DATA[state.genre];
+      const { totalWords, a4 } = getCurrentEssayMetrics();
+      const existing = state.activeEssayId
+        ? state.savedEssays.find(e => e.id === state.activeEssayId)
+        : null;
+
+      if (input) {
+        input.value = existing ? existing.title : defaultEssayTitle();
+      }
+      if (meta) {
+        meta.textContent = `${genreObj.label} (${genreObj.marksLabel}) • ${totalWords} words • ${a4.shortText}`;
+      }
+      if (warn) {
+        warn.classList.toggle("hidden", totalWords > 0);
+      }
+      if (saveAsNewBtn && primaryLabel) {
+        if (existing) {
+          saveAsNewBtn.classList.remove("hidden");
+          primaryLabel.textContent = "Update Essay";
+        } else {
+          saveAsNewBtn.classList.add("hidden");
+          primaryLabel.textContent = "Save Essay";
+        }
+      }
+
+      if (modal) modal.classList.remove("hidden");
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function closeSaveEssayModal() {
+      const modal = document.getElementById("save-essay-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function saveCurrentEssay(forceNew = false) {
+      const input = document.getElementById("save-essay-title-input");
+      const title = (input ? input.value.trim() : "") || defaultEssayTitle();
+      const genreObj = GENRE_DATA[state.genre];
+      const { totalWords, totalChecks, a4 } = getCurrentEssayMetrics();
+      const nowIso = new Date().toISOString();
+
+      const existingIdx = (!forceNew && state.activeEssayId)
+        ? state.savedEssays.findIndex(e => e.id === state.activeEssayId)
+        : -1;
+
+      const essayRecord = {
+        id: existingIdx >= 0 ? state.savedEssays[existingIdx].id : `essay_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        title,
+        genre: state.genre,
+        genreLabel: genreObj.label,
+        marks: genreObj.marks,
+        marksLabel: genreObj.marksLabel,
+        prompt: getActivePrompt(),
+        isCustomPrompt: Boolean(state.customPrompt && state.customPrompt.trim()),
+        drafts: {
+          intro: state.drafts.intro,
+          para1: state.drafts.para1,
+          para2: state.drafts.para2,
+          conc: state.drafts.conc
+        },
+        handwritingSize: state.handwritingSize,
+        wordCount: totalWords,
+        a4ShortText: a4.shortText,
+        checksMet: totalChecks,
+        createdAt: existingIdx >= 0 ? state.savedEssays[existingIdx].createdAt : nowIso,
+        updatedAt: nowIso
+      };
+
+      if (existingIdx >= 0) {
+        state.savedEssays[existingIdx] = essayRecord;
+      } else {
+        state.savedEssays.unshift(essayRecord);
+      }
+
+      state.activeEssayId = essayRecord.id;
+      const persisted = persistSavedEssays(state.savedEssays);
+      updateEssaysCountBadge();
+      renderActiveEssayBanner();
+      closeSaveEssayModal();
+
+      if (state.view === "essays") {
+        renderMyEssays();
+      }
+
+      showToast(persisted ? "Saved to My Essays!" : "Saved for this session (storage restricted).");
+    }
+
+    function loadEssayIntoStudio(essayId) {
+      const essay = state.savedEssays.find(e => e.id === essayId);
+      if (!essay) return;
+
+      const targetGenre = GENRE_DATA[essay.genre] ? essay.genre : "studied";
+      state.activeEssayId = essay.id;
+      state.genre = targetGenre;
+      state.drafts = {
+        intro: (essay.drafts && essay.drafts.intro) || "",
+        para1: (essay.drafts && essay.drafts.para1) || "",
+        para2: (essay.drafts && essay.drafts.para2) || "",
+        conc: (essay.drafts && essay.drafts.conc) || ""
+      };
+
+      // Match prompt to built-in list or load as custom prompt
+      const builtInIdx = GENRE_DATA[targetGenre].questions.indexOf(essay.prompt);
+      if (builtInIdx >= 0 && !essay.isCustomPrompt) {
+        state.promptIndex = builtInIdx;
+        state.customPrompt = null;
+      } else {
+        state.customPrompt = essay.prompt || null;
+      }
+
+      if (essay.handwritingSize && HANDWRITING_PROFILES[essay.handwritingSize]) {
+        state.handwritingSize = essay.handwritingSize;
+      }
+
+      renderHandwritingSelectors();
+      renderGenreTabs();
+      renderPromptArea();
+      renderSections();
+      syncTimerToGenre(targetGenre);
+      switchView("studio");
+      showToast(`Loaded "${essay.title}" into Studio.`);
+    }
+
+    function copySavedEssay(essayId) {
+      const essay = state.savedEssays.find(e => e.id === essayId);
+      if (!essay) return;
+      const text = formatEssayPlainText({
+        title: essay.title,
+        genreLabel: essay.genreLabel,
+        marksLabel: essay.marksLabel,
+        prompt: essay.prompt,
+        drafts: essay.drafts || {},
+        wordCount: essay.wordCount,
+        a4ShortText: essay.a4ShortText
+      });
+      if (copyTextSafely(text)) {
+        showToast(`Copied "${essay.title}" to clipboard!`);
+      }
+    }
+
+    function exportSavedEssayTxt(essayId) {
+      const essay = state.savedEssays.find(e => e.id === essayId);
+      if (!essay) return;
+      const text = formatEssayPlainText({
+        title: essay.title,
+        genreLabel: essay.genreLabel,
+        marksLabel: essay.marksLabel,
+        prompt: essay.prompt,
+        drafts: essay.drafts || {},
+        wordCount: essay.wordCount,
+        a4ShortText: essay.a4ShortText
+      });
+      if (downloadTxtFile(slugifyFilename(essay.title), text)) {
+        showToast(`Exported "${essay.title}" (.txt)`);
+      }
+    }
+
+    function confirmDeleteEssay(essayId) {
+      const essay = state.savedEssays.find(e => e.id === essayId);
+      if (!essay) return;
+      openConfirmModal({
+        icon: "fa-trash",
+        title: "Delete this saved essay?",
+        body: `Remove "${essay.title}" from your My Essays binder? This cannot be undone.`,
+        actionLabel: "Delete Essay",
+        onConfirm: () => {
+          state.savedEssays = state.savedEssays.filter(e => e.id !== essayId);
+          if (state.activeEssayId === essayId) {
+            state.activeEssayId = null;
+            renderActiveEssayBanner();
+          }
+          persistSavedEssays(state.savedEssays);
+          updateEssaysCountBadge();
+          renderMyEssays();
+          showToast("Essay removed from My Essays.");
+        }
+      });
+    }
+
+    function formatSavedDate(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) +
+          " · " +
+          d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+      } catch (e) {
+        return "Saved recently";
+      }
+    }
+
+    function renderMyEssays() {
+      const container = document.getElementById("essays-list-container");
+      const searchInput = document.getElementById("essays-search-input");
+      const genreFilter = document.getElementById("essays-genre-filter");
+      const notice = document.getElementById("storage-fallback-notice");
+
+      if (notice) notice.classList.toggle("hidden", storageAvailable);
+      if (!container) return;
+
+      const query = (searchInput ? searchInput.value.trim().toLowerCase() : "");
+      const genreVal = genreFilter ? genreFilter.value : "all";
+
+      const filtered = state.savedEssays.filter(essay => {
+        if (genreVal !== "all" && essay.genre !== genreVal) return false;
+        if (!query) return true;
+        const bodyText = SECTION_KEYS.map(k => (essay.drafts && essay.drafts[k]) || "").join(" ");
+        return (
+          (essay.title || "").toLowerCase().includes(query) ||
+          (essay.prompt || "").toLowerCase().includes(query) ||
+          bodyText.toLowerCase().includes(query)
+        );
+      });
+
+      if (state.savedEssays.length === 0) {
+        container.innerHTML = `
+          <div class="sketch-card rounded-xl p-8 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-xl bg-[#fde047] border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] flex items-center justify-center text-2xl text-[#1a1a1a]">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3 class="font-sketch text-2xl font-bold text-[#1a1a1a]">Your Essay Binder is empty</h3>
+            <p class="text-sm text-neutral-600 max-w-md mx-auto">
+              Draft an answer in the Writing Studio and click <strong>Save Essay</strong> to keep it here for revision, reloading, copying, or <code class="font-mono font-bold text-[#1a1a1a]">.txt</code> export.
+            </p>
+            <div class="pt-1">
+              <button type="button" onclick="switchView('studio')" class="sketch-btn px-4 py-2.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-sm font-extrabold inline-flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Start Writing in Studio</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="sketch-card rounded-xl p-6 text-center space-y-2">
+            <p class="font-sketch text-lg font-bold text-[#1a1a1a]">No saved essays match your search.</p>
+            <p class="text-xs text-neutral-600">Try clearing the search box or switching the category filter to All Question Types.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(essay => {
+        const genreObj = GENRE_DATA[essay.genre] || GENRE_DATA.studied;
+        const previewText = SECTION_KEYS
+          .map(k => ((essay.drafts && essay.drafts[k]) || "").trim())
+          .filter(Boolean)
+          .join(" ")
+          .slice(0, 220);
+        const a4Text = essay.a4ShortText || calculateA4Estimate(essay.wordCount || 0, essay.handwritingSize || "medium").shortText;
+        const isCurrentlyOpen = state.activeEssayId === essay.id;
+
+        return `
+          <article class="sketch-card rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1a1a1a] text-white text-[11px] font-extrabold">
+                    <i class="fa-solid ${genreObj.badgeIcon}"></i> ${escapeHtml(essay.genreLabel || genreObj.label)}
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-[#fde047] border border-[#1a1a1a] text-[#1a1a1a] text-[11px] font-extrabold">
+                    ${escapeHtml(essay.marksLabel || genreObj.marksLabel)}
+                  </span>
+                  ${isCurrentlyOpen ? `<span class="px-2 py-0.5 rounded bg-[#ecfdf5] border border-[#065f46] text-[#065f46] text-[10px] font-extrabold uppercase">Loaded in Studio</span>` : ""}
+                </div>
+                <h3 class="font-sketch text-xl font-bold text-[#1a1a1a] leading-snug break-words">${escapeHtml(essay.title)}</h3>
+                <p class="text-xs text-neutral-600 font-serif italic break-words">Q: ${escapeHtml(essay.prompt || "")}</p>
+              </div>
+              <div class="text-left sm:text-right text-[11px] font-semibold text-neutral-600 shrink-0 space-y-0.5">
+                <div><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(formatSavedDate(essay.updatedAt))}</div>
+                <div class="font-extrabold text-[#1a1a1a]">${essay.wordCount || 0} words • ${escapeHtml(a4Text)}</div>
+                <div>Checkpoints: <strong>${essay.checksMet || 0} / 12</strong></div>
+              </div>
+            </div>
+
+            <div class="bg-[#fcfcfa] border-2 border-dashed border-[#1a1a1a]/30 rounded-lg p-3 text-xs sm:text-sm font-serif text-neutral-700 leading-relaxed break-words">
+              ${previewText ? escapeHtml(previewText) + (previewText.length >= 220 ? "..." : "") : `<span class="italic text-neutral-400">(Saved starter draft — no paragraphs written yet)</span>`}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="confirmDeleteEssay('${escapeHtml(essay.id)}')" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-neutral-100 text-[#1a1a1a] text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-trash text-[11px]"></i>
+                <span>Delete</span>
+              </button>
+
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="copySavedEssay('${escapeHtml(essay.id)}')" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
+                  <i class="fa-solid fa-copy"></i>
+                  <span>Copy</span>
+                </button>
+                <button type="button" onclick="exportSavedEssayTxt('${escapeHtml(essay.id)}')" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Export .txt</span>
+                </button>
+                <button type="button" onclick="loadEssayIntoStudio('${escapeHtml(essay.id)}')" class="sketch-btn-sm px-3.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <span>Reload in Studio</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 7. OPTIONAL MARK-BASED EXAM PACING TIMER (SEC 180-Mark Paper Pacing)
     // =========================================================================
     const EXAM_TIMER_PRESETS = [
       {
         id: "p10",
         marks: "10–15 Marks",
         minutes: 10,
-        desc: "Short comprehension / media response"
+        desc: "Unseen / media response"
       },
       {
         id: "p18",
         marks: "20–25 Marks",
         minutes: 18,
-        desc: "Standard studied text / unseen question"
+        desc: "Poetry / studied scene"
       },
       {
         id: "p28",
         marks: "30–40 Marks",
         minutes: 28,
-        desc: "Extended studied text essay"
+        desc: "Studied text essay"
       },
       {
         id: "p38",
         marks: "45–50 Marks",
         minutes: 38,
-        desc: "Full composition (Speech, Article, Story)"
+        desc: "Persuasive / narrative composition"
       }
     ];
 
     const examTimer = {
       enabled: false,       // Always starts Off by default
       expanded: false,
-      presetId: "p18",
-      totalSeconds: 18 * 60,
-      remainingMs: 18 * 60 * 1000,
+      presetId: "p28",      // Synced to default Studied Text (30 marks / 28m)
+      manualOverride: false,
+      totalSeconds: 28 * 60,
+      remainingMs: 28 * 60 * 1000,
       endTimestamp: null,
       status: "idle",       // "idle" | "running" | "paused" | "completed"
       ruleTooltipOpen: false,
@@ -2302,7 +3176,7 @@
     };
 
     function getActiveTimerPreset() {
-      return EXAM_TIMER_PRESETS.find(p => p.id === examTimer.presetId) || EXAM_TIMER_PRESETS[1];
+      return EXAM_TIMER_PRESETS.find(p => p.id === examTimer.presetId) || EXAM_TIMER_PRESETS[2];
     }
 
     function formatTimerClock(totalSeconds) {
@@ -2312,26 +3186,34 @@
       return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
-    function getCurrentEssayMetrics() {
-      let totalWords = 0;
-      let totalChecks = 0;
-      SECTION_KEYS.forEach(key => {
-        const res = analyzeSection(key, state.drafts[key]);
-        totalWords += res.wordCount;
-        totalChecks += res.metCount;
-      });
-      return {
-        totalWords,
-        totalChecks,
-        a4: calculateA4Estimate(totalWords, state.handwritingSize)
-      };
-    }
-
     function clearTimerInterval() {
       if (examTimer.intervalId !== null) {
         clearInterval(examTimer.intervalId);
         examTimer.intervalId = null;
       }
+    }
+
+    // Auto-sync recommended Mark Timer preset when switching prompts (without interrupting an actively running timer)
+    function syncTimerToGenre(genreKey) {
+      const genreObj = GENRE_DATA[genreKey];
+      if (!genreObj) return;
+      if (examTimer.status === "running") {
+        renderExamTimer();
+        return;
+      }
+      const preset = EXAM_TIMER_PRESETS.find(p => p.id === genreObj.recommendedPresetId);
+      if (!preset) return;
+      clearTimerInterval();
+      examTimer.presetId = preset.id;
+      examTimer.manualOverride = false;
+      examTimer.totalSeconds = preset.minutes * 60;
+      examTimer.remainingMs = examTimer.totalSeconds * 1000;
+      examTimer.endTimestamp = null;
+      examTimer.status = "idle";
+      examTimer.summaryDismissed = false;
+      examTimer.lastCuePhase = null;
+      examTimer.lastMiniCuePhase = null;
+      renderExamTimer();
     }
 
     function handleTimerHeaderToggle() {
@@ -2342,13 +3224,11 @@
         return;
       }
 
-      // If enabled and still idle (not started), clicking the header toggle turns it Off cleanly
       if (examTimer.status === "idle") {
         turnOffExamTimer();
         return;
       }
 
-      // While running, paused, or completed, clicking the header badge expands/minimizes controls without losing time
       examTimer.expanded = !examTimer.expanded;
       renderExamTimer();
     }
@@ -2388,16 +3268,21 @@
       }
     }
 
+    // Manual preset override
     function selectTimerPreset(presetId) {
       const preset = EXAM_TIMER_PRESETS.find(p => p.id === presetId);
       if (!preset) return;
       clearTimerInterval();
       examTimer.presetId = preset.id;
+      const genreObj = GENRE_DATA[state.genre];
+      examTimer.manualOverride = genreObj ? preset.id !== genreObj.recommendedPresetId : true;
       examTimer.totalSeconds = preset.minutes * 60;
       examTimer.remainingMs = examTimer.totalSeconds * 1000;
       examTimer.endTimestamp = null;
       examTimer.status = "idle";
       examTimer.summaryDismissed = false;
+      examTimer.lastCuePhase = null;
+      examTimer.lastMiniCuePhase = null;
       renderExamTimer();
     }
 
@@ -2439,6 +3324,8 @@
       examTimer.endTimestamp = null;
       examTimer.status = "idle";
       examTimer.summaryDismissed = false;
+      examTimer.lastCuePhase = null;
+      examTimer.lastMiniCuePhase = null;
       renderExamTimer();
     }
 
@@ -2458,7 +3345,7 @@
         examTimer.endTimestamp = null;
         examTimer.status = "completed";
         examTimer.summaryDismissed = false;
-        // Gently open panel so student sees the calm completion summary (text boxes stay unlocked)
+        // Gently open panel so student sees the calm completion summary (text boxes stay open)
         examTimer.expanded = true;
       }
 
@@ -2490,6 +3377,7 @@
       if (!toggleBtn || !panel) return;
 
       const preset = getActiveTimerPreset();
+      const genreObj = GENRE_DATA[state.genre];
       const remainingSec = Math.ceil(examTimer.remainingMs / 1000);
       const elapsedSec = Math.max(0, examTimer.totalSeconds - remainingSec);
       const elapsedRatio = examTimer.totalSeconds > 0 ? elapsedSec / examTimer.totalSeconds : 0;
@@ -2503,8 +3391,8 @@
       // 1. Header Toggle Button & Badge
       toggleBtn.setAttribute("aria-expanded", examTimer.enabled && examTimer.expanded ? "true" : "false");
       if (!examTimer.enabled) {
-        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
-        headerText.textContent = "Exam Timer";
+        toggleBtn.className = "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerText.textContent = "Mark Timer";
         headerPill.textContent = "Off";
         headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#fcfcfa] text-neutral-600 border border-[#1a1a1a]/40 leading-none";
         panel.classList.add("hidden");
@@ -2514,23 +3402,23 @@
 
       headerText.textContent = clockStr;
       if (isCompleted) {
-        toggleBtn.className = "sketch-btn-sm timer-badge-done px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        toggleBtn.className = "sketch-btn-sm timer-badge-done px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap";
         headerPill.textContent = "Done";
         headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/80 text-[#065f46] border border-[#065f46]/50 leading-none";
       } else if (isAmberWarning) {
-        toggleBtn.className = "sketch-btn-sm timer-badge-amber px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        toggleBtn.className = "sketch-btn-sm timer-badge-amber px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap";
         headerPill.textContent = examTimer.status === "paused" ? "Paused" : "2m";
         headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/80 text-[#78350f] border border-[#b45309]/50 leading-none";
       } else if (examTimer.status === "running") {
-        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        toggleBtn.className = "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap";
         headerPill.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1a1a1a] timer-dot-pulse align-middle mr-1"></span>On`;
         headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/85 text-[#1a1a1a] border border-[#1a1a1a]/40 leading-none";
       } else if (examTimer.status === "paused") {
-        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fefce8] hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        toggleBtn.className = "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fefce8] hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap";
         headerPill.textContent = "Paused";
         headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white text-[#1a1a1a] border border-[#1a1a1a]/40 leading-none";
       } else {
-        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        toggleBtn.className = "sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap";
         headerPill.textContent = "Ready";
         headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/85 text-[#1a1a1a] border border-[#1a1a1a]/40 leading-none";
       }
@@ -2576,10 +3464,11 @@
         }
       }
 
-      // 3. Inside Panel: Main Countdown Badge & Controls
+      // 3. Inside Panel: Main Countdown Badge, Sync Note & Controls
       const displayBadge = document.getElementById("exam-timer-display-badge");
       const clockEl = document.getElementById("exam-timer-clock");
       const presetTag = document.getElementById("exam-timer-preset-tag");
+      const syncNote = document.getElementById("timer-sync-note");
       const startBtn = document.getElementById("timer-btn-start");
       const startLabel = document.getElementById("timer-btn-start-label");
       const pauseBtn = document.getElementById("timer-btn-pause");
@@ -2588,6 +3477,11 @@
 
       if (clockEl) clockEl.textContent = clockStr;
       if (presetTag) presetTag.textContent = preset.marks;
+      if (syncNote && genreObj) {
+        syncNote.textContent = examTimer.manualOverride
+          ? `Manual override (${preset.minutes}m)`
+          : `Synced: ${genreObj.label} (${genreObj.marks}m → ${preset.minutes}m)`;
+      }
 
       if (displayBadge) {
         if (isCompleted) {
@@ -2662,7 +3556,7 @@
         });
       }
 
-      // 5. Gentle Pacing Cue Banner (updated only when phase changes for clean aria-live announcements)
+      // 5. Gentle Pacing Cue Banner
       const cueEl = document.getElementById("exam-timer-cue");
       if (cueEl) {
         const cuePhase = isAmberWarning ? "amber" : isPlanningCue ? "plan" : "none";
@@ -2691,7 +3585,7 @@
         }
       }
 
-      // 6. Calm Completion Summary (00:00 — never locks writing boxes)
+      // 6. Calm Non-Blocking Completion Summary (00:00 — never locks writing boxes)
       const summaryEl = document.getElementById("exam-timer-summary");
       if (summaryEl) {
         if (isCompleted && !examTimer.summaryDismissed) {
@@ -2704,18 +3598,23 @@
       }
     }
 
-    // Initialize on load
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       renderHandwritingSelectors();
       renderPreviewToggleButtons();
-      renderExamTimer();
+      updateEssaysCountBadge();
+
       const params = new URLSearchParams(window.location.search);
       const requestedGenre = params.get("genre");
       if (requestedGenre && GENRE_DATA[requestedGenre]) {
         selectGenre(requestedGenre);
       } else {
+        renderGenreTabs();
         renderPromptArea();
         renderSections();
+        syncTimerToGenre(state.genre);
       }
     });
   </script>
