@@ -255,6 +255,47 @@
       border-top: 2px dashed #1a1a1a;
     }
 
+    /* Exam Pacing Timer — Sketchbook Aesthetic & Gentle Pacing States */
+    .timer-badge-amber {
+      background-color: #fde68a !important;
+      border-color: #b45309 !important;
+      color: #78350f !important;
+      box-shadow: 2px 2px 0 #b45309 !important;
+    }
+
+    .timer-badge-amber:hover {
+      background-color: #fcd34d !important;
+    }
+
+    .timer-cue-amber {
+      background-color: #fffbeb;
+      border: 2px solid #b45309;
+      color: #78350f;
+      box-shadow: 2px 2px 0 #b45309;
+    }
+
+    .timer-badge-done {
+      background-color: #ecfdf5 !important;
+      border-color: #065f46 !important;
+      color: #064e3b !important;
+      box-shadow: 2px 2px 0 #065f46 !important;
+    }
+
+    .timer-summary-card {
+      background-color: #f8faf8;
+      border: 2px solid #1a1a1a;
+      box-shadow: 3px 3px 0 #1a1a1a;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .timer-dot-pulse {
+      animation: gentlePulse 1.6s ease-in-out infinite;
+    }
+
     /* Custom crisp monochrome scrollbar for clean Teams embedding */
     ::-webkit-scrollbar {
       width: 8px;
@@ -296,7 +337,7 @@
         </div>
 
         <!-- Gamified XP & Rank Bar -->
-        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3 bg-white px-3 sm:px-3.5 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] min-w-0">
+        <div class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 bg-white px-3 sm:px-3.5 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] min-w-0">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="rank-icon" class="w-9 h-9 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] text-[#1a1a1a] flex items-center justify-center font-bold shrink-0">
               <i class="fa-solid fa-seedling"></i>
@@ -315,12 +356,17 @@
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-1.5 sm:border-l-2 sm:border-[#1a1a1a] sm:pl-3 shrink-0">
-            <a href="./bookshelf.html" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+          <div class="flex flex-wrap items-center gap-1.5 xl:border-l-2 xl:border-[#1a1a1a] xl:pl-3 min-w-0 max-w-full">
+            <button type="button" id="exam-timer-toggle-btn" onclick="handleTimerHeaderToggle()" aria-expanded="false" aria-controls="exam-timer-panel" title="Optional Exam Pacing Timer (Off by default)" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+              <span aria-hidden="true">⏱</span>
+              <span id="exam-timer-header-text" class="tabular-nums">Exam Timer</span>
+              <span id="exam-timer-header-pill" class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#fcfcfa] text-neutral-600 border border-[#1a1a1a]/40 leading-none">Off</span>
+            </button>
+            <a href="./bookshelf.html" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
               <i class="fa-solid fa-book-open-reader"></i>
               <span>Study Bookshelf</span>
             </a>
-            <button onclick="openPreviewModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap">
+            <button onclick="openPreviewModal()" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
               <i class="fa-solid fa-file-lines"></i>
               <span>Full Essay</span>
             </button>
@@ -343,6 +389,153 @@
         <button onclick="selectGenre('unseen')" id="tab-unseen" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white text-[#1a1a1a] hover:bg-[#fef9c3] max-w-full text-left">
           <i class="fa-solid fa-newspaper shrink-0"></i> <span>Unseen & Media Response</span>
         </button>
+      </div>
+
+      <!-- COMPACT MINIMIZED PACING CUE STRIP (Only shown if Timer is On, Minimized, and a gentle cue is active) -->
+      <div id="exam-timer-mini-cue" class="hidden mt-2.5"></div>
+
+      <!-- OPTIONAL EXAM PACING TIMER DRAWER (Off / Hidden by Default) -->
+      <div id="exam-timer-panel" class="hidden mt-3 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 animate-pop max-h-[70vh] overflow-y-auto">
+        <div class="bg-[#fcfcfa] border-2 border-[#1a1a1a] rounded-xl p-2.5 sm:p-3 shadow-[3px_3px_0_#1a1a1a] space-y-2.5 min-w-0">
+
+          <!-- Row 1: Countdown Readout, Start/Pause/Reset Controls, SEC Tooltip & Minimize/Off -->
+          <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <!-- Main Timer Badge -->
+              <div id="exam-timer-display-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] transition-colors">
+                <span aria-hidden="true" class="text-sm leading-none">⏱</span>
+                <span id="exam-timer-clock" class="font-mono text-base sm:text-lg font-extrabold tabular-nums leading-none">18:00</span>
+                <span id="exam-timer-preset-tag" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-white/85 border border-[#1a1a1a]/30 leading-none whitespace-nowrap">20–25 Marks</span>
+              </div>
+
+              <!-- Start / Pause / Reset Controls -->
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Exam timer controls">
+                <button type="button" id="timer-btn-start" onclick="startExamTimer()" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 text-white text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-play text-[10px]"></i>
+                  <span id="timer-btn-start-label">Start</span>
+                </button>
+                <button type="button" id="timer-btn-pause" onclick="pauseExamTimer()" disabled class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] disabled:opacity-45 disabled:cursor-not-allowed text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-pause text-[10px]"></i>
+                  <span>Pause</span>
+                </button>
+                <button type="button" id="timer-btn-reset" onclick="resetExamTimer()" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Utilities: SEC Rule-of-Thumb Tooltip + Minimize + Turn Off -->
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <button
+                type="button"
+                id="timer-rule-btn"
+                onclick="toggleTimerRuleTooltip()"
+                aria-expanded="false"
+                aria-controls="timer-rule-tooltip"
+                title="SEC Exam Rule of Thumb: ~40 seconds per mark (1.5 marks per minute) on the 2-hour / 180-mark Junior Cycle English paper."
+                class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap"
+              >
+                <i class="fa-solid fa-circle-info"></i>
+                <span>SEC Rule (~40s/mark)</span>
+              </button>
+              <button type="button" id="timer-minimize-btn" onclick="toggleTimerMinimize()" title="Hide timer controls while keeping the header clock visible" class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
+                <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                <span>Hide</span>
+              </button>
+              <button type="button" id="timer-off-btn" onclick="turnOffExamTimer()" title="Turn Exam Timer off" class="sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-neutral-100 text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
+                <i class="fa-solid fa-xmark text-[10px]"></i>
+                <span>Off</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SEC Exam Rule-of-Thumb Inline Tooltip Callout (Guaranteed no horizontal clipping in narrow Teams tabs) -->
+          <div id="timer-rule-tooltip" role="note" class="hidden bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-3 py-2 text-xs text-[#1a1a1a] flex items-start justify-between gap-2 animate-pop">
+            <div class="flex items-start gap-2 min-w-0">
+              <i class="fa-solid fa-graduation-cap mt-0.5 shrink-0"></i>
+              <p class="leading-snug break-words">
+                <strong>Junior Cycle SEC Rule of Thumb:</strong> On the 2-hour (120-min) / 180-mark paper, aim for roughly <strong>40 seconds per mark</strong> (<strong>1.5 marks per minute</strong>). These presets mirror real SEC mark weightings with a small buffer to plan &amp; proofread.
+              </p>
+            </div>
+            <button type="button" onclick="toggleTimerRuleTooltip(false)" aria-label="Close pacing tip" class="text-xs font-extrabold px-1.5 py-0.5 rounded hover:bg-[#fde047] shrink-0">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Subtle Visual Pacing Bar (marks ~15% planning window & final 2-minute wrap-up window) -->
+          <div class="space-y-1">
+            <div class="relative w-full h-2 bg-white border-2 border-[#1a1a1a] rounded-full overflow-hidden">
+              <div id="exam-timer-progress" class="h-full bg-[#fde047] transition-all duration-300" style="width: 0%"></div>
+              <!-- ~15% planning marker -->
+              <div id="exam-timer-plan-marker" class="absolute top-0 bottom-0 w-0.5 bg-[#1a1a1a]/35 pointer-events-none" style="left: 15%" title="First ~15%: Plan & highlight command verbs"></div>
+              <!-- Final 2-minute wrap-up marker -->
+              <div id="exam-timer-wrap-marker" class="absolute top-0 bottom-0 w-0.5 bg-[#b45309]/65 pointer-events-none" style="left: 88.9%" title="Final 2 mins: Wrap up conclusion & proofread"></div>
+            </div>
+          </div>
+
+          <!-- Junior Cycle SEC Mark-Based Presets (2-Hour / 180-Mark Paper Pacing) -->
+          <div id="exam-timer-presets" class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2" role="group" aria-label="Junior Cycle SEC mark presets">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Gentle Pacing Cue Strip (First ~15% planning cue OR 2-min amber wrap-up prompt) -->
+          <div id="exam-timer-cue" class="hidden" aria-live="polite"></div>
+
+          <!-- Calm Completion Summary (Shown at 00:00 — never locks writing boxes) -->
+          <div id="exam-timer-summary" class="hidden timer-summary-card rounded-xl p-3 sm:p-3.5 space-y-2.5 animate-pop" aria-live="polite">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-[#ecfdf5] border-2 border-[#065f46] text-[#065f46] flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h4 class="font-sketch text-base sm:text-lg font-bold text-[#1a1a1a] leading-tight">Time&rsquo;s up &mdash; calm exam wrap-up</h4>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#ecfdf5] text-[#065f46] border border-[#065f46]">Boxes stay unlocked</span>
+                  </div>
+                  <p class="text-xs text-neutral-700 mt-0.5">
+                    Well done practicing <strong id="timer-summary-preset">20–25 Marks (18m)</strong> pacing! You can keep typing to finish a sentence or proofread freely.
+                  </p>
+                </div>
+              </div>
+              <button type="button" onclick="dismissTimerSummary()" aria-label="Dismiss completion summary" class="text-xs font-extrabold text-neutral-600 hover:text-[#1a1a1a] px-1.5 py-0.5 rounded hover:bg-neutral-200 shrink-0">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bg-white border-2 border-[#1a1a1a] rounded-lg px-2.5 py-2">
+                <span class="block text-[10px] uppercase font-bold text-neutral-500">Finished Word Count</span>
+                <strong id="timer-summary-words" class="text-sm font-extrabold text-[#1a1a1a]">0 words</strong>
+              </div>
+              <div class="bg-white border-2 border-[#1a1a1a] rounded-lg px-2.5 py-2">
+                <span class="block text-[10px] uppercase font-bold text-neutral-500">Estimated A4 Length</span>
+                <strong id="timer-summary-a4" class="text-sm font-extrabold text-[#1a1a1a]">0.0 A4 pages (0 lines)</strong>
+                <span id="timer-summary-hw" class="block text-[10px] font-semibold text-neutral-600">Medium handwriting</span>
+              </div>
+              <div class="bg-white border-2 border-[#1a1a1a] rounded-lg px-2.5 py-2">
+                <span class="block text-[10px] uppercase font-bold text-neutral-500">Coach Checkpoints</span>
+                <strong id="timer-summary-checks" class="text-sm font-extrabold text-[#1a1a1a]">0 / 12 met</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="dismissTimerSummary()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-bold">
+                Keep Writing
+              </button>
+              <button type="button" onclick="resetExamTimer()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                <span>Reset Timer</span>
+              </button>
+              <button type="button" onclick="openPreviewModal()" class="sketch-btn-sm px-3 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Preview Full Answer</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </header>
@@ -1734,6 +1927,11 @@
       if (modal && !modal.classList.contains("hidden")) {
         refreshPreviewModalContents();
       }
+
+      // If exam timer completion summary is open, keep finished word count & A4 length live-synced
+      if (typeof updateExamTimerSummaryStats === "function" && examTimer.status === "completed") {
+        updateExamTimerSummaryStats(totalWords, totalChecks, a4);
+      }
     }
 
     function renderHandwritingSelectors() {
@@ -2061,10 +2259,460 @@
       renderSections();
     }
 
+    // =========================================================================
+    // 6. OPTIONAL EXAM PACING TIMER (Junior Cycle SEC 180-Mark Paper Pacing)
+    // =========================================================================
+    const EXAM_TIMER_PRESETS = [
+      {
+        id: "p10",
+        marks: "10–15 Marks",
+        minutes: 10,
+        desc: "Short comprehension / media response"
+      },
+      {
+        id: "p18",
+        marks: "20–25 Marks",
+        minutes: 18,
+        desc: "Standard studied text / unseen question"
+      },
+      {
+        id: "p28",
+        marks: "30–40 Marks",
+        minutes: 28,
+        desc: "Extended studied text essay"
+      },
+      {
+        id: "p38",
+        marks: "45–50 Marks",
+        minutes: 38,
+        desc: "Full composition (Speech, Article, Story)"
+      }
+    ];
+
+    const examTimer = {
+      enabled: false,       // Always starts Off by default
+      expanded: false,
+      presetId: "p18",
+      totalSeconds: 18 * 60,
+      remainingMs: 18 * 60 * 1000,
+      endTimestamp: null,
+      status: "idle",       // "idle" | "running" | "paused" | "completed"
+      ruleTooltipOpen: false,
+      summaryDismissed: false,
+      lastCuePhase: null,
+      lastMiniCuePhase: null,
+      presetsRendered: false,
+      intervalId: null
+    };
+
+    function getActiveTimerPreset() {
+      return EXAM_TIMER_PRESETS.find(p => p.id === examTimer.presetId) || EXAM_TIMER_PRESETS[1];
+    }
+
+    function formatTimerClock(totalSeconds) {
+      const clamped = Math.max(0, Math.ceil(totalSeconds));
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getCurrentEssayMetrics() {
+      let totalWords = 0;
+      let totalChecks = 0;
+      SECTION_KEYS.forEach(key => {
+        const res = analyzeSection(key, state.drafts[key]);
+        totalWords += res.wordCount;
+        totalChecks += res.metCount;
+      });
+      return {
+        totalWords,
+        totalChecks,
+        a4: calculateA4Estimate(totalWords, state.handwritingSize)
+      };
+    }
+
+    function clearTimerInterval() {
+      if (examTimer.intervalId !== null) {
+        clearInterval(examTimer.intervalId);
+        examTimer.intervalId = null;
+      }
+    }
+
+    function handleTimerHeaderToggle() {
+      if (!examTimer.enabled) {
+        examTimer.enabled = true;
+        examTimer.expanded = true;
+        renderExamTimer();
+        return;
+      }
+
+      // If enabled and still idle (not started), clicking the header toggle turns it Off cleanly
+      if (examTimer.status === "idle") {
+        turnOffExamTimer();
+        return;
+      }
+
+      // While running, paused, or completed, clicking the header badge expands/minimizes controls without losing time
+      examTimer.expanded = !examTimer.expanded;
+      renderExamTimer();
+    }
+
+    function toggleTimerMinimize() {
+      if (!examTimer.enabled) return;
+      examTimer.expanded = !examTimer.expanded;
+      renderExamTimer();
+    }
+
+    function turnOffExamTimer() {
+      clearTimerInterval();
+      const preset = getActiveTimerPreset();
+      examTimer.enabled = false;
+      examTimer.expanded = false;
+      examTimer.status = "idle";
+      examTimer.endTimestamp = null;
+      examTimer.totalSeconds = preset.minutes * 60;
+      examTimer.remainingMs = examTimer.totalSeconds * 1000;
+      examTimer.summaryDismissed = false;
+      examTimer.lastCuePhase = null;
+      examTimer.lastMiniCuePhase = null;
+      toggleTimerRuleTooltip(false);
+      renderExamTimer();
+    }
+
+    function toggleTimerRuleTooltip(forceState) {
+      examTimer.ruleTooltipOpen = typeof forceState === "boolean" ? forceState : !examTimer.ruleTooltipOpen;
+      const tipEl = document.getElementById("timer-rule-tooltip");
+      const btnEl = document.getElementById("timer-rule-btn");
+      if (tipEl) tipEl.classList.toggle("hidden", !examTimer.ruleTooltipOpen);
+      if (btnEl) {
+        btnEl.setAttribute("aria-expanded", examTimer.ruleTooltipOpen ? "true" : "false");
+        btnEl.className = examTimer.ruleTooltipOpen
+          ? "sketch-btn-sm px-2 py-1 rounded-lg bg-[#fde047] text-[#1a1a1a] text-[11px] font-extrabold flex items-center gap-1 whitespace-nowrap"
+          : "sketch-btn-sm px-2 py-1 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap";
+      }
+    }
+
+    function selectTimerPreset(presetId) {
+      const preset = EXAM_TIMER_PRESETS.find(p => p.id === presetId);
+      if (!preset) return;
+      clearTimerInterval();
+      examTimer.presetId = preset.id;
+      examTimer.totalSeconds = preset.minutes * 60;
+      examTimer.remainingMs = examTimer.totalSeconds * 1000;
+      examTimer.endTimestamp = null;
+      examTimer.status = "idle";
+      examTimer.summaryDismissed = false;
+      renderExamTimer();
+    }
+
+    function startExamTimer() {
+      if (!examTimer.enabled) {
+        examTimer.enabled = true;
+        examTimer.expanded = true;
+      }
+      if (examTimer.status === "running") return;
+
+      if (examTimer.status === "completed" || examTimer.remainingMs <= 0) {
+        const preset = getActiveTimerPreset();
+        examTimer.totalSeconds = preset.minutes * 60;
+        examTimer.remainingMs = examTimer.totalSeconds * 1000;
+        examTimer.summaryDismissed = false;
+      }
+
+      examTimer.endTimestamp = Date.now() + examTimer.remainingMs;
+      examTimer.status = "running";
+      clearTimerInterval();
+      examTimer.intervalId = setInterval(tickExamTimer, 250);
+      renderExamTimer();
+    }
+
+    function pauseExamTimer() {
+      if (examTimer.status !== "running") return;
+      examTimer.remainingMs = Math.max(0, examTimer.endTimestamp - Date.now());
+      examTimer.endTimestamp = null;
+      clearTimerInterval();
+      examTimer.status = "paused";
+      renderExamTimer();
+    }
+
+    function resetExamTimer() {
+      clearTimerInterval();
+      const preset = getActiveTimerPreset();
+      examTimer.totalSeconds = preset.minutes * 60;
+      examTimer.remainingMs = examTimer.totalSeconds * 1000;
+      examTimer.endTimestamp = null;
+      examTimer.status = "idle";
+      examTimer.summaryDismissed = false;
+      renderExamTimer();
+    }
+
+    function dismissTimerSummary() {
+      examTimer.summaryDismissed = true;
+      renderExamTimer();
+    }
+
+    function tickExamTimer() {
+      if (examTimer.status !== "running" || examTimer.endTimestamp === null) return;
+      const remaining = Math.max(0, examTimer.endTimestamp - Date.now());
+      examTimer.remainingMs = remaining;
+
+      if (remaining <= 0) {
+        clearTimerInterval();
+        examTimer.remainingMs = 0;
+        examTimer.endTimestamp = null;
+        examTimer.status = "completed";
+        examTimer.summaryDismissed = false;
+        // Gently open panel so student sees the calm completion summary (text boxes stay unlocked)
+        examTimer.expanded = true;
+      }
+
+      renderExamTimer();
+    }
+
+    function updateExamTimerSummaryStats(totalWords, totalChecks, a4) {
+      const preset = getActiveTimerPreset();
+      const wordsEl = document.getElementById("timer-summary-words");
+      const a4El = document.getElementById("timer-summary-a4");
+      const hwEl = document.getElementById("timer-summary-hw");
+      const checksEl = document.getElementById("timer-summary-checks");
+      const presetEl = document.getElementById("timer-summary-preset");
+
+      if (wordsEl) wordsEl.textContent = `${totalWords} ${totalWords === 1 ? "word" : "words"}`;
+      if (a4El) a4El.textContent = a4.shortText;
+      if (hwEl) hwEl.textContent = `${a4.profile.label} handwriting (~${a4.profile.wordsPerPage} words/page)`;
+      if (checksEl) checksEl.textContent = `${totalChecks} / 12 met`;
+      if (presetEl) presetEl.textContent = `${preset.marks} (${preset.minutes}m)`;
+    }
+
+    function renderExamTimer() {
+      const toggleBtn = document.getElementById("exam-timer-toggle-btn");
+      const headerText = document.getElementById("exam-timer-header-text");
+      const headerPill = document.getElementById("exam-timer-header-pill");
+      const panel = document.getElementById("exam-timer-panel");
+      const miniCue = document.getElementById("exam-timer-mini-cue");
+
+      if (!toggleBtn || !panel) return;
+
+      const preset = getActiveTimerPreset();
+      const remainingSec = Math.ceil(examTimer.remainingMs / 1000);
+      const elapsedSec = Math.max(0, examTimer.totalSeconds - remainingSec);
+      const elapsedRatio = examTimer.totalSeconds > 0 ? elapsedSec / examTimer.totalSeconds : 0;
+      const clockStr = formatTimerClock(remainingSec);
+
+      const hasStarted = examTimer.status === "running" || examTimer.status === "paused";
+      const isPlanningCue = hasStarted && remainingSec > 0 && elapsedRatio < 0.15;
+      const isAmberWarning = hasStarted && remainingSec > 0 && remainingSec <= 120;
+      const isCompleted = examTimer.status === "completed";
+
+      // 1. Header Toggle Button & Badge
+      toggleBtn.setAttribute("aria-expanded", examTimer.enabled && examTimer.expanded ? "true" : "false");
+      if (!examTimer.enabled) {
+        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerText.textContent = "Exam Timer";
+        headerPill.textContent = "Off";
+        headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#fcfcfa] text-neutral-600 border border-[#1a1a1a]/40 leading-none";
+        panel.classList.add("hidden");
+        if (miniCue) miniCue.classList.add("hidden");
+        return;
+      }
+
+      headerText.textContent = clockStr;
+      if (isCompleted) {
+        toggleBtn.className = "sketch-btn-sm timer-badge-done px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerPill.textContent = "Done";
+        headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/80 text-[#065f46] border border-[#065f46]/50 leading-none";
+      } else if (isAmberWarning) {
+        toggleBtn.className = "sketch-btn-sm timer-badge-amber px-2.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerPill.textContent = examTimer.status === "paused" ? "Paused" : "2m";
+        headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/80 text-[#78350f] border border-[#b45309]/50 leading-none";
+      } else if (examTimer.status === "running") {
+        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerPill.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1a1a1a] timer-dot-pulse align-middle mr-1"></span>On`;
+        headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/85 text-[#1a1a1a] border border-[#1a1a1a]/40 leading-none";
+      } else if (examTimer.status === "paused") {
+        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fefce8] hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerPill.textContent = "Paused";
+        headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white text-[#1a1a1a] border border-[#1a1a1a]/40 leading-none";
+      } else {
+        toggleBtn.className = "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#fde047] hover:bg-[#fef08a] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap";
+        headerPill.textContent = "Ready";
+        headerPill.className = "text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/85 text-[#1a1a1a] border border-[#1a1a1a]/40 leading-none";
+      }
+
+      // 2. Panel Visibility & Minimized Cue Strip
+      panel.classList.toggle("hidden", !examTimer.expanded);
+
+      if (miniCue) {
+        const miniPhase = (!examTimer.expanded && isAmberWarning)
+          ? "amber"
+          : (!examTimer.expanded && isPlanningCue)
+            ? "plan"
+            : "none";
+
+        if (miniPhase !== examTimer.lastMiniCuePhase) {
+          examTimer.lastMiniCuePhase = miniPhase;
+          if (miniPhase === "amber") {
+            miniCue.classList.remove("hidden");
+            miniCue.innerHTML = `
+              <div class="timer-cue-amber rounded-lg px-2.5 py-1.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <i class="fa-solid fa-hourglass-end shrink-0"></i>
+                  <span><strong>2 mins left</strong> &mdash; wrap up your conclusion &amp; proofread</span>
+                </span>
+                <button type="button" onclick="toggleTimerMinimize()" class="underline font-extrabold text-[11px] shrink-0">Show Timer</button>
+              </div>
+            `;
+          } else if (miniPhase === "plan") {
+            miniCue.classList.remove("hidden");
+            miniCue.innerHTML = `
+              <div class="bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#1a1a1a] flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <i class="fa-solid fa-highlighter shrink-0"></i>
+                  <span><strong>Plan &amp; highlight command verbs</strong> (first ~15%)</span>
+                </span>
+                <button type="button" onclick="toggleTimerMinimize()" class="underline font-extrabold text-[11px] shrink-0">Show Timer</button>
+              </div>
+            `;
+          } else {
+            miniCue.classList.add("hidden");
+            miniCue.innerHTML = "";
+          }
+        }
+      }
+
+      // 3. Inside Panel: Main Countdown Badge & Controls
+      const displayBadge = document.getElementById("exam-timer-display-badge");
+      const clockEl = document.getElementById("exam-timer-clock");
+      const presetTag = document.getElementById("exam-timer-preset-tag");
+      const startBtn = document.getElementById("timer-btn-start");
+      const startLabel = document.getElementById("timer-btn-start-label");
+      const pauseBtn = document.getElementById("timer-btn-pause");
+      const progressBar = document.getElementById("exam-timer-progress");
+      const wrapMarker = document.getElementById("exam-timer-wrap-marker");
+
+      if (clockEl) clockEl.textContent = clockStr;
+      if (presetTag) presetTag.textContent = preset.marks;
+
+      if (displayBadge) {
+        if (isCompleted) {
+          displayBadge.className = "inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border-2 timer-badge-done transition-colors";
+        } else if (isAmberWarning) {
+          displayBadge.className = "inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border-2 timer-badge-amber transition-colors";
+        } else {
+          displayBadge.className = "inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] text-[#1a1a1a] transition-colors";
+        }
+      }
+
+      if (startBtn && startLabel) {
+        startBtn.disabled = examTimer.status === "running";
+        startBtn.className = examTimer.status === "running"
+          ? "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-neutral-300 text-neutral-600 cursor-not-allowed text-xs font-extrabold flex items-center gap-1 whitespace-nowrap"
+          : "sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-[#1a1a1a] hover:bg-neutral-800 text-white text-xs font-extrabold flex items-center gap-1 whitespace-nowrap";
+        startLabel.textContent = examTimer.status === "paused" ? "Resume" : "Start";
+      }
+
+      if (pauseBtn) {
+        pauseBtn.disabled = examTimer.status !== "running";
+      }
+
+      if (progressBar) {
+        const pct = Math.min(100, Math.max(0, Math.round(elapsedRatio * 100)));
+        progressBar.style.width = `${pct}%`;
+        progressBar.className = isCompleted
+          ? "h-full bg-[#10b981] transition-all duration-300"
+          : isAmberWarning
+            ? "h-full bg-[#f59e0b] transition-all duration-300"
+            : "h-full bg-[#fde047] transition-all duration-300";
+      }
+
+      if (wrapMarker && examTimer.totalSeconds > 120) {
+        const wrapPct = ((examTimer.totalSeconds - 120) / examTimer.totalSeconds) * 100;
+        wrapMarker.style.left = `${wrapPct.toFixed(1)}%`;
+      }
+
+      // 4. SEC Preset Buttons (rendered once, then updated in-place to preserve hover/focus)
+      const presetsContainer = document.getElementById("exam-timer-presets");
+      if (presetsContainer) {
+        if (!examTimer.presetsRendered) {
+          presetsContainer.innerHTML = EXAM_TIMER_PRESETS.map(p => `
+            <button
+              type="button"
+              data-timer-preset="${p.id}"
+              onclick="selectTimerPreset('${p.id}')"
+              aria-pressed="false"
+              class="sketch-btn-sm text-left px-2.5 py-1.5 rounded-lg transition min-w-0 bg-white hover:bg-[#fef9c3] text-[#1a1a1a]"
+            >
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-extrabold leading-tight truncate">${p.marks}</span>
+                <span data-timer-min-pill class="text-[11px] font-extrabold px-1.5 py-0.5 rounded border border-[#1a1a1a] bg-[#fcfcfa] whitespace-nowrap shrink-0">${p.minutes}m</span>
+              </div>
+              <span class="block text-[11px] text-neutral-700 leading-tight mt-0.5 break-words">${p.desc}</span>
+            </button>
+          `).join("");
+          examTimer.presetsRendered = true;
+        }
+        presetsContainer.querySelectorAll("[data-timer-preset]").forEach(btn => {
+          const isSelected = btn.getAttribute("data-timer-preset") === examTimer.presetId;
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.className = `sketch-btn-sm text-left px-2.5 py-1.5 rounded-lg transition min-w-0 ${
+            isSelected
+              ? "bg-[#fde047] text-[#1a1a1a]"
+              : "bg-white hover:bg-[#fef9c3] text-[#1a1a1a]"
+          }`;
+          const minPill = btn.querySelector("[data-timer-min-pill]");
+          if (minPill) {
+            minPill.className = `text-[11px] font-extrabold px-1.5 py-0.5 rounded border border-[#1a1a1a] ${isSelected ? "bg-white" : "bg-[#fcfcfa]"} whitespace-nowrap shrink-0`;
+          }
+        });
+      }
+
+      // 5. Gentle Pacing Cue Banner (updated only when phase changes for clean aria-live announcements)
+      const cueEl = document.getElementById("exam-timer-cue");
+      if (cueEl) {
+        const cuePhase = isAmberWarning ? "amber" : isPlanningCue ? "plan" : "none";
+        if (cuePhase !== examTimer.lastCuePhase) {
+          examTimer.lastCuePhase = cuePhase;
+          if (cuePhase === "amber") {
+            cueEl.classList.remove("hidden");
+            cueEl.innerHTML = `
+              <div class="timer-cue-amber rounded-lg px-3 py-2 text-xs font-bold flex items-center gap-2">
+                <i class="fa-solid fa-hourglass-end text-sm shrink-0"></i>
+                <span><strong>2 mins left</strong> &mdash; wrap up your conclusion &amp; proofread</span>
+              </div>
+            `;
+          } else if (cuePhase === "plan") {
+            cueEl.classList.remove("hidden");
+            cueEl.innerHTML = `
+              <div class="bg-[#fefce8] border-2 border-[#1a1a1a] rounded-lg px-3 py-1.5 text-xs text-[#1a1a1a] flex items-center gap-2">
+                <i class="fa-solid fa-highlighter bg-[#fde047] px-1 py-0.5 rounded border border-[#1a1a1a] shrink-0"></i>
+                <span><strong>Plan &amp; highlight command verbs</strong> <span class="text-neutral-600">(first ~15% &mdash; jot your key points before drafting)</span></span>
+              </div>
+            `;
+          } else {
+            cueEl.classList.add("hidden");
+            cueEl.innerHTML = "";
+          }
+        }
+      }
+
+      // 6. Calm Completion Summary (00:00 — never locks writing boxes)
+      const summaryEl = document.getElementById("exam-timer-summary");
+      if (summaryEl) {
+        if (isCompleted && !examTimer.summaryDismissed) {
+          const metrics = getCurrentEssayMetrics();
+          updateExamTimerSummaryStats(metrics.totalWords, metrics.totalChecks, metrics.a4);
+          summaryEl.classList.remove("hidden");
+        } else {
+          summaryEl.classList.add("hidden");
+        }
+      }
+    }
+
     // Initialize on load
     window.addEventListener("DOMContentLoaded", () => {
       renderHandwritingSelectors();
       renderPreviewToggleButtons();
+      renderExamTimer();
       const params = new URLSearchParams(window.location.search);
       const requestedGenre = params.get("genre");
       if (requestedGenre && GENRE_DATA[requestedGenre]) {
