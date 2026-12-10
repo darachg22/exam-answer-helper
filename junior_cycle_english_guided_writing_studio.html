@@ -337,7 +337,7 @@
         </div>
 
         <!-- Gamified XP & Rank Bar -->
-        <div class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 bg-white px-3 sm:px-3.5 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] min-w-0">
+        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 bg-white px-3 sm:px-3.5 py-2 rounded-xl border-2 border-[#1a1a1a] shadow-[3px_3px_0_#1a1a1a] min-w-0">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="rank-icon" class="w-9 h-9 rounded-lg bg-[#fde047] border-2 border-[#1a1a1a] text-[#1a1a1a] flex items-center justify-center font-bold shrink-0">
               <i class="fa-solid fa-seedling"></i>
@@ -356,7 +356,7 @@
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-1.5 xl:border-l-2 xl:border-[#1a1a1a] xl:pl-3 min-w-0 max-w-full">
+          <div class="flex flex-wrap items-center gap-1.5 md:border-l-2 md:border-[#1a1a1a] md:pl-3 min-w-0 max-w-full">
             <button type="button" id="exam-timer-toggle-btn" onclick="handleTimerHeaderToggle()" aria-expanded="false" aria-controls="exam-timer-panel" title="Optional Exam Pacing Timer (Off by default)" class="sketch-btn-sm px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">⏱</span>
               <span id="exam-timer-header-text" class="tabular-nums">Exam Timer</span>
@@ -370,9 +370,9 @@
         </div>
       </div>
 
-      <!-- Shelf / Genre Selector Index Tabs -->
+      <!-- Genre Selector Index Tabs -->
       <div class="mt-3 pt-3 border-t-2 border-dashed border-[#1a1a1a]/25 flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <span class="font-sketch text-sm font-bold text-[#1a1a1a] mr-1"><i class="fa-solid fa-book-bookmark mr-1"></i>Choose Shelf:</span>
+        <span class="font-sketch text-sm font-bold text-[#1a1a1a] mr-1"><i class="fa-solid fa-layer-group mr-1"></i>Choose Genre:</span>
         <button onclick="selectGenre('studied')" id="tab-studied" class="genre-pill sketch-btn-sm px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 bg-[#fde047] text-[#1a1a1a] max-w-full text-left">
           <i class="fa-solid fa-book-open shrink-0"></i> <span>Studied Text (Novel/Drama/Film)</span>
         </button>
