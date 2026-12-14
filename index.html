@@ -842,7 +842,7 @@
           </div>
           <div class="min-w-0">
             <h3 class="font-sketch font-bold text-xl sm:text-2xl leading-tight truncate">Completed Response &amp; A4 Preview</h3>
-            <p class="text-xs text-neutral-600">Stitched cleanly from your 4 guided sections</p>
+            <p id="modal-sections-subtitle" class="text-xs text-neutral-600">Stitched cleanly from your 4 guided sections</p>
           </div>
         </div>
         <button type="button" onclick="closePreviewModal()" aria-label="Close preview" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fde047] flex items-center justify-center text-[#1a1a1a] shrink-0">
@@ -1527,6 +1527,167 @@
       savedHandwritingSize = storedHw;
     }
 
+    const DEFAULT_SECTION_KEYS = ["intro", "para1", "para2", "conc"];
+
+    const EXTRA_PARAGRAPH_TEMPLATES = {
+      studied: {
+        titleSuffix: "Additional Key Point (PQE)",
+        subtitle: "Develop another Point → Quote or Specific Moment → Explain effect",
+        targetMin: 75,
+        targetMax: 135,
+        placeholder: "In addition, another key moment that highlights this is when... For instance, '...' This reveals that...",
+        checklist: [
+          { id: "s_extra_len", label: "Developed paragraph (70+ words)" },
+          { id: "s_extra_ev", label: "Includes a quote (\"...\") or specific scene detail" },
+          { id: "s_extra_an", label: "Uses analytical depth (reveals, highlights, conveys...) over plot summary" }
+        ],
+        starters: [
+          "In addition, another significant moment in the text occurs when...",
+          "Moreover, the author/director reinforces this idea when...",
+          "This is further demonstrated through the quote, \"...\"",
+          "As a result, the audience gains a deeper insight into..."
+        ]
+      },
+      persuasive: {
+        titleSuffix: "Additional Argument & Persuasion",
+        subtitle: "Build another convincing reason with evidence, rhetoric, or audience appeal",
+        targetMin: 85,
+        targetMax: 150,
+        placeholder: "Furthermore, we must also consider how... Ask yourself: can we really ignore...? For example...",
+        checklist: [
+          { id: "p_extra_len", label: "Substantial argument (80+ words)" },
+          { id: "p_extra_rhet", label: "Uses a rhetorical question (?), rule of three, or rebuttal" },
+          { id: "p_extra_pron", label: "Uses direct/inclusive voice ('you', 'we', 'our') & support" }
+        ],
+        starters: [
+          "Furthermore, there is another crucial reason we cannot ignore:",
+          "Ask yourself honestly: would you want to live in a world where...?",
+          "Even more importantly, everyday experience shows us that..."
+        ]
+      },
+      narrative: {
+        titleSuffix: "Additional Scene / Story Development",
+        subtitle: "Expand the action, dialogue, atmosphere, or character tension",
+        targetMin: 85,
+        targetMax: 150,
+        placeholder: "Moments later, a faint sound drifted down the corridor. My pulse quickened as I peered into the dim light...",
+        checklist: [
+          { id: "n_extra_len", label: "Vivid scene development (80+ words)" },
+          { id: "n_extra_craft", label: "Uses sensory imagery, simile, or physical 'show, don't tell'" },
+          { id: "n_extra_pace", label: "Controlled pacing across multiple varied sentences" }
+        ],
+        starters: [
+          "Moments later, the silence broke as...",
+          "Without warning, a flicker of movement caught my eye near...",
+          "My heart thudded softly against my chest while..."
+        ]
+      },
+      unseen: {
+        titleSuffix: "Additional Media / Text Feature",
+        subtitle: "Analyse another visual, structural, or language choice and its effect",
+        targetMin: 55,
+        targetMax: 95,
+        placeholder: "Another effective feature is the use of... For example, this draws the reader's attention and suggests...",
+        checklist: [
+          { id: "u_extra_len", label: "Clear analytical point (50+ words)" },
+          { id: "u_extra_ev", label: "Gives a concrete example ('for example', 'such as')" },
+          { id: "u_extra_an", label: "Pairs media/text terminology with analytical impact" }
+        ],
+        starters: [
+          "Another notable feature that engages the audience is...",
+          "For example, the choice of headline/imagery/tone immediately...",
+          "This succeeds because it encourages the reader/viewer to..."
+        ]
+      },
+      poetry: {
+        titleSuffix: "Additional Imagery / Craft Point",
+        subtitle: "Analyse another short quote, poetic device, or dramatic moment",
+        targetMin: 65,
+        targetMax: 115,
+        placeholder: "Another striking example of the poet's/playwright's craft appears in \"...\" This imagery/contrast evokes...",
+        checklist: [
+          { id: "po_extra_len", label: "Developed analysis (60+ words)" },
+          { id: "po_extra_ev", label: "Embeds a short quote (\"...\") or specific staging detail" },
+          { id: "po_extra_tech", label: "Analyses poetic/dramatic craft & effect rather than paraphrasing" }
+        ],
+        starters: [
+          "Another memorable moment of craft occurs in the line \"...\"",
+          "The poet/playwright deepens this mood through the use of...",
+          "This detail vividly evokes a sense of..."
+        ]
+      }
+    };
+
+    function createDefaultDrafts() {
+      return {
+        intro: "",
+        para1: "",
+        para2: "",
+        conc: ""
+      };
+    }
+
+    function createDefaultBoolMap(keys = DEFAULT_SECTION_KEYS) {
+      const map = {};
+      keys.forEach(k => { map[k] = false; });
+      return map;
+    }
+
+    function isExtraSection(key) {
+      return typeof key === "string" && key.startsWith("extra_");
+    }
+
+    function isBodySection(key) {
+      return key !== "intro" && key !== "conc";
+    }
+
+    function getEssaySectionKeys(essay) {
+      if (essay && Array.isArray(essay.sectionOrder) && essay.sectionOrder.length > 0) {
+        return essay.sectionOrder.filter(k => typeof k === "string" && k.length > 0);
+      }
+      return [...DEFAULT_SECTION_KEYS];
+    }
+
+    function getBodyParagraphNumber(key, order = state.sectionOrder) {
+      let count = 0;
+      for (let i = 0; i < order.length; i++) {
+        if (isBodySection(order[i])) {
+          count += 1;
+          if (order[i] === key) return count;
+        }
+      }
+      return count || 1;
+    }
+
+    function getSectionConfig(key, genreKey = state.genre) {
+      const genreObj = GENRE_DATA[genreKey] || GENRE_DATA.studied;
+      if (isExtraSection(key)) {
+        const tpl = EXTRA_PARAGRAPH_TEMPLATES[genreKey] || EXTRA_PARAGRAPH_TEMPLATES.studied;
+        const bodyNum = getBodyParagraphNumber(key);
+        return {
+          title: `Paragraph ${bodyNum} — ${tpl.titleSuffix}`,
+          subtitle: tpl.subtitle,
+          targetMin: tpl.targetMin,
+          targetMax: tpl.targetMax,
+          placeholder: tpl.placeholder,
+          checklist: tpl.checklist,
+          starters: tpl.starters
+        };
+      }
+      const base = genreObj.sections[key] || genreObj.sections.para2;
+      if (isBodySection(key)) {
+        const bodyNum = getBodyParagraphNumber(key);
+        const renumberedTitle = /^Paragraph\s+\d+/.test(base.title)
+          ? base.title.replace(/^Paragraph\s+\d+/, `Paragraph ${bodyNum}`)
+          : base.title;
+        return {
+          ...base,
+          title: renumberedTitle
+        };
+      }
+      return base;
+    }
+
     let state = {
       view: "studio",          // "studio" | "essays"
       genre: "studied",
@@ -1536,27 +1697,13 @@
       previewMode: "plain",
       activeEssayId: null,     // ID of currently loaded/saved essay in My Essays
       savedEssays: loadSavedEssays(),
-      drafts: {
-        intro: "",
-        para1: "",
-        para2: "",
-        conc: ""
-      },
-      collapsed: {
-        intro: false,
-        para1: false,
-        para2: false,
-        conc: false
-      },
-      startersOpen: {
-        intro: false,
-        para1: false,
-        para2: false,
-        conc: false
-      }
+      sectionOrder: [...DEFAULT_SECTION_KEYS],
+      extraCounter: 1,
+      drafts: createDefaultDrafts(),
+      collapsed: createDefaultBoolMap(),
+      startersOpen: createDefaultBoolMap()
     };
 
-    const SECTION_KEYS = ["intro", "para1", "para2", "conc"];
     let pendingConfirmAction = null;
     let toastTimeoutId = null;
 
@@ -1747,7 +1894,7 @@
       const plotSummaryMatches = (clean.match(/\b(and then|after that|next he|next she|then he|then she|happens next|goes to|went to|tells him|tells her|in the story|at the end he|at the end she)\b/gi) || []).length;
       const isPlotSummaryHeavy =
         (state.genre === "studied" || state.genre === "poetry") &&
-        (sectionKey === "para1" || sectionKey === "para2") &&
+        isBodySection(sectionKey) &&
         wordCount >= 35 &&
         plotSummaryMatches >= 2 &&
         !hasAnalyticalVerb;
@@ -1758,7 +1905,8 @@
       const hasVariedLengths = sentenceLengths.length >= 3 && (Math.max(...sentenceLengths) - Math.min(...sentenceLengths) >= 6);
 
       // Evaluate 3 criteria per genre + section
-      const genreCfg = GENRE_DATA[state.genre].sections[sectionKey];
+      const genreCfg = getSectionConfig(sectionKey);
+      const isExtra = isExtraSection(sectionKey);
       let checks = [false, false, false];
       let stars = [];
       let nextStep = "";
@@ -1775,8 +1923,8 @@
 
           if (!checks[1]) nextStep = "Name your studied novel, play, or film (in quotes) and its author or director.";
           else if (!checks[2]) nextStep = `Echo a key word from the question (such as "${promptKeywords[0] || 'character'}") so the examiner sees you are answering directly.`;
-          else if (!checks[0]) nextStep = `Expand slightly (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words) to outline the two main points you will discuss.`;
-        } else if (sectionKey === "para1" || sectionKey === "para2") {
+          else if (!checks[0]) nextStep = `Expand slightly (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words) to outline the main points you will discuss.`;
+        } else if (isBodySection(sectionKey)) {
           checks[0] = wordCount >= 70;
           checks[1] = hasQuotes || hasEvidencePhrase;
           checks[2] = hasAnalyticalVerb && !isPlotSummaryHeavy;
@@ -1816,17 +1964,19 @@
           if (!checks[1]) nextStep = "Speak directly to your listeners/readers using 'you', 'we', or 'fellow students'.";
           else if (!checks[2]) nextStep = "Add an engaging hook—try opening with 'Imagine...' or a thought-provoking question (?).";
           else if (!checks[0]) nextStep = `Add one more sentence clearly stating your stance (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
-        } else if (sectionKey === "para1") {
+        } else if (sectionKey === "para1" || isExtra) {
           checks[0] = wordCount >= 80;
-          checks[1] = hasRhetoricalOrRule3;
-          checks[2] = /\b(we|us|our)\b/i.test(clean) && (hasEvidencePhrase || hasAnalyticalVerb || wordCount >= 60);
+          checks[1] = isExtra ? (hasRhetoricalOrRule3 || hasRebuttal) : hasRhetoricalOrRule3;
+          checks[2] = (isExtra ? hasDirectAddress : /\b(we|us|our)\b/i.test(clean)) && (hasEvidencePhrase || hasAnalyticalVerb || wordCount >= 60);
 
-          if (checks[1]) stars.push("Effective rhetorical device (rhetorical question or rule of three) detected!");
-          if (checks[2]) stars.push("Inclusive pronouns ('we'/'us'/'our') build unity with your audience.");
+          if (checks[1]) stars.push("Effective persuasive device (rhetorical question, rule of three, or rebuttal) detected!");
+          if (checks[2]) stars.push("Strong audience connection paired with supporting detail.");
           if (checks[0]) stars.push("Substantial, well-paced persuasive paragraph.");
 
-          if (!checks[1]) nextStep = "Include a rhetorical question (?) or a 'rule of three' list to make your point punchier.";
-          else if (!checks[2]) nextStep = "Use inclusive pronouns ('we', 'us', 'our') paired with a concrete example to persuade your audience.";
+          if (!checks[1]) nextStep = isExtra
+            ? "Include a rhetorical question (?), rule of three, or counter-argument ('However...') to strengthen your persuasion."
+            : "Include a rhetorical question (?) or a 'rule of three' list to make your point punchier.";
+          else if (!checks[2]) nextStep = "Use direct/inclusive pronouns ('you', 'we', 'our') paired with a concrete example to persuade your audience.";
           else if (!checks[0]) nextStep = `Back up your point with a real-world example (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para2") {
           checks[0] = wordCount >= 80;
@@ -1835,7 +1985,7 @@
 
           if (checks[1]) stars.push("Smart counter-argument! Addressing and knocking down the other side sounds very convincing.");
           if (checks[2]) stars.push("Strong persuasive voice maintained throughout the paragraph.");
-          if (checks[0]) stars.push("Well-developed second argument.");
+          if (checks[0]) stars.push("Well-developed argument.");
 
           if (!checks[1]) nextStep = "Acknowledge and dismiss the opposing side using 'Some might argue that... However,...'.";
           else if (!checks[2]) nextStep = "Add a rhetorical question (?) or direct 'you/we' appeal to heighten the emotion.";
@@ -1866,16 +2016,16 @@
           if (!checks[1]) nextStep = "Add sensory details (light, shadow, sound, temperature) so the reader can picture the setting.";
           else if (!checks[2]) nextStep = "Break your opening into 2–3 well-crafted sentences to build atmosphere.";
           else if (!checks[0]) nextStep = `Develop the setting slightly more before the action begins (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
-        } else if (sectionKey === "para1") {
+        } else if (sectionKey === "para1" || isExtra) {
           checks[0] = wordCount >= 80;
-          checks[1] = hasSimileOrImagery;
-          checks[2] = hasVariedLengths;
+          checks[1] = isExtra ? (hasSimileOrImagery || hasShowEmotion) : hasSimileOrImagery;
+          checks[2] = isExtra ? (hasVariedLengths || sentenceCount >= 3) : hasVariedLengths;
 
-          if (checks[1]) stars.push("Strong descriptive craft and imagery.");
-          if (checks[2]) stars.push("Great sentence variety—mixing short and longer sentences improves flow.");
+          if (checks[1]) stars.push("Strong descriptive craft and vivid imagery.");
+          if (checks[2]) stars.push("Great sentence rhythm and pacing—mixing short and longer sentences improves flow.");
           if (checks[0]) stars.push("Rich scene development.");
 
-          if (!checks[1]) nextStep = "Try adding a simile ('like a...', 'as if...') or vivid sensory adjectives.";
+          if (!checks[1]) nextStep = "Try adding a simile ('like a...', 'as if...'), sensory adjectives, or physical emotion clues.";
           else if (!checks[2]) nextStep = "Vary your rhythm: follow a detailed descriptive sentence with a short, punchy one.";
           else if (!checks[0]) nextStep = `Slow down the moment and describe small actions or dialogue (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
         } else if (sectionKey === "para2") {
@@ -1915,8 +2065,8 @@
 
           if (!checks[1]) nextStep = "Mention who the target audience is (e.g., teenagers, students) and the purpose of the text/media.";
           else if (!checks[2]) nextStep = `Include key terms from the prompt (${promptKeywords.slice(0, 2).join(", ")}) in your opening.`;
-          else if (!checks[0]) nextStep = `Expand slightly to introduce the two main techniques you will examine (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
-        } else if (sectionKey === "para1" || sectionKey === "para2") {
+          else if (!checks[0]) nextStep = `Expand slightly to introduce the main techniques you will examine (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
+        } else if (isBodySection(sectionKey)) {
           checks[0] = wordCount >= 50;
           checks[1] = hasEvidencePhrase || hasQuotes;
           checks[2] = hasMediaTerms && hasAnalyticalVerb;
@@ -1954,7 +2104,7 @@
           if (!checks[1]) nextStep = "Name the poem or studied scene (in quotes) along with the poet, playwright, or director.";
           else if (!checks[2]) nextStep = `Echo key words from the question (${promptKeywords.slice(0, 2).join(", ") || "mood, imagery"}) in your introduction.`;
           else if (!checks[0]) nextStep = `Add one sentence previewing the key techniques you will analyze (aim for ${genreCfg.targetMin}–${genreCfg.targetMax} words).`;
-        } else if (sectionKey === "para1" || sectionKey === "para2") {
+        } else if (isBodySection(sectionKey)) {
           checks[0] = wordCount >= 60;
           checks[1] = hasQuotes || hasEvidencePhrase;
           checks[2] = (hasPoetryCraftTerms || hasAnalyticalVerb) && !isPlotSummaryHeavy;
@@ -2103,15 +2253,105 @@
       }
     }
 
+    function renderInsertParagraphBar(insertIndex, labelText) {
+      return `
+        <div class="flex items-center gap-2.5 py-0.5">
+          <div class="flex-1 border-t-2 border-dashed border-[#1a1a1a]/25"></div>
+          <button
+            type="button"
+            data-insert-index="${insertIndex}"
+            onclick="addParagraphAt(${insertIndex})"
+            class="sketch-btn-sm px-3 py-1 rounded-full bg-white hover:bg-[#fde047] text-[#1a1a1a] text-xs font-extrabold flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <i class="fa-solid fa-plus text-[10px]"></i>
+            <span>${escapeHtml(labelText)}</span>
+          </button>
+          <div class="flex-1 border-t-2 border-dashed border-[#1a1a1a]/25"></div>
+        </div>
+      `;
+    }
+
+    function addParagraphAt(insertIndex) {
+      const clampedIndex = Math.max(0, Math.min(state.sectionOrder.length, insertIndex));
+      const newKey = `extra_${Date.now()}_${state.extraCounter++}`;
+      state.sectionOrder.splice(clampedIndex, 0, newKey);
+      state.drafts[newKey] = "";
+      state.collapsed[newKey] = false;
+      state.startersOpen[newKey] = false;
+
+      renderSections();
+
+      const newNum = getBodyParagraphNumber(newKey);
+      showToast(`Added Paragraph ${newNum}!`);
+
+      const card = document.getElementById(`card-${newKey}`);
+      const ta = document.getElementById(`textarea-${newKey}`);
+      if (card) {
+        card.classList.add("animate-pop");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (ta) {
+        ta.focus();
+      }
+    }
+
+    function moveParagraph(key, delta) {
+      const idx = state.sectionOrder.indexOf(key);
+      if (idx < 0) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= state.sectionOrder.length) return;
+
+      const [moved] = state.sectionOrder.splice(idx, 1);
+      state.sectionOrder.splice(targetIdx, 0, moved);
+      renderSections();
+
+      const card = document.getElementById(`card-${key}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      showToast(`Moved to position ${targetIdx + 1}.`);
+    }
+
+    function removeParagraph(key) {
+      if (!isExtraSection(key)) return;
+      const text = (state.drafts[key] || "").trim();
+      const doRemove = () => {
+        state.sectionOrder = state.sectionOrder.filter(k => k !== key);
+        delete state.drafts[key];
+        delete state.collapsed[key];
+        delete state.startersOpen[key];
+        renderSections();
+        showToast("Additional paragraph removed.");
+      };
+
+      if (!text) {
+        doRemove();
+        return;
+      }
+
+      const sec = getSectionConfig(key);
+      openConfirmModal({
+        icon: "fa-trash",
+        title: "Remove this paragraph?",
+        body: `Remove "${sec.title}" and the text written inside it? Any essays already saved in My Essays remain safe.`,
+        actionLabel: "Yes, Remove Paragraph",
+        onConfirm: doRemove
+      });
+    }
+
     function renderSections() {
       const container = document.getElementById("sections-container");
-      const genreSections = GENRE_DATA[state.genre].sections;
+      const order = state.sectionOrder;
 
-      container.innerHTML = SECTION_KEYS.map((key, idx) => {
-        const sec = genreSections[key];
-        const analysis = analyzeSection(key, state.drafts[key]);
-        const isCollapsed = state.collapsed[key];
-        const startersVisible = state.startersOpen[key];
+      const htmlParts = [];
+
+      order.forEach((key, idx) => {
+        const sec = getSectionConfig(key);
+        const draftVal = state.drafts[key] || "";
+        const analysis = analyzeSection(key, draftVal);
+        const isCollapsed = Boolean(state.collapsed[key]);
+        const startersVisible = Boolean(state.startersOpen[key]);
+        const isExtra = isExtraSection(key);
 
         const pct = Math.min(100, Math.round((analysis.wordCount / sec.targetMax) * 100));
         const inSweetSpot = analysis.wordCount >= sec.targetMin && analysis.wordCount <= sec.targetMax + 25;
@@ -2123,22 +2363,59 @@
               ? "bg-[#fde047]"
               : "bg-neutral-700";
 
-        return `
+        const extraControlsHtml = isExtra
+          ? `
+            <div class="inline-flex items-center gap-1" role="group" aria-label="Reorder or remove added paragraph">
+              <button
+                type="button"
+                onclick="moveParagraph('${key}', -1)"
+                ${idx === 0 ? "disabled" : ""}
+                title="Move paragraph up"
+                aria-label="Move paragraph up"
+                class="sketch-btn-sm w-7 h-8 rounded-lg ${idx === 0 ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed' : 'bg-white hover:bg-[#fef9c3] text-[#1a1a1a]'} flex items-center justify-center shrink-0"
+              >
+                <i class="fa-solid fa-arrow-up text-[11px]"></i>
+              </button>
+              <button
+                type="button"
+                onclick="moveParagraph('${key}', 1)"
+                ${idx === order.length - 1 ? "disabled" : ""}
+                title="Move paragraph down"
+                aria-label="Move paragraph down"
+                class="sketch-btn-sm w-7 h-8 rounded-lg ${idx === order.length - 1 ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed' : 'bg-white hover:bg-[#fef9c3] text-[#1a1a1a]'} flex items-center justify-center shrink-0"
+              >
+                <i class="fa-solid fa-arrow-down text-[11px]"></i>
+              </button>
+              <button
+                type="button"
+                onclick="removeParagraph('${key}')"
+                title="Remove added paragraph"
+                aria-label="Remove added paragraph"
+                class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-neutral-100 text-[#1a1a1a] flex items-center justify-center shrink-0"
+              >
+                <i class="fa-solid fa-trash text-[11px]"></i>
+              </button>
+            </div>
+          `
+          : "";
+
+        htmlParts.push(`
           <article id="card-${key}" class="sketch-card rounded-xl transition-all overflow-hidden">
             <!-- Section Card Header -->
             <div class="px-4 sm:px-5 py-3.5 ${analysis.metCount === 3 ? 'bg-[#fef9c3]/70' : 'bg-[#fcfcfa]'} border-b-2 border-[#1a1a1a] flex flex-wrap items-center justify-between gap-2.5">
               <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                <div class="w-8 h-8 rounded-lg border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-[#1a1a1a] text-white'} font-extrabold text-sm flex items-center justify-center transition-colors shrink-0">
+                <div id="badge-${key}" class="w-8 h-8 rounded-lg border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-[#1a1a1a] text-white'} font-extrabold text-sm flex items-center justify-center transition-colors shrink-0">
                   ${analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1}
                 </div>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <h3 class="font-sketch font-bold text-lg sm:text-xl text-[#1a1a1a] leading-tight break-words">${sec.title}</h3>
-                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border-2 border-[#1a1a1a] whitespace-nowrap ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-[#1a1a1a]'}">
+                    <h3 class="font-sketch font-bold text-lg sm:text-xl text-[#1a1a1a] leading-tight break-words">${escapeHtml(sec.title)}</h3>
+                    ${isExtra ? `<span class="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#fefce8] border border-[#1a1a1a] text-[#1a1a1a] whitespace-nowrap">Added</span>` : ""}
+                    <span id="checkpill-${key}" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border-2 border-[#1a1a1a] whitespace-nowrap ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-white text-[#1a1a1a]'}">
                       ${analysis.metCount}/3 Checks
                     </span>
                   </div>
-                  <p class="text-xs text-neutral-600 break-words">${sec.subtitle}</p>
+                  <p class="text-xs text-neutral-600 break-words">${escapeHtml(sec.subtitle)}</p>
                 </div>
               </div>
 
@@ -2152,6 +2429,7 @@
                   <span class="hidden sm:inline">Sentence Starters</span>
                   <span class="sm:hidden">Starters</span>
                 </button>
+                ${extraControlsHtml}
                 <button type="button" onclick="toggleCollapse('${key}')" title="Collapse/Expand" class="sketch-btn-sm w-8 h-8 rounded-lg bg-white hover:bg-[#fef9c3] text-[#1a1a1a] flex items-center justify-center shrink-0">
                   <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'} text-xs"></i>
                 </button>
@@ -2188,7 +2466,7 @@
                     oninput="handleTyping('${key}', this.value)"
                     placeholder="${escapeHtml(sec.placeholder)}"
                     class="sketch-input w-full flex-1 rounded-xl p-3.5 font-serif text-sm sm:text-base text-[#1a1a1a] placeholder:text-neutral-400 leading-relaxed transition resize-y"
-                  >${escapeHtml(state.drafts[key])}</textarea>
+                  >${escapeHtml(draftVal)}</textarea>
 
                   <!-- Word Target Progress Bar -->
                   <div class="mt-2.5 flex items-center gap-3">
@@ -2209,8 +2487,16 @@
 
             </div>
           </article>
-        `;
-      }).join("");
+        `);
+
+        const nextKey = order[idx + 1];
+        const insertLabel = nextKey
+          ? "Add Paragraph Here"
+          : "Add Another Paragraph";
+        htmlParts.push(renderInsertParagraphBar(idx + 1, insertLabel));
+      });
+
+      container.innerHTML = htmlParts.join("");
 
       updateGlobalStats();
     }
@@ -2260,7 +2546,7 @@
     // Lightweight in-place update while typing so textarea never loses focus or cursor position
     function handleTyping(key, value) {
       state.drafts[key] = value;
-      const sec = GENRE_DATA[state.genre].sections[key];
+      const sec = getSectionConfig(key);
       const analysis = analyzeSection(key, value);
 
       const wcEl = document.getElementById(`wc-${key}`);
@@ -2289,10 +2575,10 @@
         if (headerBar) {
           headerBar.className = `px-4 sm:px-5 py-3.5 ${analysis.metCount === 3 ? 'bg-[#fef9c3]/70' : 'bg-[#fcfcfa]'} border-b-2 border-[#1a1a1a] flex flex-wrap items-center justify-between gap-2.5`;
         }
-        const badgeNum = cardEl.querySelector(".w-8.h-8");
-        const checkPill = cardEl.querySelector(".rounded-full");
+        const badgeNum = document.getElementById(`badge-${key}`);
+        const checkPill = document.getElementById(`checkpill-${key}`);
         if (badgeNum) {
-          const idx = SECTION_KEYS.indexOf(key);
+          const idx = state.sectionOrder.indexOf(key);
           badgeNum.innerHTML = analysis.metCount === 3 ? '<i class="fa-solid fa-check"></i>' : idx + 1;
           badgeNum.className = `w-8 h-8 rounded-lg border-2 border-[#1a1a1a] shadow-[2px_2px_0_#1a1a1a] ${analysis.metCount === 3 ? 'bg-[#fde047] text-[#1a1a1a]' : 'bg-[#1a1a1a] text-white'} font-extrabold text-sm flex items-center justify-center transition-colors shrink-0`;
         }
@@ -2322,23 +2608,25 @@
     function getCurrentEssayMetrics() {
       let totalWords = 0;
       let totalChecks = 0;
-      SECTION_KEYS.forEach(key => {
-        const res = analyzeSection(key, state.drafts[key]);
+      state.sectionOrder.forEach(key => {
+        const res = analyzeSection(key, state.drafts[key] || "");
         totalWords += res.wordCount;
         totalChecks += res.metCount;
       });
       return {
         totalWords,
         totalChecks,
+        maxChecks: state.sectionOrder.length * 3,
         a4: calculateA4Estimate(totalWords, state.handwritingSize)
       };
     }
 
     function updateGlobalStats() {
-      const { totalWords, totalChecks, a4 } = getCurrentEssayMetrics();
+      const { totalWords, totalChecks, maxChecks, a4 } = getCurrentEssayMetrics();
 
       const wordBonus = Math.min(100, Math.floor(totalWords / 3));
-      const xp = Math.min(400, totalChecks * 25 + wordBonus);
+      const checkXp = maxChecks > 0 ? Math.round((totalChecks / maxChecks) * 300) : 0;
+      const xp = Math.min(400, checkXp + wordBonus);
       const pct = Math.max(4, Math.round((xp / 400) * 100));
 
       let rankTitle = "Drafting Apprentice";
@@ -2373,7 +2661,7 @@
 
       document.getElementById("total-words-footer").textContent = wordLabel;
       if (footerA4El) footerA4El.textContent = a4.shortText;
-      document.getElementById("total-checks-footer").textContent = `${totalChecks} / 12`;
+      document.getElementById("total-checks-footer").textContent = `${totalChecks} / ${maxChecks}`;
 
       const modal = document.getElementById("preview-modal");
       if (modal && !modal.classList.contains("hidden")) {
@@ -2381,7 +2669,7 @@
       }
 
       if (typeof updateExamTimerSummaryStats === "function" && examTimer.status === "completed") {
-        updateExamTimerSummaryStats(totalWords, totalChecks, a4);
+        updateExamTimerSummaryStats(totalWords, totalChecks, a4, maxChecks);
       }
     }
 
@@ -2619,13 +2907,18 @@
     }
 
     function refreshPreviewModalContents() {
-      const { totalWords, totalChecks, a4 } = getCurrentEssayMetrics();
-      const paragraphs = SECTION_KEYS.map(key => state.drafts[key].trim()).filter(Boolean);
+      const { totalWords, totalChecks, maxChecks, a4 } = getCurrentEssayMetrics();
+      const paragraphs = state.sectionOrder.map(key => (state.drafts[key] || "").trim()).filter(Boolean);
+
+      const subtitleEl = document.getElementById("modal-sections-subtitle");
+      if (subtitleEl) {
+        subtitleEl.textContent = `Stitched cleanly from your ${state.sectionOrder.length} guided sections`;
+      }
 
       document.getElementById("modal-word-count").textContent = totalWords;
       document.getElementById("modal-a4-pages").textContent = a4.pagesLabel;
       document.getElementById("modal-a4-lines").textContent = `${a4.linesLabel} • ${a4.profile.label}`;
-      document.getElementById("modal-checkpoints").textContent = `${totalChecks} / 12`;
+      document.getElementById("modal-checkpoints").textContent = `${totalChecks} / ${maxChecks}`;
       document.getElementById("modal-rank").textContent = document.getElementById("rank-title").textContent;
       document.getElementById("modal-question-text").textContent = getActivePrompt();
 
@@ -2677,8 +2970,11 @@
       return copied;
     }
 
-    function formatEssayPlainText({ title, genreLabel, marksLabel, prompt, drafts, wordCount, a4ShortText }) {
-      const paragraphs = SECTION_KEYS.map(k => (drafts[k] || "").trim()).filter(Boolean);
+    function formatEssayPlainText({ title, genreLabel, marksLabel, prompt, drafts, sectionOrder, wordCount, a4ShortText }) {
+      const keys = Array.isArray(sectionOrder) && sectionOrder.length > 0
+        ? sectionOrder
+        : DEFAULT_SECTION_KEYS;
+      const paragraphs = keys.map(k => (drafts[k] || "").trim()).filter(Boolean);
       const headerLines = [];
       if (title) headerLines.push(`Title: ${title}`);
       if (genreLabel) headerLines.push(`Category: ${genreLabel}${marksLabel ? ` (${marksLabel})` : ""}`);
@@ -2698,6 +2994,7 @@
         marksLabel: genreObj.marksLabel,
         prompt: getActivePrompt(),
         drafts: state.drafts,
+        sectionOrder: state.sectionOrder,
         wordCount: totalWords,
         a4ShortText: a4.shortText
       });
@@ -2745,6 +3042,7 @@
         marksLabel: genreObj.marksLabel,
         prompt: getActivePrompt(),
         drafts: state.drafts,
+        sectionOrder: state.sectionOrder,
         wordCount: totalWords,
         a4ShortText: a4.shortText
       });
@@ -2775,13 +3073,19 @@
     }
 
     function resetAllSections() {
+      const hasExtras = state.sectionOrder.length > DEFAULT_SECTION_KEYS.length;
       openConfirmModal({
         icon: "fa-eraser",
         title: "Clear all your writing?",
-        body: "This will empty all four writing boxes so you can start a fresh draft. Any essays already saved in My Essays remain safe.",
+        body: hasExtras
+          ? "This will empty all writing boxes and reset back to the 4 default sections so you can start a fresh draft. Any essays already saved in My Essays remain safe."
+          : "This will empty all four writing boxes so you can start a fresh draft. Any essays already saved in My Essays remain safe.",
         actionLabel: "Yes, Clear Boxes",
         onConfirm: () => {
-          state.drafts = { intro: "", para1: "", para2: "", conc: "" };
+          state.sectionOrder = [...DEFAULT_SECTION_KEYS];
+          state.drafts = createDefaultDrafts();
+          state.collapsed = createDefaultBoolMap();
+          state.startersOpen = createDefaultBoolMap();
           renderSections();
           showToast("Writing boxes cleared.");
         }
@@ -2790,7 +3094,10 @@
 
     function startFreshEssay() {
       state.activeEssayId = null;
-      state.drafts = { intro: "", para1: "", para2: "", conc: "" };
+      state.sectionOrder = [...DEFAULT_SECTION_KEYS];
+      state.drafts = createDefaultDrafts();
+      state.collapsed = createDefaultBoolMap();
+      state.startersOpen = createDefaultBoolMap();
       renderPromptArea();
       renderSections();
       showToast("Started a fresh draft.");
@@ -2859,12 +3166,17 @@
       const input = document.getElementById("save-essay-title-input");
       const title = (input ? input.value.trim() : "") || defaultEssayTitle();
       const genreObj = GENRE_DATA[state.genre];
-      const { totalWords, totalChecks, a4 } = getCurrentEssayMetrics();
+      const { totalWords, totalChecks, maxChecks, a4 } = getCurrentEssayMetrics();
       const nowIso = new Date().toISOString();
 
       const existingIdx = (!forceNew && state.activeEssayId)
         ? state.savedEssays.findIndex(e => e.id === state.activeEssayId)
         : -1;
+
+      const savedDrafts = {};
+      state.sectionOrder.forEach(k => {
+        savedDrafts[k] = state.drafts[k] || "";
+      });
 
       const essayRecord = {
         id: existingIdx >= 0 ? state.savedEssays[existingIdx].id : `essay_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -2875,16 +3187,13 @@
         marksLabel: genreObj.marksLabel,
         prompt: getActivePrompt(),
         isCustomPrompt: Boolean(state.customPrompt && state.customPrompt.trim()),
-        drafts: {
-          intro: state.drafts.intro,
-          para1: state.drafts.para1,
-          para2: state.drafts.para2,
-          conc: state.drafts.conc
-        },
+        sectionOrder: [...state.sectionOrder],
+        drafts: savedDrafts,
         handwritingSize: state.handwritingSize,
         wordCount: totalWords,
         a4ShortText: a4.shortText,
         checksMet: totalChecks,
+        maxChecks,
         createdAt: existingIdx >= 0 ? state.savedEssays[existingIdx].createdAt : nowIso,
         updatedAt: nowIso
       };
@@ -2913,14 +3222,18 @@
       if (!essay) return;
 
       const targetGenre = GENRE_DATA[essay.genre] ? essay.genre : "studied";
+      const restoredKeys = getEssaySectionKeys(essay);
       state.activeEssayId = essay.id;
       state.genre = targetGenre;
-      state.drafts = {
-        intro: (essay.drafts && essay.drafts.intro) || "",
-        para1: (essay.drafts && essay.drafts.para1) || "",
-        para2: (essay.drafts && essay.drafts.para2) || "",
-        conc: (essay.drafts && essay.drafts.conc) || ""
-      };
+      state.sectionOrder = [...restoredKeys];
+      state.drafts = {};
+      state.collapsed = {};
+      state.startersOpen = {};
+      restoredKeys.forEach(k => {
+        state.drafts[k] = (essay.drafts && essay.drafts[k]) || "";
+        state.collapsed[k] = false;
+        state.startersOpen[k] = false;
+      });
 
       // Match prompt to built-in list or load as custom prompt
       const builtInIdx = GENRE_DATA[targetGenre].questions.indexOf(essay.prompt);
@@ -2953,6 +3266,7 @@
         marksLabel: essay.marksLabel,
         prompt: essay.prompt,
         drafts: essay.drafts || {},
+        sectionOrder: getEssaySectionKeys(essay),
         wordCount: essay.wordCount,
         a4ShortText: essay.a4ShortText
       });
@@ -2970,6 +3284,7 @@
         marksLabel: essay.marksLabel,
         prompt: essay.prompt,
         drafts: essay.drafts || {},
+        sectionOrder: getEssaySectionKeys(essay),
         wordCount: essay.wordCount,
         a4ShortText: essay.a4ShortText
       });
@@ -3026,7 +3341,8 @@
       const filtered = state.savedEssays.filter(essay => {
         if (genreVal !== "all" && essay.genre !== genreVal) return false;
         if (!query) return true;
-        const bodyText = SECTION_KEYS.map(k => (essay.drafts && essay.drafts[k]) || "").join(" ");
+        const essayKeys = getEssaySectionKeys(essay);
+        const bodyText = essayKeys.map(k => (essay.drafts && essay.drafts[k]) || "").join(" ");
         return (
           (essay.title || "").toLowerCase().includes(query) ||
           (essay.prompt || "").toLowerCase().includes(query) ||
@@ -3067,7 +3383,9 @@
 
       container.innerHTML = filtered.map(essay => {
         const genreObj = GENRE_DATA[essay.genre] || GENRE_DATA.studied;
-        const previewText = SECTION_KEYS
+        const essayKeys = getEssaySectionKeys(essay);
+        const essayMaxChecks = essay.maxChecks || (essayKeys.length * 3);
+        const previewText = essayKeys
           .map(k => ((essay.drafts && essay.drafts[k]) || "").trim())
           .filter(Boolean)
           .join(" ")
@@ -3086,6 +3404,7 @@
                   <span class="px-2 py-0.5 rounded bg-[#fde047] border border-[#1a1a1a] text-[#1a1a1a] text-[11px] font-extrabold">
                     ${escapeHtml(essay.marksLabel || genreObj.marksLabel)}
                   </span>
+                  ${essayKeys.length > 4 ? `<span class="px-2 py-0.5 rounded bg-white border border-[#1a1a1a] text-[#1a1a1a] text-[11px] font-extrabold">${essayKeys.length} Sections</span>` : ""}
                   ${isCurrentlyOpen ? `<span class="px-2 py-0.5 rounded bg-[#ecfdf5] border border-[#065f46] text-[#065f46] text-[10px] font-extrabold uppercase">Loaded in Studio</span>` : ""}
                 </div>
                 <h3 class="font-sketch text-xl font-bold text-[#1a1a1a] leading-snug break-words">${escapeHtml(essay.title)}</h3>
@@ -3094,7 +3413,7 @@
               <div class="text-left sm:text-right text-[11px] font-semibold text-neutral-600 shrink-0 space-y-0.5">
                 <div><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(formatSavedDate(essay.updatedAt))}</div>
                 <div class="font-extrabold text-[#1a1a1a]">${essay.wordCount || 0} words • ${escapeHtml(a4Text)}</div>
-                <div>Checkpoints: <strong>${essay.checksMet || 0} / 12</strong></div>
+                <div>Checkpoints: <strong>${essay.checksMet || 0} / ${essayMaxChecks}</strong></div>
               </div>
             </div>
 
@@ -3352,7 +3671,7 @@
       renderExamTimer();
     }
 
-    function updateExamTimerSummaryStats(totalWords, totalChecks, a4) {
+    function updateExamTimerSummaryStats(totalWords, totalChecks, a4, maxChecks = state.sectionOrder.length * 3) {
       const preset = getActiveTimerPreset();
       const wordsEl = document.getElementById("timer-summary-words");
       const a4El = document.getElementById("timer-summary-a4");
@@ -3363,7 +3682,7 @@
       if (wordsEl) wordsEl.textContent = `${totalWords} ${totalWords === 1 ? "word" : "words"}`;
       if (a4El) a4El.textContent = a4.shortText;
       if (hwEl) hwEl.textContent = `${a4.profile.label} handwriting (~${a4.profile.wordsPerPage} words/page)`;
-      if (checksEl) checksEl.textContent = `${totalChecks} / 12 met`;
+      if (checksEl) checksEl.textContent = `${totalChecks} / ${maxChecks} met`;
       if (presetEl) presetEl.textContent = `${preset.marks} (${preset.minutes}m)`;
     }
 
@@ -3590,7 +3909,7 @@
       if (summaryEl) {
         if (isCompleted && !examTimer.summaryDismissed) {
           const metrics = getCurrentEssayMetrics();
-          updateExamTimerSummaryStats(metrics.totalWords, metrics.totalChecks, metrics.a4);
+          updateExamTimerSummaryStats(metrics.totalWords, metrics.totalChecks, metrics.a4, metrics.maxChecks);
           summaryEl.classList.remove("hidden");
         } else {
           summaryEl.classList.add("hidden");
